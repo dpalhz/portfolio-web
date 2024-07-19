@@ -1,0 +1,150 @@
+/* Root container */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Custom CSS for link underline animation */
+.nav-link {
+  position: relative;
+  color: black;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  display: block;
+  margin-top: 5px;
+  left: 0;
+  background: black;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Keyframes for image fade-in animation */
+@keyframes fadeInImage {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-image {
+  animation: fadeInImage 1.2s ease-out;
+}
+
+/* Keyframes for fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fadeIn {
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+}
+
+.fadeInOne {
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
+}
+
+
+.fadeInTwo {
+  animation: fadeIn 1.5s ease forwards;
+  opacity: 0;
+}
+
+
+
+.fadeIn:nth-of-type(1) {
+  animation-delay: 0.4s;
+}
+
+.fadeIn:nth-of-type(2) {
+  animation-delay: 0.8s;
+}
+
+.fadeIn:nth-of-type(3) {
+  animation-delay: 1.2s;
+}
+
+.fadeIn:nth-of-type(4) {
+  animation-delay: 1.6s;
+}
+
+.fadeIn:nth-of-type(5) {
+  animation-delay: 2s;
+}
+
+
+/* Keyframes for slide-in animations */
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-in {
+  animation: slideInFromLeft 0.5s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(5%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.5s ease-out forwards;
+}
+
+
+/* Add this CSS to your styles.css or Tailwind CSS file */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.transition-transform {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
