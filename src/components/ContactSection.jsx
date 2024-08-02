@@ -2,8 +2,10 @@ import emailIcon from "../assets/email.png";
 import linkedinIcon from "../assets/linkedin.png";
 import githubIcon from "../assets/github.png";
 import { useInView } from "react-intersection-observer";
+import { useTranslation } from "react-i18next";
 
 const ContactSection = () => {
+  const { t } = useTranslation("contact");
   const { ref: ref1, inView: inView1 } = useInView({
     triggerOnce: false,
     threshold: 0.1,
@@ -21,8 +23,10 @@ const ContactSection = () => {
         } `}
         ref={ref1}
       >
-        <p className="text-gray-600">Get in Touch</p>
-        <h1 className="md:text-5xl text-3xl font-semibold">Contact Me</h1>
+        <p className="text-gray-600">{t("contact.getInTouch")}</p>
+        <h1 className="md:text-5xl text-3xl font-semibold">
+          {t("contact.contactMe")}
+        </h1>
       </div>
       <div
         className={`contact-info-upper-container rounded-lg md:border border-gray-400 bg-white p-2 mb-8 ${
@@ -40,7 +44,7 @@ const ContactSection = () => {
                 className="hover:text-gray-600 hover:underline"
                 href="mailto:dipa46alhaza@gmail.com"
               >
-                dipa46alhaza@gmail.com
+                {t("contact.email")}
               </a>
             </p>
           </div>
@@ -54,7 +58,7 @@ const ContactSection = () => {
                 className="hover:text-gray-600 hover:underline"
                 href="https://www.linkedin.com/in/dpaalh/"
               >
-                LinkedIn
+                {t("contact.linkedIn")}
               </a>
             </p>
           </div>
@@ -68,7 +72,7 @@ const ContactSection = () => {
                 className="hover:text-gray-600 hover:underline"
                 href="https://github.com/dpalhz"
               >
-                Github
+                {t("contact.github")}
               </a>
             </p>
           </div>

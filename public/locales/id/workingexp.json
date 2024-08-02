@@ -1,0 +1,16 @@
+{
+  "experiences": [
+    {
+      "role": "Insinyur Perangkat Lunak",
+      "company": "Perusahaan Teknologi",
+      "duration": "Jan 2023 - Sekarang",
+      "description": "Mengembangkan dan memelihara aplikasi web menggunakan Java dan React."
+    },
+    {
+      "role": "Magang",
+      "company": "Perusahaan Lain",
+      "duration": "Jun 2022 - Des 2022",
+      "description": "Membantu dalam pengembangan layanan backend menggunakan Python dan Django."
+    }
+  ]
+}

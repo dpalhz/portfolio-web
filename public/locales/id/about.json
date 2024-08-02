@@ -1,0 +1,17 @@
+{
+  "about": {
+    "sectionTitle": "Tentang Saya",
+    "getToKnow": "Kenali Lebih Lanjut",
+    "education": {
+      "title": "Pendidikan",
+      "year": "Tahun terakhir",
+      "degree": "Sarjana Sistem Informasi"
+    },
+    "experience": {
+      "title": "Pengalaman",
+      "years": "2+ tahun",
+      "role": "Full Stack Developer"
+    },
+    "description": "Sebagai mahasiswa Sistem Informasi di Universitas Indonesia, saya memiliki minat yang besar dalam pengembangan web dan solusi berbasis AI. Menguasai Java, Python, dan kerangka kerja web modern, serta memiliki pengalaman langsung di Google Cloud Platform (GCP), saya telah mengasah keterampilan teknis saya melalui proyek akademik dan praktis. Saya berambisi untuk memperdalam keahlian saya dalam pengembangan full-stack dan bertransisi ke peran arsitek perangkat lunak, merancang solusi perangkat lunak yang tangguh. Saya antusias untuk berkontribusi pada proyek-proyek inovatif dan berkolaborasi dengan profesional yang sejalan."
+  }
+}

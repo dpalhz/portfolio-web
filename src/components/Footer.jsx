@@ -1,4 +1,8 @@
+import { useTranslation } from "react-i18next";
+
 function Footer() {
+  const { t } = useTranslation("footer");
+
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
@@ -14,30 +18,30 @@ function Footer() {
             onClick={() => scrollToSection("about")}
             className="nav-link cursor-pointer"
           >
-            About
+            {t("about")}
           </button>
           <button
             onClick={() => scrollToSection("experience")}
             className="nav-link hover:text-gray-600 cursor-pointer"
           >
-            Experience
+            {t("experience")}
           </button>
           <button
             onClick={() => scrollToSection("projects")}
             className="nav-link hover:text-gray-600 cursor-pointer"
           >
-            Projects
+            {t("projects")}
           </button>
           <button
             onClick={() => scrollToSection("contact")}
             className="nav-link hover:text-gray-600 cursor-pointer"
           >
-            Contact
+            {t("contact")}
           </button>
         </div>
       </div>
       <div className="footer-copyright text-gray-700 text-lg text-center">
-        Copyright © 2024 Dipa Alhaza. All Rights Reserved.
+        {t("copyright")}
       </div>
     </div>
   );

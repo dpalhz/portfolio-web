@@ -1,8 +1,10 @@
 import experience from "../assets/experience.png";
 import education from "../assets/education.png";
 import { useInView } from "react-intersection-observer";
+import { useTranslation } from "react-i18next";
 
 const AboutSection = () => {
+  const { t } = useTranslation("about");
   const { ref: ref1, inView: inView1 } = useInView({
     triggerOnce: false,
     threshold: 0.1,
@@ -25,12 +27,12 @@ const AboutSection = () => {
           ref={ref1}
           className={`${
             inView1 ? "fadeInTwo" : ""
-          } p-6 flex-1 bg-white rounded-lg flex justify-center text-center md:text-left `}
+          } p-6 flex-1 bg-white rounded-lg flex justify-center text-center md:text-left`}
         >
           <div className="flex flex-col items-center">
-            <h6 className="text-gray-600">Get to know More</h6>
+            <h6 className="text-gray-600">{t("about.getToKnow")}</h6>
             <h1 className="md:text-5xl text-3xl font-semibold mb-4 nav-link">
-              About Me
+              {t("about.sectionTitle")}
             </h1>
           </div>
         </section>
@@ -42,19 +44,19 @@ const AboutSection = () => {
           <div className="border p-10 h-60 rounded-xl flex flex-col items-center text-gray-600 hover:shadow-lg">
             <img className="md:w-16 w-12" src={education} alt="education" />
             <h3 className="mb-4 font-semibold md:text-xl text-lg text-black">
-              Education
+              {t("about.education.title")}
             </h3>
-            <p>Final year</p>
-            <p>Bachelor of Information Systems</p>
+            <p>{t("about.education.year")}</p>
+            <p>{t("about.education.degree")}</p>
           </div>
 
           <div className="border p-10 h-60 rounded-xl flex flex-col items-center text-gray-600 hover:shadow-lg">
             <img className="md:w-16 w-12" src={experience} alt="experience" />
             <h3 className="mb-4 font-semibold md:text-xl text-lg text-black">
-              Experiences
+              {t("about.experience.title")}
             </h3>
-            <p>2+ years</p>
-            <p>Full Stack Developer</p>
+            <p>{t("about.experience.years")}</p>
+            <p>{t("about.experience.role")}</p>
           </div>
         </section>
 
@@ -62,16 +64,9 @@ const AboutSection = () => {
           ref={ref3}
           className={`${
             inView3 ? "fadeInTwo" : ""
-          } mt-5 text-center text-gray-600 `}
+          } mt-5 text-center text-gray-600`}
         >
-          As an Information Systems undergraduate at Universitas Indonesia, I am
-          passionate about web development and AI-driven solutions. Proficient
-          in Java, Python, and modern web frameworks, with hands-on experience
-          in Google Cloud Platform (GCP), I have honed my technical skills
-          through academic and practical projects. I aim to deepen my expertise
-          in full-stack development and transition into a software architect
-          role, designing robust software solutions. Eager to contribute to
-          innovative projects and collaborate with like-minded professionals.
+          {t("about.description")}
         </section>
       </>
     </section>

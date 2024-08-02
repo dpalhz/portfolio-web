@@ -4,8 +4,11 @@ import github from "../assets/github.png";
 import linkedin from "../assets/linkedin.png";
 import TypingAnimation from "./TypingAnimation";
 import myCV from "../assets/mycv.pdf";
+import { useTranslation } from "react-i18next";
 
 const ProfileSection = () => {
+  const { t } = useTranslation("profileSection");
+
   const handleDownloadCV = () => {
     window.open(myCV); // Update the path to the PDF file
   };
@@ -25,17 +28,17 @@ const ProfileSection = () => {
 
       <div className="text-center md:text-left md:mt-0">
         <div className="md:text-5xl text-3xl h-12 font-bold mb-4">
-          <TypingAnimation text="Web Developer" />
+          <TypingAnimation text={t("title")} />
         </div>
         <div className="title md:text-3xl text-xl font-medium mb-4 fadeIn">
-          I'm Dipa
+          {t("intro")}
         </div>
         <div className="fadeIn">
           <p className="text-gray-600 md:text-2xl text-lg font-thin">
-            I am an undergraduate student of Information Systems
+            {t("description1")}
           </p>
           <p className="text-gray-600 md:text-2xl text-lg font-thin">
-            at Indonesia University
+            {t("description2")}
           </p>
         </div>
 
@@ -59,7 +62,7 @@ const ProfileSection = () => {
             className="color md:w-32 w-28 text-sm md:text-base bg-black rounded-lg hover:shadow-slate-300 hover:shadow-xl hover:-translate-y-[0.5px] hover:text-gray-300 p-3"
             onClick={handleDownloadCV}
           >
-            Download CV
+            {t("downloadCV")}
           </button>
         </div>
       </div>

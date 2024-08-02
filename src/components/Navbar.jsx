@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useTranslation("navbar");
 
   const closeNavbar = () => {
     setIsOpen(false);
@@ -57,26 +60,27 @@ const Navbar = () => {
           className="nav-link hover:text-gray-700"
           onClick={() => scrollToSection("about")}
         >
-          About
+          {t("about")}
         </button>
         <button
           className="nav-link hover:text-gray-700"
           onClick={() => scrollToSection("experience")}
         >
-          Experiences
+          {t("experience")}
         </button>
         <button
           className="nav-link hover:text-gray-700"
           onClick={() => scrollToSection("projects")}
         >
-          Projects
+          {t("projects")}
         </button>
         <button
           className="nav-link hover:text-gray-700"
           onClick={() => scrollToSection("contact")}
         >
-          Contact
+          {t("contact")}
         </button>
+        <LanguageSwitcher />
       </div>
     </nav>
   );

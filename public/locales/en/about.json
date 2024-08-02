@@ -1,0 +1,17 @@
+{
+  "about": {
+    "sectionTitle": "About Me",
+    "getToKnow": "Get to know More",
+    "education": {
+      "title": "Education",
+      "year": "Final year",
+      "degree": "Bachelor of Information Systems"
+    },
+    "experience": {
+      "title": "Experiences",
+      "years": "2+ years",
+      "role": "Full Stack Developer"
+    },
+    "description": "As an Information Systems undergraduate at Universitas Indonesia, I am passionate about web development and AI-driven solutions. Proficient in Java, Python, and modern web frameworks, with hands-on experience in Google Cloud Platform (GCP), I have honed my technical skills through academic and practical projects. I aim to deepen my expertise in full-stack development and transition into a software architect role, designing robust software solutions. Eager to contribute to innovative projects and collaborate with like-minded professionals."
+  }
+}

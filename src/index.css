@@ -2,3 +2,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .transition-transform {
+        transition: transform 0.3s ease;
+    }
+}
