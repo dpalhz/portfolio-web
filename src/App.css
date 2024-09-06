@@ -6,10 +6,9 @@
   box-sizing: border-box;
 }
 
-/* Custom CSS for link underline animation */
+/* Light Mode Styles */
 .nav-link {
   position: relative;
-  color: black;
   text-decoration: none;
 }
 
@@ -22,11 +21,23 @@
   margin-top: 5px;
   left: 0;
   background: black;
+  /* Light mode underline color */
   transition: width 0.3s ease, left 0.3s ease;
 }
 
 .nav-link:hover::after {
   width: 100%;
+}
+
+/* Dark Mode Styles */
+html.dark .nav-link {
+  color: white;
+  /* Dark mode text color */
+}
+
+html.dark .nav-link::after {
+  background: white;
+  /* Dark mode underline color */
 }
 
 /* Keyframes for image fade-in animation */
@@ -69,36 +80,12 @@
   opacity: 0;
 }
 
-
 .fadeInTwo {
   animation: fadeIn 1.5s ease forwards;
   opacity: 0;
 }
 
-
-
-.fadeIn:nth-of-type(1) {
-  animation-delay: 0.4s;
-}
-
-.fadeIn:nth-of-type(2) {
-  animation-delay: 0.8s;
-}
-
-.fadeIn:nth-of-type(3) {
-  animation-delay: 1.2s;
-}
-
-.fadeIn:nth-of-type(4) {
-  animation-delay: 1.6s;
-}
-
-.fadeIn:nth-of-type(5) {
-  animation-delay: 2s;
-}
-
-
-/* Keyframes for slide-in animations */
+/* Slide-in animations */
 @keyframes slideInFromLeft {
   0% {
     transform: translateX(-40px);
@@ -115,24 +102,12 @@
   animation: slideInFromLeft 0.5s ease-out;
 }
 
-@keyframes slide-in {
-  from {
-    transform: translateY(5%);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+/* Dark Mode Slide-in Example */
+html.dark .animate-scroll-in {
+  animation: slideInFromLeft 0.5s ease-out;
 }
 
-.animate-slide-in {
-  animation: slide-in 0.5s ease-out forwards;
-}
-
-
-/* Add this CSS to your styles.css or Tailwind CSS file */
+/* Hamburger animation */
 .hamburger.open span:nth-child(1) {
   transform: rotate(45deg) translate(5px, 5px);
 }
@@ -147,4 +122,32 @@
 
 .transition-transform {
   transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Dark Mode Backgrounds */
+
+html.dark {
+  background-color: #030712;
+  /* Dark mode background color */
+}
+
+html.dark .fadeIn,
+html.dark .fadeInOne,
+html.dark .fadeInTwo {
+  color: white;
+  /* Dark mode text color for fade-in elements */
+}
+
+/* You can continue to add more dark mode conditions as needed */
+
+/* TypingAnimation.css */
+html.dark .neon-letter {
+  color: #fff;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7),
+    0 0 10px rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(255, 255, 255, 0.3),
+    0 0 40px rgba(0, 255, 255, 0.5),
+    0 0 80px rgba(0, 255, 255, 0.6);
+  display: inline-block;
+  transition: all 0.3s ease;
 }

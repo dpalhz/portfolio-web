@@ -41,7 +41,7 @@ const ContactSection = () => {
             </div>
             <p className="md:text-lg">
               <a
-                className="hover:text-gray-600 hover:underline"
+                className="hover:text-gray-600 hover:underline dark:text-gray-400"
                 href="mailto:dipa46alhaza@gmail.com"
               >
                 {t("contact.email")}
@@ -55,7 +55,7 @@ const ContactSection = () => {
             </div>
             <p className="md:text-lg">
               <a
-                className="hover:text-gray-600 hover:underline"
+                className="hover:text-gray-600 hover:underline dark:text-gray-400"
                 href="https://www.linkedin.com/in/dpaalh/"
               >
                 {t("contact.linkedIn")}
@@ -69,7 +69,7 @@ const ContactSection = () => {
             </div>
             <p className="md:text-lg">
               <a
-                className="hover:text-gray-600 hover:underline"
+                className="hover:text-gray-600 hover:underline dark:text-gray-400"
                 href="https://github.com/dpalhz"
               >
                 {t("contact.github")}

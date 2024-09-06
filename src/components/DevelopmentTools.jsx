@@ -5,11 +5,11 @@ const experiences = [
   {
     icon: "./svg/Visual Studio Code (VS Code).svg",
     title: "VS Code",
-    levelKey: "experienced",
+    level: "experienced",
   },
   { icon: "./svg/GitHub.svg", title: "GitHub", level: "experienced" },
   { icon: "./svg/Git.svg", title: "Git", level: "experienced" },
-  { icon: "./svg/DBeaver.svg", title: "DBver", level: "experienced" },
+  { icon: "./svg/DBeaver.svg", title: "DBeaver", level: "experienced" },
 ];
 
 const DevelopmentToolsExperience = () => {

@@ -28,7 +28,7 @@ const ProjectCard = ({ project }) => {
         setCurrentImageIndex(
           (prevIndex) => (prevIndex + 1) % project.images.length
         );
-      }, 2000); // Ganti gambar setiap 2 detik
+      }, 2000); // Change image every 2 seconds
 
       setCurrentImageIndex(0);
     };
@@ -42,7 +42,7 @@ const ProjectCard = ({ project }) => {
   return (
     <div
       ref={ref}
-      className={`relative border p-5 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 ${
+      className={`relative border p-5 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 bg-white dark:bg-gray-800 border-gray-300 dark:border ${
         inView ? "fadeInOne" : ""
       }`}
       onMouseEnter={handleMouseEnter}
@@ -55,7 +55,7 @@ const ProjectCard = ({ project }) => {
           className="rounded-xl mb-5 w-full object-cover h-80"
         />
         {hovered && (
-          <div className="text-white absolute inset-0 bg-gray-600 bg-opacity-70 p-5 flex flex-col justify-end items-left transition-opacity duration-300 animate-slide-in rounded-xl">
+          <div className="text-white absolute inset-0 bg-gray-600 bg-opacity-70 dark:bg-gray-900 dark:bg-opacity-80 p-5 flex flex-col justify-end items-left transition-opacity duration-300 animate-slide-in rounded-xl">
             <p>
               {t("buildWith")}: {project.buildWith.join(", ")}
             </p>
@@ -68,17 +68,19 @@ const ProjectCard = ({ project }) => {
           </div>
         )}
       </div>
-      <h2 className="text-3xl font-bold mb-2 text-center">{project.name}</h2>
+      <h2 className="text-3xl font-bold mb-2 text-center text-gray-900 dark:text-gray-100">
+        {project.name}
+      </h2>
       <div className="flex justify-center gap-5 mt-5">
         <a
           href={project.github}
-          className="text-gray-900 border-gray-950 border py-2 px-4 rounded-xl hover:bg-gray-950 hover:text-white transition duration-300"
+          className="dark:text-gray-10 border py-2 px-4 rounded-xl hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition  duration-300"
         >
           GitHub
         </a>
         <a
           href={project.liveDemo}
-          className="text-gray-900 border-gray-950 border py-2 px-4 rounded-xl hover:bg-gray-950 hover:text-white transition duration-300"
+          className="dark:text-gray-10 border py-2 px-4 rounded-xl hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition  duration-300"
         >
           Live Demo
         </a>

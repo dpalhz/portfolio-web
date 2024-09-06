@@ -40,7 +40,9 @@ const ProjectsSection = () => {
         }`}
         ref={ref}
       >
-        <p className="text-gray-600">{t("browseMyRecent")}</p>
+        <p className="text-gray-600 dark:text-gray-400">
+          {t("browseMyRecent")}
+        </p>
         <h1 className="md:text-5xl text-3xl font-semibold nav-link">
           {t("projects")}
         </h1>

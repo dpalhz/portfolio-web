@@ -17,7 +17,7 @@ const ExperienceSection = () => {
           inView1 ? "fadeInTwo" : ""
         }`}
       >
-        <h5 className="text-gray-600">Explore</h5>
+        <h5 className="text-gray-600 dark:text-gray-400">Explore</h5>
         <h2 className="experience-sub-title md:text-5xl text-3xl font-semibold mb-8 nav-link">
           My Experiences
         </h2>

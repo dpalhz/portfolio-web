@@ -6,7 +6,7 @@ const WorkingExperience = () => {
 
   return (
     <div className="p-10 rounded-xl mb-10">
-      <h2 className="text-3xl font-semibold text-gray-600 mb-10">
+      <h2 className="text-3xl font-semibold text-gray-600 dark:text-white mb-10">
         Working Experiences
       </h2>
       <section className="relative">

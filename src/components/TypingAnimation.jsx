@@ -1,11 +1,18 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect } from "react";
 
-const TypingAnimation = ({ text, speed = 150, delay = 500 }) => {
+const TypingAnimation = ({
+  text,
+  speed = 150,
+  delay = 500,
+  cursorBlinkSpeed = 500,
+}) => {
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [index, setIndex] = useState(0);
+  const [isCursorVisible, setIsCursorVisible] = useState(true);
 
+  // Typing logic
   useEffect(() => {
     let typingTimeout;
 
@@ -31,7 +38,27 @@ const TypingAnimation = ({ text, speed = 150, delay = 500 }) => {
     return () => clearTimeout(typingTimeout);
   }, [index, isDeleting, text, speed, delay]);
 
-  return <span>{displayedText}</span>;
+  // Cursor blinking logic
+  useEffect(() => {
+    const cursorBlinkTimeout = setInterval(() => {
+      setIsCursorVisible((prev) => !prev);
+    }, cursorBlinkSpeed);
+
+    return () => clearInterval(cursorBlinkTimeout);
+  }, [cursorBlinkSpeed]);
+
+  return (
+    <span>
+      {displayedText.split("").map((char, idx) => (
+        <span key={idx} className="neon-letter">
+          {char === " " ? "\u00A0" /* Non-breaking space */ : char}
+        </span>
+      ))}
+      <span style={{ visibility: isCursorVisible ? "visible" : "hidden" }}>
+        |
+      </span>
+    </span>
+  );
 };
 
 export default TypingAnimation;
