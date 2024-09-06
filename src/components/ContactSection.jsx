@@ -24,7 +24,7 @@ const ContactSection = () => {
         ref={ref1}
       >
         <p className="text-gray-600">{t("contact.getInTouch")}</p>
-        <h1 className="md:text-5xl text-3xl font-semibold">
+        <h1 className="md:text-5xl text-3xl font-semibold nav-link">
           {t("contact.contactMe")}
         </h1>
       </div>

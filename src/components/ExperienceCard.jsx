@@ -20,7 +20,7 @@ const ExperienceCard = ({ title, experiences }) => {
         {experiences.map((exp, index) => (
           <div key={index} className="flex gap-2">
             <img
-              className="md:w-14 w-10"
+              className="md:w-14 w-10 dark:bg-white dark:rounded-full"
               src={exp.icon}
               alt={`${exp.title} Icon`}
             />

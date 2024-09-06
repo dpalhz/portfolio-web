@@ -7,7 +7,7 @@ const experiences = [
   {
     icon: "./svg/JavaScript.svg",
     title: "JavaScript",
-    level: "Intermediate",
+    level: "intermediate",
   },
   {
     icon: "./svg/Tailwind CSS.svg",

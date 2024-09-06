@@ -7,7 +7,7 @@ import myCV from "../assets/mycv.pdf";
 import { useTranslation } from "react-i18next";
 
 const ProfileSection = () => {
-  const { t } = useTranslation("profileSection");
+  const { t } = useTranslation("profile");
 
   const handleDownloadCV = () => {
     window.open(myCV); // Update the path to the PDF file
