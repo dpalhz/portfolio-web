@@ -34,7 +34,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="dark:bg-gray-900 dark:shadow-[0_0_10px_rgba(255,255,255,0.8)] fixed top-0 left-0 right-0 z-50 bg-white flex justify-between items-center py-4 px-5 md:px-10 shadow-md">
+    <nav className="dark:bg-gray-900 dark:shadow-[0_0_10px_rgba(255,255,255,0.8)] fixed top-0 left-0 right-0 z-50 bg-white flex justify-between lg:justify-around items-center py-4 px-5 md:px-10 shadow-md">
       <div className="logo text-2xl font-semibold dark:text-white">
         <a href="/" onClick={() => window.location.reload()}>
           Dipa Alhaza

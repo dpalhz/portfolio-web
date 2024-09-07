@@ -16,7 +16,7 @@ const ExperienceCard = ({ title, experiences }) => {
       <h2 className="md:text-3xl text-xl font-semibold text-gray-600 dark:text-gray-200 mb-10">
         {title}
       </h2>
-      <section className="grid md:grid-cols-3 grid-cols-2 gap-5">
+      <section className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-5">
         {experiences.map((exp, index) => (
           <div key={index} className="flex gap-2">
             <img
