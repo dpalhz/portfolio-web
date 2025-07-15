@@ -1,6 +1,3 @@
-import FrontendExperience from "./FrontendExperience";
-import BackendExperience from "./BackendExperience";
-import DevelopmentToolsExperience from "./DevelopmentTools";
 import WorkingExperience from "./WorkingExperience";
 import { useInView } from "react-intersection-observer";
 
@@ -24,12 +21,8 @@ const ExperienceSection = () => {
         <div className="article-container flex flex-wrap justify-center md:justify-between gap-8"></div>
       </div>
       <section className="md:flex justify-center gap-2">
-        <section className="flex flex-col gap-10">
-          <FrontendExperience />
-          <BackendExperience />
-          <DevelopmentToolsExperience />
-        </section>
-        <section className="md:w-2/5">
+        <section className="flex flex-col gap-10"></section>
+        <section className="">
           <WorkingExperience />
         </section>
       </section>
