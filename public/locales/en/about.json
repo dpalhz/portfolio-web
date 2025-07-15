@@ -4,14 +4,14 @@
     "getToKnow": "Get to know More",
     "education": {
       "title": "Education",
-      "year": "Final year",
+      "year": "2025 Graduate",
       "degree": "Bachelor of Information Systems"
     },
     "experience": {
       "title": "Experiences",
       "years": "2+ years",
-      "role": "Full Stack Developer"
+      "role": "Software Engineer"
     },
-    "description": "As an Information Systems undergraduate at Universitas Indonesia, I am passionate about web development and AI-driven solutions. Proficient in Java, Python, and modern web frameworks, with hands-on experience in Google Cloud Platform (GCP), I have honed my technical skills through academic and practical projects. I aim to deepen my expertise in full-stack development and transition into a software architect role, designing robust software solutions. Eager to contribute to innovative projects and collaborate with like-minded professionals."
+    "description": "Fresh graduate of Information Systems from Universitas Indonesia with a proven track record in full-stack development and cloud computing. Skilled in Java, Python, Next.js, Django, and Spring Boot, with hands-on experience deploying solutions on Google Cloud Platform. Certified Google Associate Cloud Engineer, I excel at designing and building scalable, maintainable applications and am eager to drive impactful projects in a collaborative, innovation-driven environment."
   }
 }

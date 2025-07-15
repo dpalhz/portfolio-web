@@ -2,7 +2,7 @@
   "projectsList": [
     {
       "id": 3,
-      "title": "Otomatisasi Email Dingin",
+      "title": "Otomatisasi Pembuatan Email",
       "images": [
         { "src": "project-2.png", "description": "Dashboard" },
         { "src": "project-1.png", "description": "Pengaturan Kampanye" },

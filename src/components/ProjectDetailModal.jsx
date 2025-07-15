@@ -143,7 +143,7 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
                   />
 
                   <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-                    <p className="text-sm md:text-base mb-3">
+                    <p className="text-sm md:text-base mb-3 text-white/80">
                       {currentImage.description}
                     </p>
                     <div className="flex justify-between items-center">
@@ -186,7 +186,7 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="bg-white/10 text-xs font-medium px-2.5 py-1 rounded-full"
+                          className="bg-gray-900 dark:bg-white/10 text-white/90 text-xs font-medium px-2.5 py-1 rounded-full"
                         >
                           {tech}
                         </span>
@@ -202,7 +202,6 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
                       className="text-center px-4 py-2 rounded-lg transition"
                     >
                       <FaChevronUp className="inline-block rotate-180 mr-1" />
-                      <span>{t("backToImage")}</span>
                     </button>
                   </div>
                 </motion.div>
@@ -213,9 +212,9 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
           {/* close button */}
           <button
             onClick={onClose}
-            className="absolute top-3 right-3 bg-black/50 rounded-full p-1.5 hover:bg-black/80 transition-colors z-10"
+            className="absolute top-3 right-3 bg-gray-600 rounded-full p-1.5 hover:bg-gray-700 transition-colors z-10"
           >
-            <FaTimes size={18} />
+            <FaTimes className="text-white dark:text-white/90" size={18} />
           </button>
         </motion.div>
       </div>
