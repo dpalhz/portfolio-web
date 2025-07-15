@@ -1,16 +1,28 @@
 {
   "experiences": [
     {
-      "role": "Insinyur Perangkat Lunak",
-      "company": "Perusahaan Teknologi",
-      "duration": "Jan 2023 - Sekarang",
-      "description": "Mengembangkan dan memelihara aplikasi web menggunakan Java dan React."
+      "role": "Magang Fullstack Engineer",
+      "company": "Dibimbing.id",
+      "duration": "Sep 2024 - Des 2024",
+      "description": "Berkontribusi pada desain sistem dan pengembangan fullstack untuk platform penerimaan mahasiswa menggunakan Golang dan Next.js. Menerapkan clean code architecture dan mengoordinasikan progres pengembangan dalam meeting tim."
     },
     {
-      "role": "Magang",
-      "company": "Perusahaan Lain",
-      "duration": "Jun 2022 - Des 2022",
-      "description": "Membantu dalam pengembangan layanan backend menggunakan Python dan Django."
+      "role": "Asisten Pengajar Statistik Terapan",
+      "company": "Fakultas Ilmu Komputer, Universitas Indonesia",
+      "duration": "Sep 2023 - Jun 2024",
+      "description": "Membantu merancang materi tugas, melakukan penilaian, dan memfasilitasi komunikasi antara dosen dan mahasiswa pada mata kuliah Statistik Terapan."
+    },
+    {
+      "role": "Peserta Cohort Cloud Computing",
+      "company": "Bangkit Academy oleh Google, Tokopedia, Gojek, & Traveloka",
+      "duration": "Feb 2024 - Jun 2024",
+      "description": "Menyelesaikan jalur Cloud Computing dengan pelatihan layanan Google Cloud. Mengembangkan sistem otomatisasi email dingin berbasis web menggunakan Django, Celery, Redis, dan integrasi GPT dari OpenAI."
+    },
+    {
+      "role": "Fullstack Developer (Proyek Capstone dengan Linguo ID)",
+      "company": "Fakultas Ilmu Komputer, Universitas Indonesia",
+      "duration": "Feb 2024 - Jun 2024",
+      "description": "Membangun platform edukasi berbasis web dengan fitur LMS, blog, dan kemitraan. Menangani pengembangan frontend (React.js) dan backend (Spring Boot) serta penyusunan dokumentasi lengkap."
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "projectsList": [
+    {
+      "id": 3,
+      "title": "Cold Email Automation",
+      "images": [
+        { "src": "project-2.png", "description": "Dashboard" },
+        { "src": "project-1.png", "description": "Campaign Setup" },
+        { "src": "project-3.png", "description": "Reports" }
+      ],
+      "technologies": ["Vue", "Express", "MySQL"],
+      "fullDescription": "Automated cold email sender with campaign management and reporting.",
+      "devTime": 60,
+      "github": "https://github.com/yourrepo/cold-email-automation",
+      "liveDemo": "https://yourliveproject3.com"
+    },
+
+    {
+      "id": 2,
+      "title": "Unimate Website",
+      "images": [
+        { "src": "project-1.png", "description": "Hero Section" },
+        { "src": "project-3.png", "description": "Course List" },
+        { "src": "project-1.png", "description": "Contact Page" }
+      ],
+      "technologies": ["React", "Node.js", "MongoDB"],
+      "fullDescription": "Educational platform website for managing courses and students.",
+      "devTime": 45,
+      "github": "https://github.com/yourrepo/unimate-website",
+      "liveDemo": "https://yourliveproject2.com"
+    },
+    {
+      "id": 1,
+      "title": "Simple Notes App",
+      "images": [
+        { "src": "project-1.png", "description": "Login Page" },
+        { "src": "project-3.png", "description": "Notes List" },
+        { "src": "project-1.png", "description": "Add/Edit Note" }
+      ],
+      "technologies": ["React", "Node.js", "MongoDB"],
+      "fullDescription": "A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes.",
+      "devTime": 30,
+      "github": "https://github.com/yourrepo/simple-notes-app",
+      "liveDemo": "https://yourliveproject1.com"
+    }
+  ]
+}

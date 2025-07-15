@@ -1,0 +1,47 @@
+{
+  "projectsList": [
+    {
+      "id": 3,
+      "title": "Otomatisasi Email Dingin",
+      "images": [
+        { "src": "project-2.png", "description": "Dashboard" },
+        { "src": "project-1.png", "description": "Pengaturan Kampanye" },
+        { "src": "project-3.png", "description": "Laporan" }
+      ],
+      "technologies": ["Vue", "Express", "MySQL"],
+      "fullDescription": "Pengirim email dingin otomatis dengan manajemen kampanye dan pelaporan.",
+      "devTime": 60,
+      "github": "https://github.com/yourrepo/cold-email-automation",
+      "liveDemo": "https://yourliveproject3.com"
+    },
+
+    {
+      "id": 2,
+      "title": "Website Unimate",
+      "images": [
+        { "src": "project-1.png", "description": "Bagian Hero" },
+        { "src": "project-3.png", "description": "Daftar Kursus" },
+        { "src": "project-1.png", "description": "Halaman Kontak" }
+      ],
+      "technologies": ["React", "Node.js", "MongoDB"],
+      "fullDescription": "Platform website edukasi untuk mengelola kursus dan siswa.",
+      "devTime": 45,
+      "github": "https://github.com/yourrepo/unimate-website",
+      "liveDemo": "https://yourliveproject2.com"
+    },
+    {
+      "id": 1,
+      "title": "Aplikasi Catatan Sederhana",
+      "images": [
+        { "src": "project-1.png", "description": "Halaman Login" },
+        { "src": "project-3.png", "description": "Daftar Catatan" },
+        { "src": "project-1.png", "description": "Tambah/Ubah Catatan" }
+      ],
+      "technologies": ["React", "Node.js", "MongoDB"],
+      "fullDescription": "Aplikasi sederhana untuk menulis dan mengelola catatan. Dibangun dengan MERN stack untuk keperluan belajar.",
+      "devTime": 30,
+      "github": "https://github.com/yourrepo/simple-notes-app",
+      "liveDemo": "https://yourliveproject1.com"
+    }
+  ]
+}

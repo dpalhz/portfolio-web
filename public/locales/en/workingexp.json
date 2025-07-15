@@ -1,16 +1,28 @@
 {
   "experiences": [
     {
-      "role": "Software Engineer",
-      "company": "Tech Company",
-      "duration": "Jan 2023 - Present",
-      "description": "Developing and maintaining web applications using Java and React."
+      "role": "Fullstack Engineer Intern",
+      "company": "Dibimbing.id",
+      "duration": "Sep 2024 - Dec 2024",
+      "description": "Contributed to system design and fullstack development of a university admission platform using Golang and Next.js. Implemented clean code architecture and coordinated development progress in team meetings."
     },
     {
-      "role": "Intern",
-      "company": "Another Company",
-      "duration": "Jun 2022 - Dec 2022",
-      "description": "Assisted in the development of backend services using Python and Django."
+      "role": "Teaching Assistant of Applied Statistics",
+      "company": "Faculty of Computer Science, Universitas Indonesia",
+      "duration": "Sep 2023 - Jun 2024",
+      "description": "Assisted in designing coursework, grading, and facilitating communication between lecturer and students in Applied Statistics."
+    },
+    {
+      "role": "Cloud Computing Cohort Participant",
+      "company": "Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka",
+      "duration": "Feb 2024 - Jun 2024",
+      "description": "Completed the Cloud Computing track with training in Google Cloud services. Developed a web-based cold email automation system using Django, Celery, Redis, and OpenAI's GPT integration."
+    },
+    {
+      "role": "Fullstack Developer (Capstone Project with Linguo ID)",
+      "company": "Faculty of Computer Science, Universitas Indonesia",
+      "duration": "Feb 2024 - Jun 2024",
+      "description": "Built a feature-rich education web platform supporting LMS, blog, and partnerships. Handled both frontend (React.js) and backend (Spring Boot) development with full documentation delivery."
     }
   ]
 }

@@ -13,7 +13,10 @@ const ThemeToggle = lazy(() => import("./components/ThemeToggle"));
 function App() {
   return (
     <>
-      <Navbar />
+      {" "}
+      <header>
+        <Navbar className="relative" />
+      </header>
       <main className="relative">
         {/* Scroll Up Button */}
         <div
