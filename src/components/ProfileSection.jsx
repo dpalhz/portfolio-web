@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
-import profilePicture from "../assets/ceo.png";
+import profilePicture from "../assets/profile.png";
 import github from "../assets/github.png";
 import linkedin from "../assets/linkedin.png";
 import TypingAnimation from "./TypingAnimation";
@@ -14,10 +14,10 @@ const ProfileSection = () => {
   };
 
   return (
-    <section className="flex flex-col md:flex-row items-center justify-center md:justify-around px-10 py-20 gap-10">
+    <section className="flex flex-col md:flex-row items-center justify-center md:justify-around px-10 py-20 gap-10 mt-10">
       <div className="rounded-full hover:shadow-lg hover:scale-105 hover:translate-y-1 transition-all">
         <img
-          className="rounded-full md:h-[30rem] h-80 object-cover animate-image dark:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-shadow bg-white"
+          className="rounded-full md:h-[30rem] h-80 object-cover animate-image dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-shadow "
           src={profilePicture}
           alt="Profile"
         />
