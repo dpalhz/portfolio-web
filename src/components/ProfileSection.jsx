@@ -3,7 +3,7 @@ import profilePicture from "../assets/profile.png";
 import github from "../assets/github.png";
 import linkedin from "../assets/linkedin.png";
 import TypingAnimation from "./TypingAnimation";
-import myCV from "../assets/mycv.pdf";
+import myCV from "../assets/cv/my-cv.pdf";
 import { useTranslation } from "react-i18next";
 
 const ProfileSection = () => {
