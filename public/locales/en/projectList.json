@@ -1,47 +1,62 @@
 {
   "projectsList": [
     {
-      "id": 3,
+      "id": 1,
       "title": "Cold Email Automation",
       "images": [
-        { "src": "project-2.png", "description": "Dashboard" },
-        { "src": "project-1.png", "description": "Campaign Setup" },
-        { "src": "project-3.png", "description": "Reports" }
+        {
+          "src": "/src/assets/projects/cold-email/1.png",
+          "description": "Login Page"
+        },
+        {
+          "src": "/src/assets/projects/cold-email/2.png",
+          "description": "Email Dashboard"
+        },
+        {
+          "src": "/src/assets/projects/cold-email/3.png",
+          "description": "Email Content Generation"
+        },
+        {
+          "src": "/src/assets/projects/cold-email/4.png",
+          "description": "Contact Data Management"
+        }
       ],
-      "technologies": ["Vue", "Express", "MySQL"],
-      "fullDescription": "Automated cold email sender with campaign management and reporting.",
-      "devTime": 60,
-      "github": "https://github.com/yourrepo/cold-email-automation",
-      "liveDemo": "https://yourliveproject3.com"
+      "technologies": ["Django", "jQuery", "Celery", "PostgreSQL"],
+      "fullDescription": "**Cold Email Automation with AI (Bangkit Academy, May – Jun 2024)**\n\nDeveloped a web-based automation system to generate and personalize cold emails using GPT-based prompts.\n\n- Integrated OpenAI’s GPT model to generate context-based email content tailored for internal company outreach.\n- Built with the Django fullstack framework, featuring asynchronous task management using Celery and Redis.\n- Enabled scheduling, editing, and previewing of email drafts using a dynamic HTML template interface.\n- Implemented a contact management system with CSV import/export functionality for efficient data handling.",
+      "devTime": "30 Days",
+      "github": "https://github.com/dpalhz/cold-email",
+      "liveDemo": null
     },
-
     {
       "id": 2,
       "title": "Unimate Website",
       "images": [
-        { "src": "project-1.png", "description": "Hero Section" },
-        { "src": "project-3.png", "description": "Course List" },
-        { "src": "project-1.png", "description": "Contact Page" }
+        {
+          "src": "/src/assets/projects/unimate/1.png",
+          "description": "Registration Page"
+        },
+        {
+          "src": "/src/assets/projects/unimate/2.png",
+          "description": "Home & Partnerships Page"
+        },
+        {
+          "src": "/src/assets/projects/unimate/3.png",
+          "description": "Login & Class Enrollment Page"
+        },
+        {
+          "src": "/src/assets/projects/unimate/4.png",
+          "description": "Blogs & Articles Page with Quizzes"
+        },
+        {
+          "src": "/src/assets/projects/unimate/5.png",
+          "description": "Revenue Monitoring & Available Courses List"
+        }
       ],
-      "technologies": ["React", "Node.js", "MongoDB"],
-      "fullDescription": "Educational platform website for managing courses and students.",
-      "devTime": 45,
-      "github": "https://github.com/yourrepo/unimate-website",
-      "liveDemo": "https://yourliveproject2.com"
-    },
-    {
-      "id": 1,
-      "title": "Simple Notes App",
-      "images": [
-        { "src": "project-1.png", "description": "Login Page" },
-        { "src": "project-3.png", "description": "Notes List" },
-        { "src": "project-1.png", "description": "Add/Edit Note" }
-      ],
-      "technologies": ["React", "Node.js", "MongoDB"],
-      "fullDescription": "A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes. A simple app to write and manage notes. Built with MERN stack for learning purposes.",
-      "devTime": 30,
-      "github": "https://github.com/yourrepo/simple-notes-app",
-      "liveDemo": "https://yourliveproject1.com"
+      "technologies": ["Spring Boot", "React", "Tailwind CSS", "PostgreSQL"],
+      "fullDescription": "**Unimate Web Platform (Universitas Indonesia, Feb – Jun 2024)**\n\nCollaborative capstone project with Linguo ID as part of the Information System Development Project course (final grade: A).\n\n\n- Created a feature-rich educational platform supporting LMS, blog, partnerships, income monitoring, and course registration.\n- Developed both frontend and backend using React.js and Spring Boot (Java).\n- Delivered full system documentation including analysis, architecture, and user manual.",
+      "devTime": "150 Days",
+      "github": null,
+      "liveDemo": "https://unimate-fe.vercel.app/"
     }
   ]
 }

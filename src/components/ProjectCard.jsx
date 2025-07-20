@@ -44,12 +44,12 @@ const ProjectCard = ({ project, onShowDetail }) => {
         {hovered && (
           <div className="text-white absolute inset-0 bg-gray-600 bg-opacity-70 dark:bg-gray-900 dark:bg-opacity-80 p-5 flex flex-col justify-end transition-opacity duration-300 rounded-xl">
             <p>
-              {t("buildWith", { ns: "project" })}:{" "}
+              {t("buildWith", { ns: "projectCardLabel" })}:{" "}
               {project.technologies.join(", ")}
             </p>
             <p>
-              {t("developmentTime", { ns: "project" })}: {project.devTime}{" "}
-              {t("days", { ns: "project" })}
+              {t("developmentTime", { ns: "projectCardLabel" })}:{" "}
+              {project.devTime}{" "}
             </p>
           </div>
         )}
@@ -58,22 +58,27 @@ const ProjectCard = ({ project, onShowDetail }) => {
         {project.title}
       </h2>
       <div className="flex justify-center gap-5 mt-5">
-        <a
-          href={project.github}
-          className="dark:text-gray-10 border py-2 px-4 rounded-xl hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white transition duration-300"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-        <a
-          href={project.liveDemo}
-          className="dark:text-gray-10 border py-2 px-4 rounded-xl hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white transition duration-300"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Live Demo
-        </a>
+        {project.github && (
+          <a
+            href={project.github}
+            className="dark:text-gray-10 border py-2 px-4 rounded-xl hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white transition duration-300"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        )}
+
+        {project.liveDemo && (
+          <a
+            href={project.liveDemo}
+            className="dark:text-gray-10 border py-2 px-4 rounded-xl hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white transition duration-300"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live Demo
+          </a>
+        )}
       </div>
     </div>
   );

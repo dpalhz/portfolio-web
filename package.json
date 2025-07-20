@@ -12,6 +12,7 @@
   "dependencies": {
     "@eslint/config-array": "^0.17.0",
     "@eslint/object-schema": "^2.1.4",
+    "@tailwindcss/typography": "^0.5.16",
     "framer-motion": "^12.23.3",
     "glob": "^10.4.2",
     "i18next": "^23.12.1",
@@ -23,6 +24,7 @@
     "react-i18next": "^15.0.0",
     "react-icons": "^5.5.0",
     "react-intersection-observer": "^9.10.3",
+    "react-markdown": "^10.1.0",
     "rimraf": "^5.0.7"
   },
   "devDependencies": {
@@ -36,6 +38,6 @@
     "eslint-plugin-react-refresh": "^0.4.7",
     "postcss": "^8.4.39",
     "tailwindcss": "^3.4.4",
-    "vite": "^5.3.1"
+    "vite": "^7.0.5"
   }
 }

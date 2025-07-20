@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaChevronUp, FaTimes } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import ReactMarkdown from "react-markdown";
 
 const ProjectDetailModal = ({ isOpen, onClose, project }) => {
   const { t } = useTranslation("projectCardLabel");
@@ -192,8 +193,8 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
                         </span>
                       ))}
                     </div>
-                    <div className="prose prose-invert prose-sm max-w-none">
-                      <p>{project.fullDescription}</p>
+                    <div className="prose prose-invert max-w-none">
+                      <ReactMarkdown>{project.fullDescription}</ReactMarkdown>
                     </div>
                   </div>
                   <div className="mt-auto p-6 pt-0">
