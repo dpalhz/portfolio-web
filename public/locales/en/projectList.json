@@ -5,19 +5,19 @@
       "title": "Cold Email Automation",
       "images": [
         {
-          "src": "/src/assets/projects/cold-email/1.png",
+          "src": "/projects/cold-email/1.png",
           "description": "Login Page"
         },
         {
-          "src": "/src/assets/projects/cold-email/2.png",
+          "src": "/projects/cold-email/2.png",
           "description": "Email Dashboard"
         },
         {
-          "src": "/src/assets/projects/cold-email/3.png",
+          "src": "/projects/cold-email/3.png",
           "description": "Email Content Generation"
         },
         {
-          "src": "/src/assets/projects/cold-email/4.png",
+          "src": "/projects/cold-email/4.png",
           "description": "Contact Data Management"
         }
       ],
@@ -32,23 +32,23 @@
       "title": "Unimate Website",
       "images": [
         {
-          "src": "/src/assets/projects/unimate/1.png",
+          "src": "/projects/unimate/1.png",
           "description": "Registration Page"
         },
         {
-          "src": "/src/assets/projects/unimate/2.png",
+          "src": "/projects/unimate/2.png",
           "description": "Home & Partnerships Page"
         },
         {
-          "src": "/src/assets/projects/unimate/3.png",
+          "src": "/projects/unimate/3.png",
           "description": "Login & Class Enrollment Page"
         },
         {
-          "src": "/src/assets/projects/unimate/4.png",
+          "src": "/projects/unimate/4.png",
           "description": "Blogs & Articles Page with Quizzes"
         },
         {
-          "src": "/src/assets/projects/unimate/5.png",
+          "src": "/projects/unimate/5.png",
           "description": "Revenue Monitoring & Available Courses List"
         }
       ],

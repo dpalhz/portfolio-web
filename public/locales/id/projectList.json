@@ -5,19 +5,19 @@
       "title": "Otomatisasi Pembuatan Email",
       "images": [
         {
-          "src": "/src/assets/projects/cold-email/1.png",
+          "src": "/projects/cold-email/1.png",
           "description": "Halaman Login"
         },
         {
-          "src": "/src/assets/projects/cold-email/2.png",
+          "src": "/projects/cold-email/2.png",
           "description": "Beranda email"
         },
         {
-          "src": "/src/assets/projects/cold-email/3.png",
+          "src": "/projects/cold-email/3.png",
           "description": "Menghasilkan konten email"
         },
         {
-          "src": "/src/assets/projects/cold-email/4.png",
+          "src": "/projects/cold-email/4.png",
           "description": "Manajemen data kontak"
         }
       ],
@@ -33,23 +33,23 @@
       "title": "Website Unimate",
       "images": [
         {
-          "src": "/src/assets/projects/unimate/1.png",
+          "src": "/projects/unimate/1.png",
           "description": "Halaman Pendaftaran"
         },
         {
-          "src": "/src/assets/projects/unimate/2.png",
+          "src": "/projects/unimate/2.png",
           "description": "Halaman utama dan kemitraan"
         },
         {
-          "src": "/src/assets/projects/unimate/3.png",
+          "src": "/projects/unimate/3.png",
           "description": "Halaman masuk dan daftar kelas atau program"
         },
         {
-          "src": "/src/assets/projects/unimate/4.png",
+          "src": "/projects/unimate/4.png",
           "description": "Halaman blogs dan artikel. terdapatkan juga kuis untuk belajar"
         },
         {
-          "src": "/src/assets/projects/unimate/5.png",
+          "src": "/projects/unimate/5.png",
           "description": "Monitoring pendapatan dan daftar kelas atau program yang dibuka"
         }
       ],
