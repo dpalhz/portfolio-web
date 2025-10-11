@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
+import id from "../assets/id.svg";
+import gb from "../assets/gb.svg";
 
 const LANGUAGES = [
   {
     code: "en",
-    flag: "https://flagcdn.com/w20/gb.png",
+    flag: gb,
   },
   {
     code: "id",
-    flag: "https://flagcdn.com/w20/id.png",
+    flag: id,
   },
 ];
 
