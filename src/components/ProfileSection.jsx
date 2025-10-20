@@ -14,16 +14,8 @@ const ProfileSection = () => {
   };
 
   return (
-    <section className="flex flex-col md:flex-row items-center justify-between px-10 py-20 gap-10 mt-10">
-      <div className="w-full md:w-1/2 flex justify-center rounded-full">
-        <img
-          className="rounded-full md:h-[30rem] h-80 object-cover animate-image hover:shadow-lg hover:scale-105 hover:translate-y-1 dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-shadow "
-          src={profilePicture}
-          alt="Profile"
-        />
-      </div>
-
-      <div className="w-full md:w-1/2 text-center md:text-left">
+    <section className="flex flex-col md:flex-row items-center justify-between px-24 py-32 gap-10 mt-32">
+      <div className="w-full text-center md:text-left">
         <div className="md:text-5xl text-3xl h-12 font-bold mb-4 dark:text-white">
           <TypingAnimation text={t("title")} />
         </div>
