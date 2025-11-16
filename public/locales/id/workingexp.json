@@ -1,28 +1,52 @@
 {
   "experiences": [
     {
-      "role": "Magang Fullstack Engineer",
-      "company": "Dibimbing.id",
-      "duration": "Sep 2024 - Des 2024",
-      "description": "Berkontribusi pada desain sistem dan pengembangan fullstack untuk platform penerimaan mahasiswa menggunakan Golang dan Next.js. Menerapkan clean code architecture dan mengoordinasikan progres pengembangan dalam meeting tim."
+      "role": "Magang Full-Stack Engineer",
+      "company": "Dibimbing",
+      "duration": "Sep 2024 – Des 2024 • Hybrid",
+      "location": "Jakarta, Indonesia",
+      "summary": "Berperan dalam desain sistem dan pengembangan full-stack platform penerimaan mahasiswa yang menjadi blueprint intake 2025.",
+      "highlights": [
+        "Menerapkan pola clean code architecture pada layanan Golang sehingga modul autentikasi, admisi, dan review dokumen dapat digunakan lintas squad.",
+        "Membangun alur Next.js yang responsif untuk calon mahasiswa dengan fokus pada aksesibilitas desktop dan mobile.",
+        "Mengelola sinkronisasi milestone dengan product & stakeholder melalui ritual harian/mingguan."
+      ]
     },
     {
-      "role": "Asisten Pengajar Statistik Terapan",
-      "company": "Fakultas Ilmu Komputer, Universitas Indonesia",
-      "duration": "Sep 2023 - Jun 2024",
-      "description": "Membantu merancang materi tugas, melakukan penilaian, dan memfasilitasi komunikasi antara dosen dan mahasiswa pada mata kuliah Statistik Terapan."
+      "role": "Magang Web Developer",
+      "company": "Linguo ID",
+      "duration": "Feb 2024 – Jul 2024 • Remote",
+      "location": "Indonesia (Remote)",
+      "summary": "Menangani modul frontend dan backend platform layanan edukasi Linguo yang mencakup LMS, kemitraan, dan blog.",
+      "highlights": [
+        "Mengembangkan antarmuka React.js + Tailwind untuk beasiswa, kelas, dan konsultasi yang terhubung dengan REST API Spring Boot.",
+        "Membangun layanan Spring Boot + PostgreSQL dengan model relasional dan DTO yang dapat digunakan ulang.",
+        "Menyerahkan paket dokumentasi lengkap: analisis sistem, diagram arsitektur, serta panduan pengguna."
+      ]
     },
     {
-      "role": "Peserta Cohort Cloud Computing",
-      "company": "Bangkit Academy oleh Google, Tokopedia, Gojek, & Traveloka",
-      "duration": "Feb 2024 - Jun 2024",
-      "description": "Menyelesaikan jalur Cloud Computing dengan pelatihan layanan Google Cloud. Mengembangkan sistem otomatisasi email dingin berbasis web menggunakan Django, Celery, Redis, dan integrasi GPT dari OpenAI."
+      "role": "Software Engineering Fellow",
+      "company": "Sea Labs Indonesia",
+      "duration": "Jul 2025 – Sekarang • Hybrid",
+      "location": "Jakarta, Indonesia",
+      "summary": "Bootcamp intensif yang berfokus pada backend Go, frontend React, fundamental SRE, testing, dan kolaborasi delivery.",
+      "highlights": [
+        "Berlatih desain REST API dengan clean architecture di Go beserta optimasi basis data.",
+        "Membangun komponen React reusable dengan vanilla CSS, routing, dan manajemen state.",
+        "Mengadopsi disiplin SRE & QA meliputi observabilitas, reliability mindset, serta unit/integration test dan quality gate."
+      ]
     },
     {
-      "role": "Fullstack Developer (Proyek Capstone dengan Linguo ID)",
-      "company": "Fakultas Ilmu Komputer, Universitas Indonesia",
-      "duration": "Feb 2024 - Jun 2024",
-      "description": "Membangun platform edukasi berbasis web dengan fitur LMS, blog, dan kemitraan. Menangani pengembangan frontend (React.js) dan backend (Spring Boot) serta penyusunan dokumentasi lengkap."
+      "role": "Cohort Cloud Computing",
+      "company": "Bangkit Academy (Google, Tokopedia, Gojek, Traveloka)",
+      "duration": "Feb 2024 – Jul 2024 • Remote",
+      "location": "Indonesia",
+      "summary": "Menyelesaikan trek Google Cloud yang mencakup VM, jaringan, Kubernetes, serta delivery backend di Cloud Run/App Engine.",
+      "highlights": [
+        "Menyusun IAM, VPC, Cloud SQL/Firestore, serta deployment otomatis ke Cloud Run/App Engine.",
+        "Mengintegrasikan endpoint inferensi AI sederhana ke layanan backend sebagai bagian capstone.",
+        "Bekerja dalam tim capstone untuk merancang arsitektur, deploy, dan mempresentasikan solusi end-to-end."
+      ]
     }
   ]
 }

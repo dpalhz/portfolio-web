@@ -1,6 +1,31 @@
 {
   "projectsList": [
     {
+      "id": 0,
+      "title": "Benchmark Fairness Multi-Tenant Kubernetes",
+      "images": [
+        {
+          "src": "/projects/k8s-fairness/cover.svg",
+          "description": "Visual benchmarking fairness & interference"
+        }
+      ],
+      "technologies": [
+        "Kubernetes",
+        "GCP",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Locust",
+        "Prometheus",
+        "Grafana"
+      ],
+      "fullDescription": "**Evaluasi Fairness & Interferensi Multi-Tenant Kubernetes (Jan – Jul 2025)**\n\nMerancang dan men-deploy lab benchmarking di Google Cloud (Jakarta) untuk membandingkan isolasi Hierarchical Namespace (HNC) dengan Virtual Cluster (vCluster).\n\n- Membangun mock e-commerce microservices (auth, tenant, product, order, wishlist) menggunakan TypeScript/Express + PostgreSQL & Drizzle ORM lengkap dengan JWT security.\n- Mengeksekusi load test memakai Locust (closed/open/Poisson) dan mengumpulkan metrik via Prometheus + Grafana.\n- Menerapkan analisis statistik (Jain’s Fairness Index, Mann–Whitney U/Wilcoxon, Hedges’ g) untuk mengukur fairness latensi/throughput serta noisy-neighbor interference.\n- Hasil: vCluster memberi isolasi lebih kuat dan latensi stabil pada beban menengah-tinggi, sementara HNC lebih efisien untuk beban ringan dengan tenant sedikit.",
+      "devTime": "6 Bulan",
+      "github": null,
+      "liveDemo": null
+    },
+    {
       "id": 1,
       "title": "Otomatisasi Pembuatan Email",
       "images": [
@@ -21,13 +46,12 @@
           "description": "Manajemen data kontak"
         }
       ],
-      "technologies": ["Django", "Jquery", "Celery", "PostgreSQL"],
-      "fullDescription": "**Cold Email Automation dengan AI (Bangkit Academy, Mei – Juni 2024)**\n\nMengembangkan sistem otomatisasi email berbasis web untuk menghasilkan dan mempersonalisasi email dingin menggunakan prompt berbasis GPT.\n\n- Mengintegrasikan model GPT dari OpenAI untuk menghasilkan konten email berbasis konteks untuk keperluan outreach internal perusahaan.\n- Dibangun menggunakan framework fullstack Django dengan manajemen task asinkron via Celery dan Redis.\n- Memungkinkan penjadwalan, pengeditan, dan pratinjau draft email melalui antarmuka template HTML dinamis.\n- Menyediakan sistem manajemen kontak lengkap dengan fitur impor/ekspor file CSV.",
+      "technologies": ["Django", "jQuery", "Celery", "PostgreSQL"],
+      "fullDescription": "**Cold Email Automation dengan AI (Bangkit Academy, Mei – Jul 2024)**\n\nMengembangkan sistem otomatisasi email berbasis web untuk menghasilkan dan mempersonalisasi email dingin menggunakan prompt berbasis GPT.\n\n- Mengintegrasikan model GPT dari OpenAI untuk menghasilkan konten email berbasis konteks untuk keperluan outreach internal perusahaan.\n- Dibangun menggunakan framework fullstack Django dengan manajemen task asinkron via Celery dan Redis.\n- Memungkinkan penjadwalan, pengeditan, dan pratinjau draft email melalui antarmuka template HTML dinamis.\n- Menyediakan sistem manajemen kontak lengkap dengan fitur impor/ekspor file CSV.",
       "devTime": "30 Hari",
       "github": "https://github.com/dpalhz/cold-email",
       "liveDemo": null
     },
-
     {
       "id": 2,
       "title": "Website Unimate",
@@ -42,19 +66,19 @@
         },
         {
           "src": "/projects/unimate/3.png",
-          "description": "Halaman masuk dan daftar kelas atau program"
+          "description": "Halaman masuk dan daftar kelas"
         },
         {
           "src": "/projects/unimate/4.png",
-          "description": "Halaman blogs dan artikel. terdapatkan juga kuis untuk belajar"
+          "description": "Halaman blog & artikel dengan kuis"
         },
         {
           "src": "/projects/unimate/5.png",
-          "description": "Monitoring pendapatan dan daftar kelas atau program yang dibuka"
+          "description": "Monitoring pendapatan & daftar kelas"
         }
       ],
       "technologies": ["Spring Boot", "React", "Tailwind CSS", "PostgreSQL"],
-      "fullDescription": "**Platform Web Unimate (Universitas Indonesia, Feb – Jun 2024)**\n\nProyek capstone kolaboratif bersama Linguo ID dalam mata kuliah Proyek Pengembangan Sistem Informasi (nilai akhir: A).\n\n- Mengembangkan platform edukasi berbasis web dengan fitur LMS, blog, kemitraan, pemantauan pendapatan, dan pendaftaran kursus.\n- Bertanggung jawab atas pengembangan frontend dan backend menggunakan React.js dan Spring Boot (Java).\n- Menyusun dokumentasi sistem lengkap mencakup analisis sistem, desain arsitektur, dan panduan pengguna.",
+      "fullDescription": "**Platform Web Unimate (Universitas Indonesia, Feb – Jul 2024)**\n\nProyek capstone kolaboratif bersama Linguo ID dalam mata kuliah Proyek Pengembangan Sistem Informasi (nilai akhir: A).\n\n- Mengembangkan platform edukasi berbasis web dengan fitur LMS, blog, kemitraan, pemantauan pendapatan, dan pendaftaran kursus.\n- Bertanggung jawab atas pengembangan frontend dan backend menggunakan React.js dan Spring Boot (Java).\n- Menyusun dokumentasi sistem lengkap mencakup analisis, arsitektur, dan panduan pengguna.",
       "devTime": "150 Hari",
       "github": null,
       "liveDemo": "https://unimate-fe.vercel.app/"

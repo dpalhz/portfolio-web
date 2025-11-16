@@ -1,0 +1,35 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kubernetes multi-tenant benchmarking visualization">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#09162a" />
+      <stop offset="50%" stop-color="#132c4f" />
+      <stop offset="100%" stop-color="#144d44" />
+    </linearGradient>
+    <linearGradient id="grid" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.25)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0.05)" />
+    </linearGradient>
+    <radialGradient id="orb" cx="0.3" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#5de0c0" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#5de0c0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <rect width="800" height="600" fill="url(#orb)" />
+  <g stroke="url(#grid)" stroke-width="1">
+    <path d="M0 50h800M0 100h800M0 150h800M0 200h800M0 250h800M0 300h800M0 350h800M0 400h800M0 450h800M0 500h800M0 550h800" />
+    <path d="M50 0v600M100 0v600M150 0v600M200 0v600M250 0v600M300 0v600M350 0v600M400 0v600M450 0v600M500 0v600M550 0v600M600 0v600M650 0v600M700 0v600M750 0v600" />
+  </g>
+  <g stroke="#6ad7ff" stroke-width="3" fill="none">
+    <path d="M80 430 C200 360, 320 320, 440 300 S700 270, 740 210" />
+    <path d="M80 480 C220 420, 340 400, 460 360 S700 320, 760 260" stroke="#82ffa1" />
+  </g>
+  <g fill="#ffffff" fill-opacity="0.9">
+    <circle cx="150" cy="360" r="6" />
+    <circle cx="310" cy="320" r="6" />
+    <circle cx="470" cy="300" r="6" />
+    <circle cx="640" cy="260" r="6" />
+  </g>
+  <text x="60" y="80" fill="#c8d6f5" font-family="Space Grotesk, sans-serif" font-size="28" letter-spacing="2">MULTI-TENANT KUBERNETES</text>
+  <text x="60" y="120" fill="#88ffda" font-family="Space Grotesk, sans-serif" font-size="18">Fairness, interference, and isolation benchmarking</text>
+</svg>

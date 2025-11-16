@@ -5,14 +5,11 @@ import ProjectCard from "./ProjectCard";
 import ProjectDetailModal from "./ProjectDetailModal";
 
 const ProjectsSection = () => {
-  const { ref, inView } = useInView({ threshold: 0.1 });
+  const { ref, inView } = useInView({ threshold: 0.15 });
   const { t } = useTranslation(["project", "projectList"]);
-
-  // ambil array project dari JSON
   const projects =
     t("projectsList", { ns: "projectList", returnObjects: true }) || [];
 
-  // state modal
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
@@ -20,28 +17,31 @@ const ProjectsSection = () => {
     setSelectedProject(project);
     setIsModalOpen(true);
   };
+
   const handleClose = () => {
     setIsModalOpen(false);
     setSelectedProject(null);
   };
 
   return (
-    <section id="projects" className="relative items-center py-20 mt-10 px-10">
+    <section id="projects" className="space-y-12">
       <header
         ref={ref}
-        className={`flex flex-col items-center mb-10 ${
-          inView ? "fadeInOne" : ""
-        }`}
+        className={`text-center space-y-4 ${inView ? "fadeInOne" : ""}`}
       >
-        <p className="text-gray-600 dark:text-gray-400">
+        <p className="uppercase tracking-[0.4em] text-xs text-gray-500">
           {t("browseMyRecent", { ns: "project" })}
         </p>
-        <h1 className="md:text-5xl text-3xl font-semibold nav-link">
+        <h2 className="text-3xl md:text-4xl font-semibold text-github-ink dark:text-white">
           {t("projects", { ns: "project" })}
-        </h1>
+        </h2>
+        <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
+          A showcase of impact-driven systems with live deployments, accessible
+          documentation, and transparent delivery timelines.
+        </p>
       </header>
 
-      <div className="grid md:grid-cols-2 gap-10">
+      <div className="grid gap-8 lg:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard
             key={project.id}

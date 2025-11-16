@@ -1,7 +1,8 @@
 import { Suspense, lazy } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import iconArrow from "./assets/arrow.png"; // Ikon arrow ke bawah
+import iconArrow from "./assets/arrow.png";
+import "./App.css";
 
 const ProfileSection = lazy(() => import("./components/ProfileSection"));
 const AboutSection = lazy(() => import("./components/AboutSection"));
@@ -10,23 +11,54 @@ const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
 const ContactSection = lazy(() => import("./components/ContactSection"));
 const ThemeToggle = lazy(() => import("./components/ThemeToggle"));
 
+const AmbientDecor = () => (
+  <>
+    <div className="ambient-grid" aria-hidden="true" />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+    >
+      <div className="orb orb-left" />
+      <div className="orb orb-right" />
+    </div>
+  </>
+);
+
 function App() {
   return (
-    <>
-      {" "}
-      <header>
-        <Navbar className="relative" />
+    <div className="relative min-h-screen bg-github-light text-ink transition-colors duration-500 dark:bg-github-dark dark:text-github-lighter">
+      <AmbientDecor />
+      <header className="relative">
+        <Navbar />
       </header>
-      <main className="relative">
-        {/* Scroll Up Button */}
-        <div
-          className="fixed p-2 bottom-20 right-10 cursor-pointer transition duration-300 hover:scale-110 transform rotate-180 dark:bg-white rounded-full dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] z-50"
+      <main className="relative z-10 pt-24 pb-24">
+        <div className="max-w-6xl mx-auto px-5 md:px-8 space-y-28">
+          <Suspense fallback={<div className="text-center">Loading...</div>}>
+            <ProfileSection />
+            <AboutSection />
+            <ExperienceSection />
+            <ProjectsSection />
+            <ContactSection />
+          </Suspense>
+        </div>
+      </main>
+      <Footer />
+
+      <Suspense>
+        <ThemeToggle />
+      </Suspense>
+
+      <div className="fixed bottom-24 right-8 flex flex-col gap-4 z-40">
+        <button
+          aria-label="Scroll to top"
+          className="p-3 rounded-2xl bg-white/80 shadow-github-soft backdrop-blur border border-github-border/60 transition hover:-translate-y-1 dark:bg-github-surface"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <img src={iconArrow} alt="up" className="w-6 h-6" />
-        </div>
-        <div
-          className="fixed p-2 bottom-8 right-10 cursor-pointer transition duration-300 hover:scale-110 dark:bg-white dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)]  rounded-full z-50"
+          <img src={iconArrow} alt="up" className="w-5 h-5 rotate-180" />
+        </button>
+        <button
+          aria-label="Scroll to bottom"
+          className="p-3 rounded-2xl bg-white/80 shadow-github-soft backdrop-blur border border-github-border/60 transition hover:translate-y-1 dark:bg-github-surface"
           onClick={() =>
             window.scrollTo({
               top: document.documentElement.scrollHeight,
@@ -34,21 +66,10 @@ function App() {
             })
           }
         >
-          <img src={iconArrow} alt="down" className="w-6 h-6" />
-        </div>
-
-        <ThemeToggle />
-
-        <Suspense fallback={<div>Loading...</div>}>
-          <ProfileSection />
-          <AboutSection />
-          <ExperienceSection />
-          <ProjectsSection />
-          <ContactSection />
-        </Suspense>
-      </main>
-      <Footer />
-    </>
+          <img src={iconArrow} alt="down" className="w-5 h-5" />
+        </button>
+      </div>
+    </div>
   );
 }
 

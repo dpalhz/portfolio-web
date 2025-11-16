@@ -4,14 +4,14 @@
     "getToKnow": "Get to know More",
     "education": {
       "title": "Education",
-      "year": "2025 Graduate",
-      "degree": "Bachelor of Information Systems"
+      "year": "Class of 2025",
+      "degree": "B.InfoSys, Universitas Indonesia"
     },
     "experience": {
       "title": "Experiences",
-      "years": "2+ years",
-      "role": "Software Engineer"
+      "years": "Internships & Fellowships",
+      "role": "Full-Stack • Cloud • Research"
     },
-    "description": "Fresh graduate of Information Systems from Universitas Indonesia with a proven track record in full-stack development and cloud computing. Skilled in Java, Python, Next.js, Django, and Spring Boot, with hands-on experience deploying solutions on Google Cloud Platform. Certified Google Associate Cloud Engineer, I excel at designing and building scalable, maintainable applications and am eager to drive impactful projects in a collaborative, innovation-driven environment."
+    "description": "Google Cloud Associate Cloud Engineer with internship experience at Dibimbing and Linguo ID, plus ongoing fellowships at Sea Labs Indonesia and Bangkit Academy. I combine clean architecture, SRE fundamentals, and documentation-first delivery to ship reliable products across Go, React/Next.js, Django, and Spring Boot stacks."
   }
 }

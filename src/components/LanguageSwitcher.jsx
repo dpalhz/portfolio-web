@@ -29,29 +29,24 @@ export default function LanguageSwitcher() {
 
   return (
     <div className="relative inline-block text-left">
-      {/* Trigger Button */}
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-2 p-2  rounded bg-gray-100 dark:bg-gray-900 dark:text-white"
+        className="inline-flex items-center gap-2 rounded-full border border-github-border/60 bg-white/60 px-3 py-1.5 text-sm font-medium text-ink shadow-sm transition hover:border-github-accent dark:bg-github-surface dark:text-white"
       >
-        <img
-          src={currentLang.flag}
-          alt={currentLang.code}
-          className="w-5 h-5"
-        />
+        <img src={currentLang.flag} alt={currentLang.code} className="w-5 h-5 rounded-full" />
         {open ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}
       </button>
 
-      {/* Dropdown */}
       {open && (
-        <div className="absolute z-10 mt-1 w-10 rounded border bg-white dark:bg-gray-800 shadow-lg">
+        <div className="absolute right-0 z-10 mt-2 w-28 rounded-2xl border border-github-border/70 bg-white/95 p-2 shadow-2xl dark:bg-github-surface">
           {LANGUAGES.map((lang) => (
             <button
               key={lang.code}
               onClick={() => changeLanguage(lang)}
-              className="flex items-center gap-2 w-full p-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-left"
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-left text-gray-700 transition hover:bg-github-lighter/70 dark:text-gray-200 dark:hover:bg-github-card"
             >
-              <img src={lang.flag} alt={lang.code} className="w-5 h-5" />
+              <img src={lang.flag} alt={lang.code} className="w-5 h-5 rounded-full" />
+              {lang.code.toUpperCase()}
             </button>
           ))}
         </div>

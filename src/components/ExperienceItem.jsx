@@ -1,37 +1,57 @@
 /* eslint-disable react/prop-types */
 import { useInView } from "react-intersection-observer";
 
-const ExperienceItem = ({ experience, isRightAligned }) => {
-  const { ref, inView } = useInView({
-    threshold: 0.1,
-  });
+const ExperienceItem = ({ experience, index }) => {
+  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: false });
+  const isEven = index % 2 === 0;
+
+  const highlights = experience.highlights || [];
+  const hasHighlights = highlights.length > 0;
 
   return (
-    <div
+    <article
       ref={ref}
-      className={`mb-8 flex justify-between items-center w-full hover:bg-gray-100 dark:hover:bg-gray-800 dark:border dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-shadow rounded-lg ${
-        isRightAligned ? "flex-row-reverse" : "flex-row"
-      } ${inView ? "fadeInOne" : ""}`}
+      className={`relative pl-10 md:pl-16 ${inView ? "fadeInOne" : ""}`}
     >
-      <div className="order-1 hidden md:block"></div>
-      <div className="order-1 md:w-4/5 px-1 py-4 w-full">
-        <h4 className="mb-1 font-bold text-lg md:text-2xl text-gray-800 dark:text-gray-200">
-          {experience.role}
-        </h4>
-        <p className="text-sm mb-1 leading-none text-gray-700 dark:text-gray-300">
-          {experience.company}
-        </p>
-        <p className="text-sm leading-none text-gray-700 dark:text-gray-300">
-          {experience.duration}
-        </p>
-        <p className="mt-3 text-gray-700 dark:text-gray-300">
-          {experience.description}
-        </p>
+      <span className="absolute left-[0.65rem] top-7 hidden h-3 w-3 rounded-full bg-github-accent ring-4 ring-white dark:ring-github-surface md:block" />
+      <div
+        className={`rounded-3xl border border-github-border/60 bg-white/90 p-6 shadow-github-soft transition hover:-translate-y-1 hover:shadow-github-card dark:bg-github-card ${
+          isEven ? "md:ml-0" : "md:ml-6"
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h3 className="text-xl font-semibold text-github-ink dark:text-white">
+              {experience.role}
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300">{experience.company}</p>
+            {experience.location && (
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                {experience.location}
+              </p>
+            )}
+          </div>
+          <span className="rounded-full bg-github-lighter/70 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-gray-600 dark:bg-github-surface dark:text-gray-200">
+            {experience.duration}
+          </span>
+        </div>
+        {experience.summary && (
+          <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+            {experience.summary}
+          </p>
+        )}
+        {hasHighlights && (
+          <ul className="mt-4 space-y-2 text-gray-600 dark:text-gray-300">
+            {highlights.map((highlight, highlightIndex) => (
+              <li key={`${experience.role}-${highlightIndex}`} className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-github-accent" />
+                <span className="leading-relaxed">{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      <div className="z-20 flex items-center order-1">
-        <div className="w-8 h-8 rounded-full bg-gray-500 border-4 border-gray-500 shadow-lg m-6 dark:bg-white dark:border-black dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-shadow"></div>
-      </div>
-    </div>
+    </article>
   );
 };
 

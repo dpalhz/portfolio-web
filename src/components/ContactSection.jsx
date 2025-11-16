@@ -6,76 +6,59 @@ import { useTranslation } from "react-i18next";
 
 const ContactSection = () => {
   const { t } = useTranslation("contact");
-  const { ref: ref1, inView: inView1 } = useInView({
-    triggerOnce: false,
-    threshold: 0.1,
-  });
+  const { ref, inView } = useInView({ threshold: 0.2 });
 
-  const { ref: ref2, inView: inView2 } = useInView({
-    triggerOnce: false,
-    threshold: 0.1,
-  });
+  const contacts = [
+    {
+      icon: emailIcon,
+      label: t("contact.email"),
+      href: "mailto:dpa.alh@gmail.com",
+    },
+    {
+      icon: linkedinIcon,
+      label: t("contact.linkedIn"),
+      href: "https://www.linkedin.com/in/dpaalh/",
+    },
+    {
+      icon: githubIcon,
+      label: t("contact.github"),
+      href: "https://github.com/dpalhz",
+    },
+  ];
+
   return (
-    <section id="contact" className="flex flex-col items-center justify-center">
+    <section id="contact" className="pb-10">
       <div
-        className={`items-center text-center my-10 ${
-          inView1 ? "fadeInOne" : ""
-        } `}
-        ref={ref1}
-      >
-        <p className="text-gray-600">{t("contact.getInTouch")}</p>
-        <h1 className="md:text-5xl text-3xl font-semibold nav-link">
-          {t("contact.contactMe")}
-        </h1>
-      </div>
-      <div
-        className={`contact-info-upper-container rounded-lg md:border border-gray-400 bg-white p-2 mb-8 ${
-          inView2 ? "fadeInOne" : ""
+        ref={ref}
+        className={`glass-card text-center p-8 md:p-12 space-y-6 ${
+          inView ? "fadeInOne" : ""
         }`}
-        ref={ref2}
       >
-        <div className="contact-info-container md:flex grid  md:items-center justify-center gap-4">
-          <div className="flex justify-center items-center gap-2">
-            <div className="contact-icon md:w-12 w-10">
-              <img src={emailIcon} alt="icon-email" />
-            </div>
-            <p className="md:text-lg">
-              <a
-                className="hover:text-gray-600 hover:underline dark:text-gray-400"
-                href="mailto:dipa46alhaza@gmail.com"
-              >
-                {t("contact.email")}
-              </a>
-            </p>
-          </div>
-
-          <div className="flex justify-center items-center gap-2">
-            <div className="contact-icon md:w-10 w-8">
-              <img src={linkedinIcon} alt="icon-linkedin" />
-            </div>
-            <p className="md:text-lg">
-              <a
-                className="hover:text-gray-600 hover:underline dark:text-gray-400"
-                href="https://www.linkedin.com/in/dpaalh/"
-              >
-                {t("contact.linkedIn")}
-              </a>
-            </p>
-          </div>
-
-          <div className="flex justify-center items-center gap-2">
-            <div className="contact-icon md:w-10 w-8">
-              <img src={githubIcon} alt="icon-github" />
-            </div>
-            <p className="md:text-lg">
-              <a
-                className="hover:text-gray-600 hover:underline dark:text-gray-400"
-                href="https://github.com/dpalhz"
-              >
-                {t("contact.github")}
-              </a>
-            </p>
-          </div>
+        <p className="uppercase tracking-[0.4em] text-xs text-gray-500">
+          {t("contact.getInTouch")}
+        </p>
+        <h2 className="text-3xl md:text-4xl font-semibold text-github-ink dark:text-white">
+          {t("contact.contactMe")}
+        </h2>
+        <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+          Prefer WhatsApp, Telegram, or email? Ping me anytime and I will reply
+          within 24 hours. Let’s align goals and co-create tangible outcomes.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {contacts.map((contact) => (
+            <a
+              key={contact.label}
+              href={contact.href}
+              className="rounded-3xl border border-github-border/60 bg-white/90 px-5 py-4 flex flex-col items-center gap-2 text-gray-700 transition hover:-translate-y-1 hover:border-github-accent dark:bg-github-surface dark:text-gray-200"
+            >
+              <img
+                src={contact.icon}
+                alt={contact.label}
+                className="w-8 h-8 transition dark:invert dark:brightness-200"
+              />
+              <span className="font-semibold">{contact.label}</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

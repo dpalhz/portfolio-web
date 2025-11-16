@@ -11,76 +11,103 @@ const ProjectCard = ({ project, onShowDetail }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const intervalRef = useRef(null);
 
+  const imageCount = project.images?.length || 0;
+  const hasImages = imageCount > 0;
+
   useEffect(() => {
-    if (hovered) {
+    if (hovered && imageCount > 1) {
       intervalRef.current = setInterval(() => {
-        setCurrentImageIndex((prev) => (prev + 1) % project.images.length);
-      }, 2000);
+        setCurrentImageIndex((prev) => (prev + 1) % imageCount);
+      }, 2200);
     } else {
       clearInterval(intervalRef.current);
       setCurrentImageIndex(0);
     }
     return () => clearInterval(intervalRef.current);
-  }, [hovered, project.images.length]);
+  }, [hovered, imageCount]);
 
-  const { src, description } = project.images[currentImageIndex];
+  const { src, description } = hasImages
+    ? project.images[currentImageIndex]
+    : { src: "", description: project.title };
 
   return (
-    <div
+    <article
       ref={ref}
-      className={`relative border p-5 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 bg-white dark:bg-gray-800 border-gray-300 dark:border ${
+      className={`group relative overflow-hidden rounded-4xl border border-github-border/60 bg-white/90 shadow-github-soft transition duration-300 hover:-translate-y-2 hover:shadow-github-card dark:bg-github-surface ${
         inView ? "fadeInOne" : ""
       }`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onClick={() => onShowDetail(project)}
     >
-      <div className="relative">
-        <img
-          src={src}
-          alt={description}
-          className="rounded-xl mb-5 w-full object-cover h-80"
-        />
-        {hovered && (
-          <div className="text-white absolute inset-0 bg-gray-600 bg-opacity-70 dark:bg-gray-900 dark:bg-opacity-80 p-5 flex flex-col justify-end transition-opacity duration-300 rounded-xl">
-            <p>
-              {t("buildWith", { ns: "projectCardLabel" })}:{" "}
-              {project.technologies.join(", ")}
-            </p>
-            <p>
-              {t("developmentTime", { ns: "projectCardLabel" })}:{" "}
-              {project.devTime}{" "}
+      <div className="relative h-64 overflow-hidden">
+        {hasImages ? (
+          <img
+            src={src}
+            alt={description}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="h-full w-full bg-gradient-to-br from-github-accent/30 via-github-magenta/25 to-github-success/30" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-github-ink/90 via-github-ink/0 to-transparent opacity-0 transition duration-300 group-hover:opacity-100">
+          <div className="absolute bottom-4 left-4 right-4 text-sm text-white">
+            <p className="font-semibold">{description}</p>
+            <p className="text-xs text-white/80">
+              {t("buildWith", { ns: "projectCardLabel" })}: {project.technologies.join(", ")}
             </p>
           </div>
-        )}
+        </div>
       </div>
-      <h2 className="text-3xl font-bold mb-2 text-center text-gray-900 dark:text-gray-100">
-        {project.title}
-      </h2>
-      <div className="flex justify-center gap-5 mt-5">
-        {project.github && (
-          <a
-            href={project.github}
-            className="dark:text-gray-10 border py-2 px-4 rounded-xl hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white transition duration-300"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        )}
 
-        {project.liveDemo && (
-          <a
-            href={project.liveDemo}
-            className="dark:text-gray-10 border py-2 px-4 rounded-xl hover:bg-gray-950 dark:hover:bg-gray-700 hover:text-white transition duration-300"
-            target="_blank"
-            rel="noopener noreferrer"
+      <div className="space-y-5 p-6">
+        <div className="flex items-center justify-between">
+          <h3 className="text-2xl font-semibold text-github-ink dark:text-white">
+            {project.title}
+          </h3>
+          <span className="rounded-full bg-github-lighter/70 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gray-600 dark:bg-github-card dark:text-gray-200">
+            {project.devTime}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {project.technologies.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-github-border/60 px-3 py-1 text-xs font-medium text-gray-600 dark:text-gray-300"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <button
+            className="flex-1 rounded-2xl bg-github-ink px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 dark:bg-white dark:text-ink"
+            onClick={() => onShowDetail(project)}
           >
-            Live Demo
-          </a>
-        )}
+            {t("detail", { ns: "projectCardLabel" })}
+          </button>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl border border-github-border/70 px-4 py-3 text-sm font-semibold text-ink transition hover:border-github-accent hover:text-github-accent dark:text-white"
+            >
+              GitHub
+            </a>
+          )}
+          {project.liveDemo && (
+            <a
+              href={project.liveDemo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl border border-github-border/70 px-4 py-3 text-sm font-semibold text-ink transition hover:border-github-accent hover:text-github-accent dark:text-white"
+            >
+              Live Demo
+            </a>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 

@@ -1,10 +1,149 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  font-family: "Space Grotesk", "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f6f8fa;
+  color: #0d1117;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  background-color: #f6f8fa;
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+html.dark body {
+  background-color: #010409;
+  color: #e6edf3;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer base {
+  ::selection {
+    background-color: rgba(47, 129, 247, 0.25);
+    color: #0d1117;
+  }
+}
+
 @layer components {
-    .transition-transform {
-        transition: transform 0.3s ease;
+  .ambient-grid {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(48, 54, 61, 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(48, 54, 61, 0.15) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  }
+
+  html.dark .ambient-grid {
+    background-image: linear-gradient(rgba(230, 237, 243, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230, 237, 243, 0.08) 1px, transparent 1px);
+    background-size: 70px 70px;
+    opacity: 0.45;
+    background-color: transparent;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35) 40%, transparent 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35) 40%, transparent 100%);
+  }
+
+  .orb {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.45;
+  }
+
+  .orb-left {
+    background: radial-gradient(circle, rgba(47, 129, 247, 0.5), transparent 65%);
+    top: -80px;
+    left: -140px;
+  }
+
+  .orb-right {
+    background: radial-gradient(circle, rgba(63, 185, 80, 0.4), transparent 70%);
+    bottom: -120px;
+    right: -180px;
+  }
+
+  html.dark .orb-left {
+    background: radial-gradient(circle, rgba(63, 185, 80, 0.35), rgba(137, 87, 229, 0.3));
+  }
+
+  html.dark .orb-right {
+    background: radial-gradient(circle, rgba(137, 87, 229, 0.35), transparent 65%);
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-white/20 bg-white/80 backdrop-blur-xl shadow-2xl shadow-slate-900/5 dark:bg-github-surface/70 dark:border-github-border/80 dark:shadow-black/40;
+  }
+
+  .card-outline {
+    position: relative;
+  }
+
+  .card-outline::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, rgba(47, 129, 247, 0.4), rgba(137, 87, 229, 0.4));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glow-pulse {
+    animation: glow 4s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0% {
+      opacity: 0.25;
+      transform: scale(0.95);
     }
+    50% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0.25;
+      transform: scale(0.95);
+    }
+  }
+
+  .floating-badge {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
 }

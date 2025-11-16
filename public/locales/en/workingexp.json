@@ -1,28 +1,52 @@
 {
   "experiences": [
     {
-      "role": "Fullstack Engineer Intern",
-      "company": "Dibimbing.id",
-      "duration": "Sep 2024 - Dec 2024",
-      "description": "Contributed to system design and fullstack development of a university admission platform using Golang and Next.js. Implemented clean code architecture and coordinated development progress in team meetings."
+      "role": "Full-Stack Engineer Intern",
+      "company": "Dibimbing",
+      "duration": "Sep 2024 – Dec 2024 • Hybrid",
+      "location": "Jakarta, Indonesia",
+      "summary": "Contributed to the system design and full-stack delivery of a web-based university admission platform that served as the blueprint for the 2025 intake.",
+      "highlights": [
+        "Implemented clean code architecture patterns for Golang services so the entire squad could reuse the same modules for authentication, admissions, and document review.",
+        "Built interactive Next.js flows for prospective students, ensuring responsive layouts and accessibility across desktop and mobile.",
+        "Partnered with product and stakeholders through daily/weekly rituals to track milestones, share demos, and unblock releases."
+      ]
     },
     {
-      "role": "Teaching Assistant of Applied Statistics",
-      "company": "Faculty of Computer Science, Universitas Indonesia",
-      "duration": "Sep 2023 - Jun 2024",
-      "description": "Assisted in designing coursework, grading, and facilitating communication between lecturer and students in Applied Statistics."
+      "role": "Web Developer Intern",
+      "company": "Linguo ID",
+      "duration": "Feb 2024 – Jul 2024 • Remote",
+      "location": "Indonesia (Remote)",
+      "summary": "Owned both frontend and backend modules for the Linguo education services platform covering LMS, partnerships, and blog features.",
+      "highlights": [
+        "Developed React.js interfaces with Tailwind for scholarships, classes, and consultation flows, connected to Spring Boot REST APIs.",
+        "Implemented Java/Spring Boot services with PostgreSQL, enforcing relational constraints and reusable DTOs.",
+        "Delivered complete documentation packages including system analysis, architecture diagrams, and user manuals for stakeholders."
+      ]
     },
     {
-      "role": "Cloud Computing Cohort Participant",
-      "company": "Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka",
-      "duration": "Feb 2024 - Jun 2024",
-      "description": "Completed the Cloud Computing track with training in Google Cloud services. Developed a web-based cold email automation system using Django, Celery, Redis, and OpenAI's GPT integration."
+      "role": "Software Engineering Fellow",
+      "company": "Sea Labs Indonesia",
+      "duration": "Jul 2025 – Present • Hybrid",
+      "location": "Jakarta, Indonesia",
+      "summary": "Immersive bootcamp focused on backend Go, frontend React, SRE fundamentals, testing, and collaborative delivery.",
+      "highlights": [
+        "Practiced REST API design with clean architecture in Go plus database optimization labs.",
+        "Shipped reusable React components with vanilla CSS, routing, and state management exercises.",
+        "Adopted SRE and QA disciplines covering observability, reliability, unit/integration tests, and quality gates."
+      ]
     },
     {
-      "role": "Fullstack Developer (Capstone Project with Linguo ID)",
-      "company": "Faculty of Computer Science, Universitas Indonesia",
-      "duration": "Feb 2024 - Jun 2024",
-      "description": "Built a feature-rich education web platform supporting LMS, blog, and partnerships. Handled both frontend (React.js) and backend (Spring Boot) development with full documentation delivery."
+      "role": "Cloud Computing Cohort",
+      "company": "Bangkit Academy (Google, Tokopedia, Gojek, Traveloka)",
+      "duration": "Feb 2024 – Jul 2024 • Remote",
+      "location": "Indonesia",
+      "summary": "Completed the Google Cloud-focused track covering VMs, networking, Kubernetes, and backend delivery on Cloud Run/App Engine.",
+      "highlights": [
+        "Provisioned IAM, VPC, Cloud SQL/Firestore, and automated deployments on Cloud Run/App Engine.",
+        "Integrated simple AI inference endpoints into backend services for capstone submissions.",
+        "Worked within a capstone group to design architecture diagrams, deploy, and present an end-to-end solution."
+      ]
     }
   ]
 }

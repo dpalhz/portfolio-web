@@ -5,80 +5,69 @@ import { useTranslation } from "react-i18next";
 
 const AboutSection = () => {
   const { t } = useTranslation("about");
-  const { ref: ref1, inView: inView1 } = useInView({
-    triggerOnce: false,
-    threshold: 0.1,
-  });
+  const { ref: heroRef, inView: heroInView } = useInView({ threshold: 0.1 });
+  const { ref: cardsRef, inView: cardsInView } = useInView({ threshold: 0.2 });
 
-  const { ref: ref2, inView: inView2 } = useInView({
-    triggerOnce: false,
-    threshold: 0.1,
-  });
-
-  const { ref: ref3, inView: inView3 } = useInView({
-    triggerOnce: false,
-    threshold: 0.1,
-  });
+  const highlightCards = [
+    {
+      icon: education,
+      title: t("about.education.title"),
+      subtitle: t("about.education.degree"),
+      extra: t("about.education.year"),
+    },
+    {
+      icon: experience,
+      title: t("about.experience.title"),
+      subtitle: t("about.experience.role"),
+      extra: t("about.experience.years"),
+    },
+  ];
 
   return (
-    <section id="about" className="relative mx-10 flex-col items-center">
-      <>
-        <section
-          ref={ref1}
-          className={`${
-            inView1 ? "fadeInTwo" : ""
-          } p-6 flex-1 rounded-lg flex justify-center text-center md:text-left`}
-        >
-          <div className="flex flex-col items-center">
-            <h6 className="text-gray-600 dark:text-gray-400">
-              {t("about.getToKnow")}
-            </h6>
-            <h1 className="md:text-5xl text-3xl font-semibold mb-4 nav-link text-black dark:text-white">
-              {t("about.sectionTitle")}
-            </h1>
-          </div>
-        </section>
-
-        <section
-          ref={ref2}
-          className={`${inView2 ? "fadeInTwo" : ""} grid md:grid-cols-2 gap-5`}
-        >
-          <div className="border p-10 h-60 rounded-xl flex flex-col items-center text-gray-600 hover:shadow-lg dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-shadow dark:bg-gray-800 dark:text-gray-300">
-            <img
-              className="md:w-16 w-12 bg-white rounded-full"
-              src={education}
-              alt="education"
-            />
-            <h3 className="mb-4 font-semibold md:text-xl text-lg text-black dark:text-white">
-              {t("about.education.title")}
-            </h3>
-            <p>{t("about.education.year")}</p>
-            <p>{t("about.education.degree")}</p>
-          </div>
-
-          <div className="border p-10 h-60 rounded-xl flex flex-col items-center text-gray-600 hover:shadow-lg dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-shadow dark:bg-gray-800 dark:text-gray-300">
-            <img
-              className="md:w-16 w-12 bg-white rounded-full"
-              src={experience}
-              alt="experience"
-            />
-            <h3 className="mb-4 font-semibold md:text-xl text-lg text-black dark:text-white">
-              {t("about.experience.title")}
-            </h3>
-            <p>{t("about.experience.years")}</p>
-            <p>{t("about.experience.role")}</p>
-          </div>
-        </section>
-
-        <section
-          ref={ref3}
-          className={`${
-            inView3 ? "fadeInTwo" : ""
-          } mt-5 text-center text-gray-600 dark:text-gray-300`}
-        >
+    <section id="about" className="space-y-10">
+      <div
+        ref={heroRef}
+        className={`glass-card px-6 py-10 text-center md:text-left ${
+          heroInView ? "fadeInOne" : ""
+        }`}
+      >
+        <p className="uppercase tracking-[0.3em] text-xs text-gray-500 dark:text-gray-300">
+          {t("about.getToKnow")}
+        </p>
+        <h2 className="text-3xl md:text-4xl font-semibold text-github-ink dark:text-white mt-3">
+          {t("about.sectionTitle")}
+        </h2>
+        <p className="mt-6 text-lg text-gray-600 dark:text-gray-300">
           {t("about.description")}
-        </section>
-      </>
+        </p>
+      </div>
+
+      <div
+        ref={cardsRef}
+        className={`grid gap-6 md:grid-cols-2 ${cardsInView ? "fadeInTwo" : ""}`}
+      >
+        {highlightCards.map((item) => (
+          <article
+            key={item.title}
+            className="card-outline rounded-4xl bg-white/80 p-8 shadow-github-card dark:bg-github-surface"
+          >
+            <div className="flex items-center gap-5">
+              <div className="w-14 h-14 rounded-2xl bg-github-lighter flex items-center justify-center">
+                <img src={item.icon} alt={item.title} className="w-10" />
+              </div>
+              <div>
+                <p className="text-sm uppercase tracking-[0.3em] text-gray-500">
+                  {item.extra}
+                </p>
+                <h3 className="text-2xl font-semibold text-github-ink dark:text-white">
+                  {item.title}
+                </h3>
+                <p className="text-gray-600 dark:text-gray-300">{item.subtitle}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 };
