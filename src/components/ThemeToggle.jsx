@@ -8,9 +8,13 @@ const ThemeToggle = () => {
   useEffect(() => {
     // Check local storage for saved theme preference
     const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) {
-      setIsDarkMode(savedTheme === "dark");
-      document.documentElement.classList.toggle("dark", savedTheme === "dark");
+    const shouldUseDark = !savedTheme || savedTheme === "dark";
+
+    setIsDarkMode(shouldUseDark);
+    document.documentElement.classList.toggle("dark", shouldUseDark);
+
+    if (!savedTheme) {
+      localStorage.setItem("theme", "dark");
     }
   }, []);
 
