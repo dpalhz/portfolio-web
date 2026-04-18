@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaChevronUp, FaTimes } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaChevronUp, FaTimes } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 
@@ -11,119 +11,127 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
   const [isDetail, setIsDetail] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
-  // modal width & resizing state
-  const [modalWidth, setModalWidth] = useState(600);
-  const resizing = useRef({
-    active: false,
-    startX: 0,
-    startWidth: 600,
-    side: null,
-  });
-  const justResized = useRef(false);
-
-  const modalRef = useRef(null);
-  const timerRef = useRef(null);
+  const images = project?.images || [];
+  const imageCount = images.length;
+  const hasImages = imageCount > 0;
 
   useEffect(() => {
-    if (isOpen && !isPaused && !isDetail && project) {
-      timerRef.current = setTimeout(() => {
-        setCurrentIndex((prev) =>
-          prev === project.images.length - 1 ? 0 : prev + 1
-        );
-      }, 3000);
-    }
-    return () => clearTimeout(timerRef.current);
-  }, [currentIndex, isOpen, isPaused, isDetail, project]);
+    if (!isOpen || !hasImages || isPaused || isDetail) return undefined;
+
+    const timer = setTimeout(() => {
+      setCurrentIndex((prev) => (prev === imageCount - 1 ? 0 : prev + 1));
+    }, 3200);
+
+    return () => clearTimeout(timer);
+  }, [currentIndex, isOpen, isPaused, isDetail, hasImages, imageCount]);
 
   useEffect(() => {
     if (!isOpen) {
       setCurrentIndex(0);
       setIsDetail(false);
       setIsPaused(false);
+      return;
     }
-  }, [isOpen]);
 
-  // global mouse handlers for resizing
-  useEffect(() => {
-    const onMouseMove = (e) => {
-      if (!resizing.current.active) return;
-      const delta = e.clientX - resizing.current.startX;
-      const newWidth =
-        resizing.current.startWidth +
-        (resizing.current.side === "left" ? -delta : delta);
-      setModalWidth(Math.max(300, Math.min(newWidth, window.innerWidth - 40)));
-    };
-    const onMouseUp = () => {
-      if (resizing.current.active) {
-        resizing.current.active = false;
-        // mark that resize just happened to prevent immediate outside-close
-        justResized.current = true;
-        setTimeout(() => {
-          justResized.current = false;
-        }, 0);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+
+      if (!hasImages || isDetail) return;
+
+      if (event.key === "ArrowRight") {
+        setCurrentIndex((prev) =>
+          prev === imageCount - 1 ? 0 : prev + 1
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        setCurrentIndex((prev) =>
+          prev === 0 ? imageCount - 1 : prev - 1
+        );
       }
     };
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseup", onMouseUp);
+
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("mouseup", onMouseUp);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
-
-  const handleResizeMouseDown = (e, side) => {
-    e.preventDefault();
-    resizing.current = {
-      active: true,
-      startX: e.clientX,
-      startWidth: modalWidth,
-      side,
-    };
-  };
-
-  const handleOutsideClick = (e) => {
-    // prevent closing if currently resizing or just resized
-    if (resizing.current.active || justResized.current) return;
-
-    if (modalRef.current && !modalRef.current.contains(e.target)) {
-      onClose();
-    }
-  };
+  }, [isOpen, onClose, hasImages, isDetail, imageCount]);
 
   if (!isOpen || !project) return null;
 
-  const images = project.images;
-  const currentImage = images[currentIndex];
+  const currentImage = hasImages ? images[currentIndex] : null;
+
+  const goToNext = () => {
+    setCurrentIndex((prev) => (prev === imageCount - 1 ? 0 : prev + 1));
+  };
+
+  const goToPrevious = () => {
+    setCurrentIndex((prev) => (prev === 0 ? imageCount - 1 : prev - 1));
+  };
 
   return (
     <AnimatePresence>
-      <div
-        className="fixed inset-0 bg-opacity-70 z-50 flex justify-center items-center p-4 bg-gray-600"
-        onClick={handleOutsideClick}
+      <motion.div
+        className="fixed inset-0 z-50 bg-github-ink/70 backdrop-blur-sm p-4 md:p-6 flex items-center justify-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
       >
         <motion.div
-          ref={modalRef}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          initial={{ opacity: 0, scale: 0.97, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.98, y: 12 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
           onClick={(e) => e.stopPropagation()}
-          style={{ width: modalWidth }}
-          className="relative dark:bg-gray-600 bg-white dark:text-white rounded-xl shadow-lg overflow-hidden flex flex-col"
+          className="relative w-full max-w-5xl h-[min(88vh,860px)] rounded-3xl border border-github-border/70 bg-white dark:bg-github-surface text-github-ink dark:text-white shadow-github-card overflow-hidden flex flex-col"
         >
-          {/* resize handles */}
-          <div
-            onMouseDown={(e) => handleResizeMouseDown(e, "left")}
-            className="absolute left-0 top-0 h-full w-1 cursor-ew-resize z-20"
-          />
-          <div
-            onMouseDown={(e) => handleResizeMouseDown(e, "right")}
-            className="absolute right-0 top-0 h-full w-1 cursor-ew-resize z-20"
-          />
+          <header className="flex items-center justify-between gap-4 border-b border-github-border/60 px-5 md:px-6 py-4 bg-white/90 dark:bg-github-surface/90 backdrop-blur">
+            <div className="min-w-0">
+              <h3 className="text-lg md:text-xl font-semibold truncate">{project.title}</h3>
+              <p className="text-xs md:text-sm text-gray-500 dark:text-gray-300 mt-0.5">
+                {project.devTime}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setIsDetail(false)}
+                className={`rounded-xl px-3 py-2 text-xs md:text-sm font-medium transition ${
+                  !isDetail
+                    ? "bg-github-ink text-white dark:bg-white dark:text-github-ink"
+                    : "border border-github-border/70 text-gray-600 dark:text-gray-300"
+                }`}
+              >
+                Preview
+              </button>
+              <button
+                onClick={() => setIsDetail(true)}
+                className={`rounded-xl px-3 py-2 text-xs md:text-sm font-medium transition ${
+                  isDetail
+                    ? "bg-github-ink text-white dark:bg-white dark:text-github-ink"
+                    : "border border-github-border/70 text-gray-600 dark:text-gray-300"
+                }`}
+              >
+                {t("detail")}
+              </button>
+              <button
+                onClick={onClose}
+                className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full border border-github-border/70 text-gray-600 hover:text-github-ink hover:border-github-accent dark:text-gray-300 dark:hover:text-white"
+              >
+                <FaTimes size={16} />
+              </button>
+            </div>
+          </header>
 
-          {/* image / detail area */}
           <div
-            className="relative w-full h-[400px] dark:bg-gray-900 flex items-center justify-center"
+            className="relative flex-1 min-h-0 bg-gradient-to-b from-gray-50 to-white dark:from-github-dark dark:to-github-surface"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
@@ -137,40 +145,63 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
                   transition={{ duration: 0.3 }}
                   className="w-full h-full flex items-center justify-center relative"
                 >
-                  <motion.img
-                    src={currentImage.src}
-                    alt={currentImage.description}
-                    className="max-h-full max-w-full object-contain"
-                  />
+                  {hasImages && currentImage ? (
+                    <>
+                      <motion.img
+                        src={currentImage.src}
+                        alt={currentImage.description}
+                        className="max-h-full max-w-full object-contain px-4 md:px-8 py-6"
+                      />
 
-                  <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-                    <p className="text-sm md:text-base mb-3 text-white/80">
-                      {currentImage.description}
-                    </p>
-                    <div className="flex justify-between items-center">
-                      <div className="flex gap-2">
-                        {images.map((_, idx) => (
+                      {imageCount > 1 && (
+                        <>
                           <button
-                            key={idx}
-                            onClick={() => setCurrentIndex(idx)}
-                            className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                              currentIndex === idx
-                                ? "bg-white"
-                                : "bg-white/40 hover:bg-white/70"
-                            }`}
-                            aria-label={`Go to slide ${idx + 1}`}
-                          />
-                        ))}
+                            onClick={goToPrevious}
+                            className="absolute left-4 md:left-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-github-ink/70 text-white backdrop-blur border border-white/30 hover:bg-github-ink"
+                            aria-label="Previous screenshot"
+                          >
+                            <FaChevronLeft size={14} />
+                          </button>
+                          <button
+                            onClick={goToNext}
+                            className="absolute right-4 md:right-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-github-ink/70 text-white backdrop-blur border border-white/30 hover:bg-github-ink"
+                            aria-label="Next screenshot"
+                          >
+                            <FaChevronRight size={14} />
+                          </button>
+                        </>
+                      )}
+
+                      <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5 bg-gradient-to-t from-black/80 via-black/45 to-transparent">
+                        <p className="text-sm md:text-base text-white/90 mb-3 line-clamp-2">
+                          {currentImage.description}
+                        </p>
+                        <div className="flex justify-between items-center gap-3">
+                          <div className="flex gap-2">
+                            {images.map((_, idx) => (
+                              <button
+                                key={idx}
+                                onClick={() => setCurrentIndex(idx)}
+                                className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                                  currentIndex === idx
+                                    ? "bg-white"
+                                    : "bg-white/45 hover:bg-white/80"
+                                }`}
+                                aria-label={`Go to slide ${idx + 1}`}
+                              />
+                            ))}
+                          </div>
+                          <span className="text-xs text-white/80">
+                            {currentIndex + 1} / {imageCount}
+                          </span>
+                        </div>
                       </div>
-                      <button
-                        onClick={() => setIsDetail(true)}
-                        className="flex flex-col items-center text-white/80 hover:text-white transition-transform"
-                      >
-                        <FaChevronUp size={20} />
-                        <span className="text-xs">{t("detail")}</span>
-                      </button>
+                    </>
+                  ) : (
+                    <div className="text-center px-6">
+                      <p className="text-gray-600 dark:text-gray-300">No screenshot available.</p>
                     </div>
-                  </div>
+                  )}
                 </motion.div>
               ) : (
                 <motion.div
@@ -179,46 +210,44 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="flex flex-col h-full overflow-y-auto w-full"
+                  className="h-full overflow-y-auto"
                 >
-                  <div className="p-6 space-y-4 w-full">
-                    <h3 className="text-2xl font-bold">{project.title}</h3>
+                  <div className="p-5 md:p-7 space-y-5 w-full">
                     <div className="flex flex-wrap gap-2">
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="bg-gray-900 dark:bg-white/10 text-white/90 text-xs font-medium px-2.5 py-1 rounded-full"
+                          className="rounded-full border border-github-border/70 bg-white/80 dark:bg-github-card px-3 py-1 text-xs font-medium text-gray-700 dark:text-gray-200"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
-                    <div className="prose prose-invert max-w-none">
+                    <div className="prose dark:prose-invert max-w-none prose-headings:mb-3 prose-p:leading-relaxed">
                       <ReactMarkdown>{project.fullDescription}</ReactMarkdown>
                     </div>
-                  </div>
-                  <div className="mt-auto p-6 pt-0">
-                    <button
-                      onClick={() => setIsDetail(false)}
-                      className="text-center px-4 py-2 rounded-lg transition"
-                    >
-                      <FaChevronUp className="inline-block rotate-180 mr-1" />
-                    </button>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* close button */}
-          <button
-            onClick={onClose}
-            className="absolute top-3 right-3 bg-gray-600 rounded-full p-1.5 hover:bg-gray-700 transition-colors z-10"
-          >
-            <FaTimes className="text-white dark:text-white/90" size={18} />
-          </button>
+          <footer className="border-t border-github-border/60 px-5 md:px-6 py-3 flex items-center justify-between bg-white/90 dark:bg-github-surface/90">
+            <p className="text-xs md:text-sm text-gray-500 dark:text-gray-300">
+              Press <kbd className="rounded border border-github-border/70 px-1.5 py-0.5 text-xs">Esc</kbd> to close
+            </p>
+            {!isDetail && hasImages && (
+              <button
+                onClick={() => setIsDetail(true)}
+                className="inline-flex items-center gap-2 rounded-xl border border-github-border/70 px-3 py-2 text-xs md:text-sm font-medium text-gray-700 transition hover:border-github-accent dark:text-gray-200"
+              >
+                <FaChevronUp size={12} />
+                {t("detail")}
+              </button>
+            )}
+          </footer>
         </motion.div>
-      </div>
+      </motion.div>
     </AnimatePresence>
   );
 };
