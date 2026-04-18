@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import iconArrow from "./assets/arrow.png";
+import GridMotionDots from "./components/GridMotionDots";
 import "./App.css";
 
 const ProfileSection = lazy(() => import("./components/ProfileSection"));
@@ -15,6 +16,7 @@ const CursorTrail = lazy(() => import("./components/CursorTrail"));
 const AmbientDecor = () => (
   <>
     <div className="ambient-grid" aria-hidden="true" />
+    <GridMotionDots />
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"

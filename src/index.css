@@ -95,6 +95,34 @@ html.dark body {
     @apply rounded-3xl border border-white/20 bg-white/80 backdrop-blur-xl shadow-2xl shadow-slate-900/5 dark:bg-github-surface/70 dark:border-github-border/80 dark:shadow-black/40;
   }
 
+  .grid-motion-dots {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .grid-motion-dot {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 9999px;
+    transform: translate3d(var(--dot-start-x), var(--dot-start-y), 0);
+    animation: gridDotMove var(--dot-duration) ease-in-out var(--dot-delay) infinite alternate;
+    background: radial-gradient(circle, rgba(13, 17, 23, 0.9), rgba(13, 17, 23, 0.15) 60%, transparent 70%);
+    box-shadow: 0 0 8px rgba(13, 17, 23, 0.35);
+    opacity: 0.6;
+  }
+
+  html.dark .grid-motion-dot {
+    background: radial-gradient(circle, rgba(230, 237, 243, 0.95), rgba(230, 237, 243, 0.2) 60%, transparent 75%);
+    box-shadow: 0 0 10px rgba(230, 237, 243, 0.35);
+    opacity: 0.72;
+  }
+
   .card-outline {
     position: relative;
   }
@@ -144,6 +172,21 @@ html.dark body {
     }
     100% {
       transform: translateY(0px);
+    }
+  }
+
+  @keyframes gridDotMove {
+    from {
+      transform: translate3d(var(--dot-start-x), var(--dot-start-y), 0);
+    }
+    to {
+      transform: translate3d(var(--dot-end-x), var(--dot-end-y), 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grid-motion-dots {
+      display: none;
     }
   }
 }
