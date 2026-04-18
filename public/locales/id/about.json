@@ -5,13 +5,13 @@
     "education": {
       "title": "Pendidikan",
       "year": "Lulusan 2025",
-      "degree": "S.S.I Sistem Informasi, Universitas Indonesia"
+      "degree": "S.Kom, Sistem Informasi, Universitas Indonesia"
     },
     "experience": {
       "title": "Pengalaman",
       "years": "Magang & Fellowship",
       "role": "Full-Stack • Cloud • Riset"
     },
-    "description": "Engineer bersertifikat Google Cloud ACE dengan pengalaman magang di Dibimbing dan Linguo ID serta fellowship di Sea Labs Indonesia dan Bangkit Academy. Menggabungkan clean architecture, fundamental SRE, dan dokumentasi lengkap untuk menghadirkan produk andal di stack Go, React/Next.js, Django, dan Spring Boot."
+    "description": "Software engineer yang genuinely senang memecahkan masalah dan membangun sesuatu yang berdampak. Saat ini bekerja full-time sembari terus belajar — selalu mencari cara untuk berkembang, berkontribusi lebih, dan naik level baik secara teknis maupun sebagai rekan kerja. Saya percaya software yang baik lahir dari rasa ingin tahu, ownership, dan tidak pernah puas dengan sekadar 'cukup'."
   }
 }

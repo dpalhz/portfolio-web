@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
-import profilePicture from "../assets/profile.png";
+import profilePicture from "../assets/profile/profile-mono.png";
 import github from "../assets/github.png";
 import linkedin from "../assets/linkedin.png";
 import TypingAnimation from "./TypingAnimation";

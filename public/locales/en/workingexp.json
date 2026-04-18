@@ -1,6 +1,19 @@
 {
   "experiences": [
     {
+      "role": "Fullstack Engineer",
+      "company": "Waresix",
+      "duration": "Nov 2025 – Present • On-site",
+      "location": "Jakarta, Indonesia",
+      "summary": "Developing and shipping features for a large-scale logistics SaaS platform, contributing across both frontend and backend services.",
+      "highlights": [
+        "Developed and shipped features for a large-scale logistics SaaS platform, contributing across both frontend and backend services.",
+        "Improved system performance by optimizing complex database queries and enforcing clean code standards through code reviews.",
+        "Collaborated closely with product and engineering teams in agile ceremonies (grooming, sprint planning, retrospectives).",
+        "Worked on scalable microservices architecture, resolving production bugs and troubleshooting distributed system issues."
+      ]
+    },
+    {
       "role": "Full-Stack Engineer Intern",
       "company": "Dibimbing",
       "duration": "Sep 2024 – Dec 2024 • Hybrid",
@@ -27,13 +40,14 @@
     {
       "role": "Software Engineering Trainee",
       "company": "Sea Labs Indonesia",
-      "duration": "Jul 2025 – Present • Onsite",
+      "duration": "Jul 2025 – Nov 2025 • Onsite",
       "location": "Jakarta, Indonesia",
       "summary": "Immersive bootcamp focused on backend Go, frontend React, SRE fundamentals, testing, and collaborative delivery.",
       "highlights": [
         "Practiced REST API design with clean architecture in Go plus database optimization labs.",
         "Shipped reusable React components with vanilla CSS, routing, and state management exercises.",
-        "Adopted SRE and QA disciplines covering observability, reliability, unit/integration tests, and quality gates."
+        "Adopted SRE and QA disciplines covering observability, reliability, unit/integration tests, and quality gates.",
+        "Led backend development for the final capstone project — a clinic e-commerce platform — handling service design, API implementation, and database management."
       ]
     },
     {

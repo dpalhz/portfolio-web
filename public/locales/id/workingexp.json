@@ -1,6 +1,19 @@
 {
   "experiences": [
     {
+      "role": "Fullstack Engineer",
+      "company": "Waresix",
+      "duration": "Nov 2025 – Sekarang • On-site",
+      "location": "Jakarta, Indonesia",
+      "summary": "Mengembangkan dan merilis fitur untuk platform SaaS logistik skala besar, berkontribusi di sisi frontend maupun backend.",
+      "highlights": [
+        "Mengembangkan dan merilis fitur untuk platform SaaS logistik skala besar, berkontribusi di sisi frontend maupun backend.",
+        "Meningkatkan performa sistem dengan mengoptimalkan query database yang kompleks dan menerapkan standar clean code melalui code review.",
+        "Berkolaborasi erat dengan tim produk dan engineering dalam agile ceremonies (grooming, sprint planning, retrospektif).",
+        "Bekerja pada arsitektur microservices yang skalabel, menyelesaikan bug produksi dan troubleshooting isu sistem terdistribusi."
+      ]
+    },
+    {
       "role": "Magang Full-Stack Engineer",
       "company": "Dibimbing",
       "duration": "Sep 2024 – Des 2024 • Hybrid",
@@ -27,13 +40,14 @@
     {
       "role": "Software Engineering Trainee",
       "company": "Sea Labs Indonesia",
-      "duration": "Jul 2025 – Sekarang • Onsite",
+      "duration": "Jul 2025 – Nov 2025 • Onsite",
       "location": "Jakarta, Indonesia",
       "summary": "Bootcamp intensif yang berfokus pada backend Go, frontend React, fundamental SRE, testing, dan kolaborasi delivery.",
       "highlights": [
         "Berlatih desain REST API dengan clean architecture di Go beserta optimasi basis data.",
         "Membangun komponen React reusable dengan vanilla CSS, routing, dan manajemen state.",
-        "Mengadopsi disiplin SRE & QA meliputi observabilitas, reliability mindset, serta unit/integration test dan quality gate."
+        "Mengadopsi disiplin SRE & QA meliputi observabilitas, reliability mindset, serta unit/integration test dan quality gate.",
+        "Memimpin pengembangan backend pada proyek capstone akhir — platform e-commerce klinik — mencakup desain layanan, implementasi API, dan manajemen basis data."
       ]
     },
     {

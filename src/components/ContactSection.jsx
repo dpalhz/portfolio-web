@@ -41,8 +41,7 @@ const ContactSection = () => {
           {t("contact.contactMe")}
         </h2>
         <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-          Prefer WhatsApp, Telegram, or email? Ping me anytime and I will reply
-          within 24 hours. Let’s align goals and co-create tangible outcomes.
+          {t("contact.description")}
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
           {contacts.map((contact) => (
