@@ -14,6 +14,19 @@
       ]
     },
     {
+      "role": "Software Engineering Trainee",
+      "company": "Sea Labs Indonesia",
+      "duration": "Jul 2025 – Nov 2025 • Onsite",
+      "location": "Jakarta, Indonesia",
+      "summary": "Immersive bootcamp focused on backend Go, frontend React, SRE fundamentals, testing, and collaborative delivery.",
+      "highlights": [
+        "Practiced REST API design with clean architecture in Go plus database optimization labs.",
+        "Shipped reusable React components with vanilla CSS, routing, and state management exercises.",
+        "Adopted SRE and QA disciplines covering observability, reliability, unit/integration tests, and quality gates.",
+        "Led backend development for the final capstone project — a clinic e-commerce platform — handling service design, API implementation, and database management."
+      ]
+    },
+    {
       "role": "Full-Stack Engineer Intern",
       "company": "Dibimbing",
       "duration": "Sep 2024 – Dec 2024 • Hybrid",
@@ -35,19 +48,6 @@
         "Developed React.js interfaces with Tailwind for scholarships, classes, and consultation flows, connected to Spring Boot REST APIs.",
         "Implemented Java/Spring Boot services with PostgreSQL, enforcing relational constraints and reusable DTOs.",
         "Delivered complete documentation packages including system analysis, architecture diagrams, and user manuals for stakeholders."
-      ]
-    },
-    {
-      "role": "Software Engineering Trainee",
-      "company": "Sea Labs Indonesia",
-      "duration": "Jul 2025 – Nov 2025 • Onsite",
-      "location": "Jakarta, Indonesia",
-      "summary": "Immersive bootcamp focused on backend Go, frontend React, SRE fundamentals, testing, and collaborative delivery.",
-      "highlights": [
-        "Practiced REST API design with clean architecture in Go plus database optimization labs.",
-        "Shipped reusable React components with vanilla CSS, routing, and state management exercises.",
-        "Adopted SRE and QA disciplines covering observability, reliability, unit/integration tests, and quality gates.",
-        "Led backend development for the final capstone project — a clinic e-commerce platform — handling service design, API implementation, and database management."
       ]
     },
     {

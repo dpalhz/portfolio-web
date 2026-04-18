@@ -14,6 +14,19 @@
       ]
     },
     {
+      "role": "Software Engineering Trainee",
+      "company": "Sea Labs Indonesia",
+      "duration": "Jul 2025 – Nov 2025 • Onsite",
+      "location": "Jakarta, Indonesia",
+      "summary": "Bootcamp intensif yang berfokus pada backend Go, frontend React, fundamental SRE, testing, dan kolaborasi delivery.",
+      "highlights": [
+        "Berlatih desain REST API dengan clean architecture di Go beserta optimasi basis data.",
+        "Membangun komponen React reusable dengan vanilla CSS, routing, dan manajemen state.",
+        "Mengadopsi disiplin SRE & QA meliputi observabilitas, reliability mindset, serta unit/integration test dan quality gate.",
+        "Memimpin pengembangan backend pada proyek capstone akhir — platform e-commerce klinik — mencakup desain layanan, implementasi API, dan manajemen basis data."
+      ]
+    },
+    {
       "role": "Magang Full-Stack Engineer",
       "company": "Dibimbing",
       "duration": "Sep 2024 – Des 2024 • Hybrid",
@@ -35,19 +48,6 @@
         "Mengembangkan antarmuka React.js + Tailwind untuk beasiswa, kelas, dan konsultasi yang terhubung dengan REST API Spring Boot.",
         "Membangun layanan Spring Boot + PostgreSQL dengan model relasional dan DTO yang dapat digunakan ulang.",
         "Menyerahkan paket dokumentasi lengkap: analisis sistem, diagram arsitektur, serta panduan pengguna."
-      ]
-    },
-    {
-      "role": "Software Engineering Trainee",
-      "company": "Sea Labs Indonesia",
-      "duration": "Jul 2025 – Nov 2025 • Onsite",
-      "location": "Jakarta, Indonesia",
-      "summary": "Bootcamp intensif yang berfokus pada backend Go, frontend React, fundamental SRE, testing, dan kolaborasi delivery.",
-      "highlights": [
-        "Berlatih desain REST API dengan clean architecture di Go beserta optimasi basis data.",
-        "Membangun komponen React reusable dengan vanilla CSS, routing, dan manajemen state.",
-        "Mengadopsi disiplin SRE & QA meliputi observabilitas, reliability mindset, serta unit/integration test dan quality gate.",
-        "Memimpin pengembangan backend pada proyek capstone akhir — platform e-commerce klinik — mencakup desain layanan, implementasi API, dan manajemen basis data."
       ]
     },
     {
