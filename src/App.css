@@ -68,3 +68,34 @@ html.dark .nav-link::after {
 .hamburger.open span:nth-child(3) {
   transform: rotate(-45deg) translate(5px, -5px);
 }
+
+.cursor-trail {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+
+.cursor-trail__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  transform: translate3d(0, 0, 0) scale(0);
+  transform-origin: center;
+  will-change: transform, opacity;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(13, 17, 23, 0.42), rgba(13, 17, 23, 0));
+}
+
+html.dark .cursor-trail__dot {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-trail {
+    display: none;
+  }
+}

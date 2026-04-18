@@ -10,6 +10,7 @@ const ExperienceSection = lazy(() => import("./components/ExperienceSection"));
 const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
 const ContactSection = lazy(() => import("./components/ContactSection"));
 const ThemeToggle = lazy(() => import("./components/ThemeToggle"));
+const CursorTrail = lazy(() => import("./components/CursorTrail"));
 
 const AmbientDecor = () => (
   <>
@@ -46,6 +47,7 @@ function App() {
 
       <Suspense>
         <ThemeToggle />
+        <CursorTrail />
       </Suspense>
 
       <div className="fixed bottom-24 right-8 flex flex-col gap-4 z-40">
