@@ -1,22 +1,44 @@
-# Menskalakan akses data bisnis dengan MCP
+# Memberi asisten AI akses data bisnis yang bisa diandalkan
 
-Saya membangun layanan MCP agar asisten AI punya cara yang konsisten untuk menemukan data bisnis, menjalankan kueri yang diizinkan, dan mendapat hasil sesuai hak akses pengguna.
+Misalnya kamu bertanya ke asisten AI, "Pesanan mana yang perlu di-follow up?" Sebelum bisa menjawab, asisten harus tahu dulu apa yang dimaksud pesanan di produk kami, filter apa saja yang tersedia, dan data mana yang boleh kamu lihat. Saya membangun service MCP untuk memberikan konteks itu, sekaligus cara untuk mengambil datanya.
 
-## Masalah
+## Kenapa AI tidak saya biarkan menulis query sendiri
 
-Pertanyaan operasional bisa melintasi beberapa domain aplikasi. Untuk menjawab pesanan mana yang perlu ditindaklanjuti, asisten perlu tahu data mana yang mewakili pesanan, filter apa yang tersedia, dan bagaimana mengambil informasi terkait. Saat jumlah tool bertambah, deskripsi manual dan kueri yang dibuat sendiri-sendiri makin sulit dijaga konsistensinya.
+Cara paling gampang untuk menghubungkan AI ke database adalah memberinya akses, lalu membiarkannya menyusun SQL sendiri dari pertanyaan pengguna. Masalahnya, AI tidak tahu aturan bisnis yang tidak tertulis di tabel. Misalnya, kapan sebuah pesanan benar-benar dianggap selesai, atau data mana yang sebenarnya sudah dibatalkan tapi masih ada di database. Query-nya kelihatan benar, hasilnya keluar, tapi jawabannya salah. Lebih bahaya lagi kalau query-nya bisa mengubah data, karena kerusakannya susah dicegah dan susah dibereskan.
 
-Saya membagi layanan menjadi katalog penemuan, kontrak tool dengan input terstruktur, dan mesin baca yang dipakai bersama.
+Karena itu saya pakai tool yang input-nya sudah ditentukan. Aturan bisnisnya ada di kode, jadi bisa saya review dan tes. AI boleh memilih tool mana yang dipakai dan input-nya apa, tapi cara data dibaca tetap ditentukan oleh kode.
 
-## Desain yang saya bangun
+Ibaratnya begini: daripada memberi karyawan baru kunci gudang, lebih aman menempatkannya di loket. Dia cukup mengisi formulir permintaan, lalu petugas yang sudah paham aturannya yang mengambilkan barang.
+
+```mermaid
+flowchart LR
+  accTitle: Query bebas dibandingkan dengan tool yang sudah ditentukan
+  accDescr: Saat asisten menulis SQL sendiri, ia langsung ke database dan harus menebak aturan bisnis. Dengan tool yang sudah ditentukan, permintaan lewat tool berinput tetap dan mesin baca yang menerapkan aturan bisnis serta hak akses.
+  subgraph Raw["AI menulis SQL sendiri"]
+    direction LR
+    A1["Asisten AI"] -->|Menebak aturan| D1[("Database")]
+  end
+  subgraph Tools["Tool yang sudah ditentukan"]
+    direction LR
+    A2["Asisten AI"] -->|Tool dan input| T2["Kontrak tool"]
+    T2 --> E2["Mesin baca dengan aturan dan hak akses"]
+    E2 --> D2[("Database")]
+  end
+  classDef risk fill:#4a2330,stroke:#fca5a5,color:#fff1f2
+  classDef safe fill:#194553,stroke:#5eead4,color:#ecfeff
+  class A1,D1 risk
+  class T2,E2 safe
+```
+
+## Dari pertanyaan sampai jadi panggilan tool
 
 ```mermaid
 flowchart TD
   accTitle: Arsitektur MCP dengan cakupan akses
-  accDescr: Asisten AI menemukan tool dan konsep bisnis melalui MCP lalu memanggil tool terstruktur yang membatasi kueri sesuai akses pengguna.
-  AI["Asisten AI"] --> MCP["Layanan MCP"]
+  accDescr: Asisten AI menemukan tool dan konsep bisnis melalui MCP lalu memanggil tool yang membatasi query sesuai akses pengguna.
+  AI["Asisten AI"] --> MCP["Service MCP"]
   MCP --> Catalog["Katalog tool dan data"]
-  MCP --> Policy["Tool terstruktur dan aturan akses"]
+  MCP --> Policy["Tool dan aturan akses"]
   Policy --> Engine["Mesin baca bersama"]
   Engine --> Source[("Data bisnis yang diizinkan")]
   Engine --> Result["Hasil terstruktur"]
@@ -26,20 +48,30 @@ flowchart TD
   class Result result
 ```
 
-1. **Temukan data.** Asisten dapat bertanya ke katalog tentang jenis data, maknanya, serta filter dan relasi yang tersedia bagi pengguna. Katalog memakai definisi yang sama dengan tool baca, sehingga penjelasan dan perilaku tool tetap selaras.
-2. **Panggil tool dengan input terstruktur.** Tool pencarian dan detail menerima input yang jelas. Untuk pertanyaan tentang pesanan, pencarian mengembalikan satu halaman hasil, lalu tool detail hanya mengambil catatan yang perlu dilihat lebih jauh.
-3. **Kembalikan bentuk hasil yang konsisten.** Tool mengembalikan field, relasi yang diminta, dan informasi paginasi. Asisten bisa merangkum data yang benar-benar dikembalikan atau melakukan panggilan lanjutan.
+1. **Cari tahu datanya dulu.** Asisten mulai dari katalog yang menjelaskan jenis-jenis data bisnis, hubungannya satu sama lain, serta tool dan filter yang bisa dipakai. Katalog ini memakai definisi yang sama dengan tool-nya, jadi apa pun yang dijelaskan di katalog pasti bisa dijalankan.
+2. **Minta hasil yang spesifik.** Tool pencarian mengembalikan daftar pesanan yang cocok, per halaman. Kalau butuh lebih detail, tool detail mengambil informasi lengkap untuk satu pesanan. Input setiap tool jelas, dan hasilnya berupa field yang langsung bisa dipakai asisten untuk menjawab.
+3. **Ambil seperlunya.** Dengan pemilihan field dan paginasi, asisten hanya mengambil data yang dibutuhkan. Kalau ternyata kurang, tinggal panggil lagi.
 
-## Menambah tool dan menangani data yang lebih besar
+## Bagian tersulitnya justru konteks bisnis
 
-Mesin baca bersama menangani pola operasi yang berulang. Tiap domain baru membawa definisi data dan filter yang diizinkan sambil memakai ulang perilaku pencarian, detail, dan paginasi. Tool khusus tetap bisa menangani kebutuhan yang tidak cocok untuk pola umum.
+Bikin mesin bacanya relatif gampang. Yang susah adalah menjelaskan bisnisnya supaya AI paham sama seperti tim paham: arti tiap jenis data, bagaimana dokumen saling terhubung, dan filter mana yang menjawab pertanyaan apa. Kalau konteksnya kurang jelas, AI salah pilih tool atau memberi jawaban yang terdengar meyakinkan padahal keliru. Karena deskripsi di katalog dan definisi tool berasal dari satu sumber, memperbaiki deskripsi berarti ikut memperbaiki tool-nya. Keduanya tidak pernah jalan sendiri-sendiri.
 
-Saya memakai paginasi dan pemilihan field untuk membatasi hasil. Tool hanya perlu mengembalikan field dan relasi yang relevan dengan pertanyaan. Ini mengurangi pengambilan data yang tidak perlu dan menjaga konteks percakapan tetap ringkas saat katalog bertambah.
+## Supaya gampang ditambah
 
-Layanan MCP bersifat **stateless antarpanggilan**. Replika mana pun dapat menangani panggilan tool berikutnya tanpa menyimpan percakapan sebelumnya. Lapisan baca juga memberi batas waktu pada tiap kueri, karena menambah replika tidak serta-merta mengurangi beban pada penyimpanan data.
+Saya ingin bisa menambah tool tanpa harus membuat ulang logika pencarian dan paginasi untuk tiap domain. Bagian itu sudah diurus oleh mesin baca bersama. Domain baru cukup menyediakan definisi data dan filternya. Kalau ada kasus yang butuh logika khusus, baru dibuatkan tool tersendiri.
 
-## Batas keamanan
+Service-nya stateless, jadi request berikutnya bisa ditangani replika mana pun. Menambah replika memang menambah kapasitas service, tapi database-nya tetap dipakai bersama. Karena itu setiap query juga dikasih batas waktu dan batas jumlah hasil.
 
-Identitas pengguna diperiksa sebelum tool dipakai. Server menentukan tool mana yang terlihat, memeriksa hak akses lagi saat tool dipanggil, lalu membatasi pembacaan sesuai cakupan pengguna. Field sensitif dapat dibatasi atau disamarkan sesuai kebijakan. Daftar tool membantu asisten memilih opsi yang valid, sedangkan pemeriksaan saat eksekusi tetap menegakkan hak akses.
+Sejauh ini sudah ada lebih dari 30 tool yang jalan di atas desain ini. Menambah tool baru sekarang kebanyakan cuma soal menentukan data apa yang boleh diambil dan seperti apa bentuk hasilnya.
 
-Saya membuat lebih dari 30 tool dengan antarmuka ini. Model yang dipakai bersama memudahkan penambahan kapabilitas tanpa membuat arsitektur atau model hak akses baru untuk setiap tool.
+## Dipakai untuk apa
+
+Untuk sekarang, service ini dipakai di internal: menelusuri data yang hilang, membantu rekonsiliasi, analitik cepat, dan mencari informasi umum. Dibanding UI atau dashboard, asisten bisa menggabungkan dan mengagregasi data sesuai pertanyaannya, tidak terbatas pada tampilan yang sudah dibuat sebelumnya.
+
+## Di mana hak akses dicek
+
+Server mengenali siapa yang bertanya, menentukan tool apa saja yang boleh dilihatnya, lalu mengecek akses lagi saat tool dijalankan. Query-nya otomatis dibatasi ke data yang boleh dibaca orang itu, dan field sensitif bisa disembunyikan atau disamarkan sesuai kebijakan. Jadi, AI boleh minta apa saja, tapi service yang menentukan apa yang dikembalikan.
+
+## Yang saya pelajari
+
+Dengan asisten AI, bagus tidaknya jawaban lebih ditentukan oleh konteks dan batasan yang kita berikan, bukan oleh seberapa pintar modelnya. Sebagian besar waktu saya habis untuk menjelaskan bisnisnya dengan jelas, bukan untuk menulis kode query.
