@@ -21,6 +21,10 @@ i18n
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
     fallbackLng: "en",
+    // Only en and id exist under /public/locales. Without this, a browser set to
+    // "en-US" requests /locales/en-US/*.json first, gets ten 404s, then falls back.
+    supportedLngs: ["en", "id"],
+    load: "languageOnly",
     debug: false,
     returnObjects: true,
     ns: [
