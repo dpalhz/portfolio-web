@@ -104,10 +104,9 @@ export function buildCommands({ t, posts, cvUrl, actions }) {
           </div>
           <p className="text-slate-300">{profile("description")}</p>
           <Bullets
-            items={[
-              <><span className="font-semibold text-white">&gt;80%</span> {profile("performanceOutcome")}</>,
-              <><span className="font-semibold text-white">30+</span> {profile("mcpOutcome")}</>,
-            ]}
+            items={asArray(t("focus", { ns: "profile", returnObjects: true })).map((area) => (
+              <><span className="font-semibold text-white">{area.title}</span> <Muted>{area.description}</Muted></>
+            ))}
           />
         </div>
       ),

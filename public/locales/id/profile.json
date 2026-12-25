@@ -3,7 +3,20 @@
   "description": "Saya terbiasa membongkar masalah sistem sampai ke akarnya, dari endpoint yang lambat sampai integrasi AI ke data bisnis. Sekarang saya menerapkannya di Mobitech TMS, platform logistik di Waresix.",
   "viewWork": "Lihat produk & proyek",
   "downloadCV": "Unduh CV",
-  "engineeringHighlights": "Kontribusi teknis di Waresix",
-  "performanceOutcome": "Penurunan waktu respons pada alur kerja penting",
-  "mcpOutcome": "Tool terintegrasi ke MCP Server untuk bisnis"
+  "focusTitle": "Yang saya fokuskan",
+  "readCaseStudy": "Baca studi kasusnya",
+  "focus": [
+    {
+      "title": "Optimasi performa",
+      "description": "Mencari tahu di mana waktunya benar-benar habis, lalu membereskannya, seperti menghapus query berulang saat batch write."
+    },
+    {
+      "title": "Pemakaian resource yang efisien",
+      "description": "Memastikan setiap query, koneksi, dan server hanya mengerjakan yang memang perlu."
+    },
+    {
+      "title": "Sistem real-time",
+      "description": "Update langsung yang tetap andal saat koneksi putus atau klien tertinggal."
+    }
+  ]
 }

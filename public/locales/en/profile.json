@@ -3,7 +3,20 @@
   "description": "I dig into system problems down to the root cause, from slow endpoints to connecting AI with business data. Right now I do that on Mobitech TMS, a logistics platform at Waresix.",
   "viewWork": "View products & projects",
   "downloadCV": "Download CV",
-  "engineeringHighlights": "Engineering highlights at Waresix",
-  "performanceOutcome": "Reduction in response times for critical workflows",
-  "mcpOutcome": "Tools integrated into a business MCP server"
+  "focusTitle": "What I focus on",
+  "readCaseStudy": "Read the case study",
+  "focus": [
+    {
+      "title": "Performance tuning",
+      "description": "Finding where the time actually goes, then fixing it, like removing repeated queries from batch writes."
+    },
+    {
+      "title": "Efficient resource usage",
+      "description": "Making each query, connection, and server do only the work it needs to."
+    },
+    {
+      "title": "Real-time systems",
+      "description": "Live updates that stay reliable when connections drop or a client falls behind."
+    }
+  ]
 }

@@ -65,13 +65,15 @@ const SITE_URL = "https://dipaalhaza.netlify.app";
 // Adds link-preview tags (Open Graph, Twitter/X) and the favicon to every page,
 // reusing each page's own <title> and meta description so they stay in sync.
 function socialMeta() {
-  const attribute = (value) => value.replaceAll('"', "&quot;");
+  // Text read from the HTML is entity-encoded; Vite escapes attributes itself.
+  const entities = { amp: "&", quot: '"', lt: "<", gt: ">", "#39": "'" };
+  const decode = (value) => value.replace(/&(amp|quot|lt|gt|#39);/g, (_, name) => entities[name]);
 
   return {
     name: "social-meta",
     transformIndexHtml(html, { path }) {
-      const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
-      const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+      const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+      const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
       if (!title || !description) {
         throw new Error(`${path} needs a <title> and a meta description for link previews.`);
       }
@@ -96,11 +98,7 @@ function socialMeta() {
         ["meta", { name: "twitter:image", content: image }],
       ];
 
-      return tags.map(([tag, attrs]) => ({
-        tag,
-        attrs: Object.fromEntries(Object.entries(attrs).map(([key, value]) => [key, attribute(value)])),
-        injectTo: "head",
-      }));
+      return tags.map(([tag, attrs]) => ({ tag, attrs, injectTo: "head" }));
     },
   };
 }
