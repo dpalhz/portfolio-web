@@ -1,0 +1,9 @@
+{
+  "title": "Blog Engineering",
+  "description": "Studi kasus tentang sistem yang saya bangun, kendala yang dihadapi, dan alasan di balik desainnya.",
+  "read": "Baca studi kasus",
+  "back": "Kembali ke blog",
+  "architecture": "Alur arsitektur",
+  "scrollDiagram": "Diagram arsitektur. Geser secara horizontal untuk melihat diagram yang lebar.",
+  "missing": "Artikel ini tidak ditemukan. Kamu bisa memilih studi kasus di bawah."
+}

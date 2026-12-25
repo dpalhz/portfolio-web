@@ -6,6 +6,7 @@ const ProfileSection = lazy(() => import("./components/ProfileSection"));
 const AboutSection = lazy(() => import("./components/AboutSection"));
 const ExperienceSection = lazy(() => import("./components/ExperienceSection"));
 const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
+const BlogPage = lazy(() => import("./components/BlogPage"));
 const ContactSection = lazy(() => import("./components/ContactSection"));
 
 function HomeSections() {
@@ -25,7 +26,7 @@ function HomeSections() {
 
 export default function App() {
   const page = document.body.dataset.page;
-  const Page = { experience: ExperienceSection, product: ProjectsSection }[page] ?? HomeSections;
+  const Page = { experience: ExperienceSection, product: ProjectsSection, blog: BlogPage }[page] ?? HomeSections;
 
   return (
     <div id="top" className="relative flex min-h-screen flex-col bg-github-light text-ink dark:bg-github-dark dark:text-github-lighter">

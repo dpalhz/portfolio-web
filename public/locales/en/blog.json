@@ -1,0 +1,9 @@
+{
+  "title": "Engineering Blog",
+  "description": "Case studies on the systems I built, the constraints they had to meet, and why I chose each design.",
+  "read": "Read case study",
+  "back": "Back to blog",
+  "architecture": "Architecture flow",
+  "scrollDiagram": "Architecture diagram. Scroll horizontally to view wide diagrams.",
+  "missing": "This article couldn’t be found. You can choose a case study below."
+}
