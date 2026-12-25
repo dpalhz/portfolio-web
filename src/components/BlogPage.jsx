@@ -3,7 +3,7 @@ import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 
-const markdownSources = import.meta.glob("../../content/blog/{en,id}/*.md", {
+const markdownSources = import.meta.glob("../../blog/{en,id}/*.md", {
   eager: true,
   import: "default",
   query: "?blog",

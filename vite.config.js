@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import mermaid from "mermaid";
 
 function blogMarkdown() {
-  const contentRoot = fileURLToPath(new URL("./content/blog/", import.meta.url));
+  const contentRoot = fileURLToPath(new URL("./blog/", import.meta.url));
 
   mermaid.initialize({
     startOnLoad: false,
