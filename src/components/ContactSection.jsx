@@ -27,7 +27,7 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="pb-10">
+    <section id="contact" className="scroll-mt-24 pb-10">
       <div
         ref={ref}
         className={`glass-card text-center p-8 md:p-12 space-y-6 ${

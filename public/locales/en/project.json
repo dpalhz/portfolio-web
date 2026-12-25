@@ -1,4 +1,6 @@
 {
-  "projects": "Projects",
-  "browseMyRecent": "Browse My Recent"
+  "productEngineering": "Product Engineering",
+  "productDescription": "I build and develop Mobitech TMS at Waresix, from understanding customer needs and designing systems to delivering releases and supporting production.",
+  "selectedProjects": "Selected Projects",
+  "selectedDescription": "Independent applications and Kubernetes research."
 }

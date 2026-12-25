@@ -2,7 +2,9 @@
   "home": "Beranda",
   "about": "Tentang",
   "experience": "Pengalaman",
-  "projects": "Proyek",
+  "product": "Produk & Proyek",
   "contact": "Kontak",
-  "languageSwitch": "EN"
+  "languageSwitch": "EN",
+  "toggleMenu": "Buka atau tutup menu navigasi",
+  "letsTalk": "Mari Terhubung"
 }

@@ -14,6 +14,7 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
   const images = project?.images || [];
   const imageCount = images.length;
   const hasImages = imageCount > 0;
+  const showDetails = isDetail || !hasImages;
 
   useEffect(() => {
     if (!isOpen || !hasImages || isPaused || isDetail) return undefined;
@@ -79,7 +80,7 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-50 bg-github-ink/70 backdrop-blur-sm p-4 md:p-6 flex items-center justify-center"
+        className="fixed inset-0 z-50 !m-0 bg-github-ink/70 backdrop-blur-sm p-4 md:p-6 flex items-center justify-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -97,24 +98,26 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
             <div className="min-w-0">
               <h3 className="text-lg md:text-xl font-semibold truncate">{project.title}</h3>
               <p className="text-xs md:text-sm text-gray-500 dark:text-gray-300 mt-0.5">
-                {project.devTime}
+                {project.year ?? project.devTime}
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                onClick={() => setIsDetail(false)}
-                className={`rounded-xl px-3 py-2 text-xs md:text-sm font-medium transition ${
-                  !isDetail
-                    ? "bg-github-ink text-white dark:bg-white dark:text-github-ink"
-                    : "border border-github-border/70 text-gray-600 dark:text-gray-300"
-                }`}
-              >
-                Preview
-              </button>
+              {hasImages && (
+                <button
+                  onClick={() => setIsDetail(false)}
+                  className={`rounded-xl px-3 py-2 text-xs md:text-sm font-medium transition ${
+                    !showDetails
+                      ? "bg-github-ink text-white dark:bg-white dark:text-github-ink"
+                      : "border border-github-border/70 text-gray-600 dark:text-gray-300"
+                  }`}
+                >
+                  Preview
+                </button>
+              )}
               <button
                 onClick={() => setIsDetail(true)}
                 className={`rounded-xl px-3 py-2 text-xs md:text-sm font-medium transition ${
-                  isDetail
+                  showDetails
                     ? "bg-github-ink text-white dark:bg-white dark:text-github-ink"
                     : "border border-github-border/70 text-gray-600 dark:text-gray-300"
                 }`}
@@ -136,7 +139,7 @@ const ProjectDetailModal = ({ isOpen, onClose, project }) => {
             onMouseLeave={() => setIsPaused(false)}
           >
             <AnimatePresence mode="wait">
-              {!isDetail ? (
+              {!showDetails ? (
                 <motion.div
                   key="carousel"
                   initial={{ opacity: 0 }}
@@ -256,6 +259,8 @@ ProjectDetailModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
   project: PropTypes.shape({
+    devTime: PropTypes.string,
+    year: PropTypes.string,
     images: PropTypes.arrayOf(
       PropTypes.shape({
         src: PropTypes.string.isRequired,

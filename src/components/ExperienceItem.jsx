@@ -50,6 +50,16 @@ const ExperienceItem = ({ experience, index }) => {
             ))}
           </ul>
         )}
+        {experience.website && (
+          <a
+            href={experience.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex rounded-2xl border border-github-border/70 px-4 py-2 text-sm font-semibold text-github-ink transition hover:border-github-accent dark:text-white"
+          >
+            {experience.websiteLabel}
+          </a>
+        )}
       </div>
     </article>
   );

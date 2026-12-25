@@ -1,64 +1,61 @@
 import { useState } from "react";
-import { useInView } from "react-intersection-observer";
 import { useTranslation } from "react-i18next";
 import ProjectCard from "./ProjectCard";
 import ProjectDetailModal from "./ProjectDetailModal";
 
 const ProjectsSection = () => {
-  const { ref, inView } = useInView({ threshold: 0.15 });
   const { t } = useTranslation(["project", "projectList"]);
-  const projects =
-    t("projectsList", { ns: "projectList", returnObjects: true }) || [];
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const productWork = t("productWork", { ns: "projectList", returnObjects: true });
+  const projects = t("projectsList", { ns: "projectList", returnObjects: true });
+  const sortedProjects = Array.isArray(projects)
+    ? [...projects].sort((a, b) => (b.lastUpdated ?? "").localeCompare(a.lastUpdated ?? ""))
+    : [];
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const handleShowDetail = (project) => {
-    setSelectedProject(project);
-    setIsModalOpen(true);
-  };
-
-  const handleClose = () => {
-    setIsModalOpen(false);
-    setSelectedProject(null);
-  };
-
   return (
-    <section id="projects" className="space-y-12">
-      <header
-        ref={ref}
-        className={`text-center space-y-4 ${inView ? "fadeInOne" : ""}`}
-      >
-        <p className="uppercase tracking-[0.4em] text-xs text-gray-500">
-          {t("browseMyRecent", { ns: "project" })}
-        </p>
-        <h2 className="text-3xl md:text-4xl font-semibold text-github-ink dark:text-white">
-          {t("projects", { ns: "project" })}
-        </h2>
-        <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
-          A showcase of impact-driven systems with live deployments, accessible
-          documentation, and transparent delivery timelines.
-        </p>
-      </header>
+    <div className="space-y-24">
+      <section id="product" className="scroll-mt-24 space-y-12" aria-labelledby="product-heading">
+        <header className="space-y-4 text-center">
+          <p className="text-xs uppercase tracking-[0.4em] text-gray-500">Waresix</p>
+          <h1 id="product-heading" className="text-3xl font-semibold text-github-ink dark:text-white md:text-4xl">
+            {t("productEngineering")}
+          </h1>
+          <p className="mx-auto max-w-2xl text-gray-600 dark:text-gray-300">
+            {t("productDescription")}
+          </p>
+        </header>
+        <div className="grid gap-8 lg:grid-cols-2">
+          {Array.isArray(productWork) && productWork.map((product) => (
+            <ProjectCard key={product.id} project={product} onShowDetail={setSelectedProject} />
+          ))}
+        </div>
+      </section>
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onShowDetail={handleShowDetail}
-          />
-        ))}
-      </div>
+      <section id="github-projects" className="scroll-mt-24 space-y-10" aria-labelledby="github-projects-heading">
+        <header className="space-y-4 text-center">
+          <h2 id="github-projects-heading" className="text-3xl font-semibold text-github-ink dark:text-white md:text-4xl">
+            {t("selectedProjects")}
+          </h2>
+          <p className="mx-auto max-w-2xl text-gray-600 dark:text-gray-300">
+            {t("selectedDescription")}
+          </p>
+        </header>
+        <div className="grid gap-8 lg:grid-cols-2">
+          {sortedProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              compact={!project.images?.length}
+              onShowDetail={setSelectedProject}
+            />
+          ))}
+        </div>
+      </section>
 
-      {isModalOpen && selectedProject && (
-        <ProjectDetailModal
-          isOpen={isModalOpen}
-          onClose={handleClose}
-          project={selectedProject}
-        />
+      {selectedProject && (
+        <ProjectDetailModal isOpen onClose={() => setSelectedProject(null)} project={selectedProject} />
       )}
-    </section>
+    </div>
   );
 };
 

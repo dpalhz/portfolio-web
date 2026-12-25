@@ -1,57 +1,81 @@
 {
-  "projectsList": [
+  "productWork": [
     {
-      "id": 0,
-      "title": "Multi-Tenant Kubernetes Fairness Benchmark",
+      "id": "mobitech",
+      "title": "Mobitech TMS",
+      "summary": "A transportation management product for logistics teams to plan deliveries, manage orders, and handle billing.",
       "images": [
         {
-          "src": "/projects/k8s-fairness/cover.svg",
-          "description": "Fairness & interference benchmarking visual"
+          "src": "/projects/portfolio/mobitech.jpg",
+          "description": "Illustration of a logistics terminal"
         }
       ],
-
       "technologies": [
-        "Kubernetes",
-        "GCP",
-        "TypeScript",
-        "Express",
+        "Go",
+        "React",
         "PostgreSQL",
-        "Drizzle ORM",
-        "Locust",
-        "Prometheus",
-        "Grafana"
+        "gRPC"
       ],
-      "fullDescription": "**Evaluation of Performance Fairness & Interference in Multi-Tenant Kubernetes (Jan – Jul 2025)**\n\nDesigned and deployed a benchmarking lab on Google Cloud (Jakarta) that compares Hierarchical Namespace (HNC) against Virtual Cluster (vCluster) isolation.\n\n- Built a mock e-commerce microservices app (auth, tenant, product, order, wishlist) in TypeScript/Express with PostgreSQL + Drizzle ORM and JWT security.\n- Automated load tests with Locust (closed/open/Poisson arrivals) while collecting metrics through Prometheus + Grafana dashboards.\n- Applied statistical analysis (Jain’s Fairness Index, Mann–Whitney U/Wilcoxon, Hedges’ g) to quantify latency/throughput fairness and noisy-neighbor interference.\n- Outcome: vCluster provided stronger isolation and steadier latency under medium–high load, while HNC remained efficient for lighter workloads with fewer tenants.",
-      "devTime": "180 Days",
-      "github": "https://github.com/K8s-Multitenancy/app",
-      "liveDemo": null
+      "fullDescription": "I build and maintain Mobitech TMS as a full-stack engineer at Waresix. My work spans transportation and order management, finance and billing, organization and access management, and external integrations.\n\nI turn customer and business requirements into product changes, design APIs and data models, and work through release, performance, and production support.",
+      "year": "2026",
+      "productWebsite": "https://mobitech.id/"
     },
     {
-      "id": 1,
-      "title": "Cold Email Automation",
+      "id": "mcp-workflows",
+      "title": "MCP Server & n8n Workflows",
+      "summary": "AI-powered business data access and workflow automation for the logistics platform.",
+      "images": [],
+      "technologies": [
+        "MCP",
+        "n8n"
+      ],
+      "fullDescription": "I initiated and built an MCP server with over 30 tools that let teams access business data and summaries through AI chat. I also built n8n workflows for automation.",
+      "year": "2026"
+    }
+  ],
+  "projectsList": [
+    {
+      "id": "attendance",
+      "year": "2026",
+      "technologies": [
+        "NestJS",
+        "gRPC",
+        "React",
+        "MySQL",
+        "MinIO"
+      ],
+      "github": "https://github.com/dpalhz/wfh-attendance-platform",
+      "title": "WFH Attendance Platform",
+      "summary": "Remote attendance with photo check-ins, correction requests, and an admin dashboard.",
+      "fullDescription": "I built a React app and a NestJS gateway over gRPC services for authentication, employees, attendance, and storage. The browser uploads photos directly to a private MinIO bucket using signed URLs.",
       "images": [
         {
-          "src": "/projects/cold-email/1.png",
-          "description": "Login Page"
-        },
-        {
-          "src": "/projects/cold-email/2.png",
-          "description": "Email Dashboard"
-        },
-        {
-          "src": "/projects/cold-email/3.png",
-          "description": "Email Content Generation"
-        },
-        {
-          "src": "/projects/cold-email/4.png",
-          "description": "Contact Data Management"
+          "src": "/projects/portfolio/attendance.jpg",
+          "description": "WFH Attendance Platform"
         }
       ],
-      "technologies": ["Django", "jQuery", "Celery", "PostgreSQL"],
-      "fullDescription": "**Cold Email Automation with AI (Bangkit Academy, May – Jul 2024)**\n\nDeveloped a web-based automation system to generate and personalize cold emails using GPT-based prompts.\n\n- Integrated OpenAI’s GPT model to generate context-based email content tailored for internal company outreach.\n- Built with the Django fullstack framework, featuring asynchronous task management using Celery and Redis.\n- Enabled scheduling, editing, and previewing of email drafts using a dynamic HTML template interface.\n- Implemented a contact management system with CSV import/export functionality for efficient data handling.",
-      "devTime": "30 Days",
-      "github": "https://github.com/dpalhz/cold-email",
-      "liveDemo": null
+      "lastUpdated": "2026-12-16"
+    },
+    {
+      "id": "coffee",
+      "year": "2026",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma"
+      ],
+      "title": "Singgah Coffee",
+      "github": "https://github.com/dpalhz/singgah-coffee",
+      "summary": "A coffee shop website and CMS for menus, events, and reservations.",
+      "fullDescription": "I built the customer-facing website and an admin dashboard where staff can update the menu, publish events, and manage bookings.",
+      "images": [
+        {
+          "src": "/projects/portfolio/coffee.jpg",
+          "description": "Singgah Coffee"
+        }
+      ],
+      "lastUpdated": "2026-06-06"
     },
     {
       "id": 2,
@@ -78,11 +102,82 @@
           "description": "Revenue Monitoring & Available Courses List"
         }
       ],
-      "technologies": ["Spring Boot", "React", "Tailwind CSS", "PostgreSQL"],
+      "technologies": [
+        "Spring Boot",
+        "React",
+        "Tailwind CSS",
+        "PostgreSQL"
+      ],
       "fullDescription": "**Unimate Web Platform (Universitas Indonesia, Feb – Jul 2024)**\n\nCollaborative capstone project with Linguo ID as part of the Information System Development Project course (final grade: A).\n\n\n- Created a feature-rich educational platform supporting LMS, blog, partnerships, income monitoring, and course registration.\n- Developed both frontend and backend using React.js and Spring Boot (Java).\n- Delivered full system documentation including analysis, architecture, and user manual.",
       "devTime": "150 Days",
       "github": null,
-      "liveDemo": "https://unimate-fe.vercel.app/"
+      "liveDemo": "https://unimate-fe.vercel.app/",
+      "year": "2024",
+      "summary": "An education platform with courses, articles, partnerships, and enrollment.",
+      "lastUpdated": "2025-07-12"
+    },
+    {
+      "id": 1,
+      "title": "Cold Email Automation",
+      "images": [
+        {
+          "src": "/projects/cold-email/1.png",
+          "description": "Login Page"
+        },
+        {
+          "src": "/projects/cold-email/2.png",
+          "description": "Email Dashboard"
+        },
+        {
+          "src": "/projects/cold-email/3.png",
+          "description": "Email Content Generation"
+        },
+        {
+          "src": "/projects/cold-email/4.png",
+          "description": "Contact Data Management"
+        }
+      ],
+      "technologies": [
+        "Django",
+        "jQuery",
+        "Celery",
+        "PostgreSQL"
+      ],
+      "fullDescription": "**Cold Email Automation with AI (Bangkit Academy, May – Jul 2024)**\n\nDeveloped a web-based automation system to generate and personalize cold emails using GPT-based prompts.\n\n- Integrated OpenAI’s GPT model to generate context-based email content tailored for internal company outreach.\n- Built with the Django fullstack framework, featuring asynchronous task management using Celery and Redis.\n- Enabled scheduling, editing, and previewing of email drafts using a dynamic HTML template interface.\n- Implemented a contact management system with CSV import/export functionality for efficient data handling.",
+      "devTime": "30 Days",
+      "github": "https://github.com/dpalhz/cold-email",
+      "liveDemo": null,
+      "year": "2024",
+      "summary": "An AI-assisted platform for drafting, scheduling, and managing cold email campaigns.",
+      "lastUpdated": "2025-07-11"
+    },
+    {
+      "id": 0,
+      "title": "Multi-Tenant Kubernetes Fairness Benchmark",
+      "images": [
+        {
+          "src": "/projects/k8s-fairness/cover.svg",
+          "description": "Fairness & interference benchmarking visual"
+        }
+      ],
+      "technologies": [
+        "Kubernetes",
+        "GCP",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Locust",
+        "Prometheus",
+        "Grafana"
+      ],
+      "fullDescription": "**Evaluation of Performance Fairness & Interference in Multi-Tenant Kubernetes (Jan – Jul 2025)**\n\nDesigned and deployed a benchmarking lab on Google Cloud (Jakarta) that compares Hierarchical Namespace (HNC) against Virtual Cluster (vCluster) isolation.\n\n- Built a mock e-commerce microservices app (auth, tenant, product, order, wishlist) in TypeScript/Express with PostgreSQL + Drizzle ORM and JWT security.\n- Automated load tests with Locust (closed/open/Poisson arrivals) while collecting metrics through Prometheus + Grafana dashboards.\n- Applied statistical analysis (Jain’s Fairness Index, Mann–Whitney U/Wilcoxon, Hedges’ g) to quantify latency/throughput fairness and noisy-neighbor interference.\n- Outcome: vCluster provided stronger isolation and steadier latency under medium–high load, while HNC remained efficient for lighter workloads with fewer tenants.",
+      "devTime": "180 Days",
+      "github": "https://github.com/K8s-Multitenancy/app",
+      "liveDemo": null,
+      "year": "2025",
+      "summary": "A Google Cloud benchmark for performance fairness and isolation in multi-tenant Kubernetes.",
+      "lastUpdated": "2025-06-03"
     }
   ]
 }

@@ -24,7 +24,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="space-y-10">
+    <section id="about" className="scroll-mt-24 space-y-10">
       <div
         ref={heroRef}
         className={`glass-card px-6 py-10 text-center md:text-left ${

@@ -1,56 +1,81 @@
 {
-  "projectsList": [
+  "productWork": [
     {
-      "id": 0,
-      "title": "Benchmark Fairness Multi-Tenant Kubernetes",
+      "id": "mobitech",
+      "title": "Mobitech TMS",
+      "summary": "Produk manajemen transportasi untuk membantu tim logistik merencanakan pengiriman, mengelola pesanan, dan menangani penagihan.",
       "images": [
         {
-          "src": "/projects/k8s-fairness/cover.svg",
-          "description": "Visual benchmarking fairness & interference"
+          "src": "/projects/portfolio/mobitech.jpg",
+          "description": "Ilustrasi terminal logistik"
         }
       ],
       "technologies": [
-        "Kubernetes",
-        "GCP",
-        "TypeScript",
-        "Express",
+        "Go",
+        "React",
         "PostgreSQL",
-        "Drizzle ORM",
-        "Locust",
-        "Prometheus",
-        "Grafana"
+        "gRPC"
       ],
-      "fullDescription": "**Evaluasi Fairness & Interferensi Multi-Tenant Kubernetes (Jan – Jul 2025)**\n\nMerancang dan men-deploy lab benchmarking di Google Cloud (Jakarta) untuk membandingkan isolasi Hierarchical Namespace (HNC) dengan Virtual Cluster (vCluster).\n\n- Membangun mock e-commerce microservices (auth, tenant, product, order, wishlist) menggunakan TypeScript/Express + PostgreSQL & Drizzle ORM lengkap dengan JWT security.\n- Mengeksekusi load test memakai Locust (closed/open/Poisson) dan mengumpulkan metrik via Prometheus + Grafana.\n- Menerapkan analisis statistik (Jain’s Fairness Index, Mann–Whitney U/Wilcoxon, Hedges’ g) untuk mengukur fairness latensi/throughput serta noisy-neighbor interference.\n- Hasil: vCluster memberi isolasi lebih kuat dan latensi stabil pada beban menengah-tinggi, sementara HNC lebih efisien untuk beban ringan dengan tenant sedikit.",
-      "devTime": "6 Bulan",
-      "github": null,
-      "liveDemo": null
+      "fullDescription": "Saya membangun dan memelihara Mobitech TMS sebagai Fullstack Engineer di Waresix. Kontribusi saya mencakup operasional transportasi dan pengelolaan pesanan, keuangan dan penagihan, pengelolaan organisasi dan akses, serta integrasi eksternal.\n\nSaya menerjemahkan kebutuhan pelanggan dan bisnis menjadi perubahan produk, merancang API dan model data, serta menangani rilis, performa, dan dukungan produksi.",
+      "year": "2026",
+      "productWebsite": "https://mobitech.id/"
     },
     {
-      "id": 1,
-      "title": "Otomatisasi Pembuatan Email",
+      "id": "mcp-workflows",
+      "title": "MCP Server & Workflow n8n",
+      "summary": "Akses data bisnis melalui AI dan otomasi alur kerja untuk platform logistik.",
+      "images": [],
+      "technologies": [
+        "MCP",
+        "n8n"
+      ],
+      "fullDescription": "Saya menginisiasi dan membangun MCP Server dengan lebih dari 30 tool agar tim dapat mengakses data dan ringkasan bisnis melalui chat AI. Saya juga membangun workflow otomasi di n8n.",
+      "year": "2026"
+    }
+  ],
+  "projectsList": [
+    {
+      "id": "attendance",
+      "year": "2026",
+      "technologies": [
+        "NestJS",
+        "gRPC",
+        "React",
+        "MySQL",
+        "MinIO"
+      ],
+      "github": "https://github.com/dpalhz/wfh-attendance-platform",
+      "title": "WFH Attendance Platform",
+      "summary": "Absensi kerja jarak jauh dengan foto, pengajuan koreksi, dan dashboard admin.",
+      "fullDescription": "Saya membangun aplikasi React dan gateway NestJS yang terhubung melalui gRPC ke layanan autentikasi, karyawan, absensi, dan penyimpanan. Browser mengunggah foto langsung ke MinIO privat melalui URL bertanda tangan.",
       "images": [
         {
-          "src": "/projects/cold-email/1.png",
-          "description": "Halaman Login"
-        },
-        {
-          "src": "/projects/cold-email/2.png",
-          "description": "Beranda email"
-        },
-        {
-          "src": "/projects/cold-email/3.png",
-          "description": "Menghasilkan konten email"
-        },
-        {
-          "src": "/projects/cold-email/4.png",
-          "description": "Manajemen data kontak"
+          "src": "/projects/portfolio/attendance.jpg",
+          "description": "WFH Attendance Platform"
         }
       ],
-      "technologies": ["Django", "jQuery", "Celery", "PostgreSQL"],
-      "fullDescription": "**Cold Email Automation dengan AI (Bangkit Academy, Mei – Jul 2024)**\n\nMengembangkan sistem otomatisasi email berbasis web untuk menghasilkan dan mempersonalisasi email dingin menggunakan prompt berbasis GPT.\n\n- Mengintegrasikan model GPT dari OpenAI untuk menghasilkan konten email berbasis konteks untuk keperluan outreach internal perusahaan.\n- Dibangun menggunakan framework fullstack Django dengan manajemen task asinkron via Celery dan Redis.\n- Memungkinkan penjadwalan, pengeditan, dan pratinjau draft email melalui antarmuka template HTML dinamis.\n- Menyediakan sistem manajemen kontak lengkap dengan fitur impor/ekspor file CSV.",
-      "devTime": "30 Hari",
-      "github": "https://github.com/dpalhz/cold-email",
-      "liveDemo": null
+      "lastUpdated": "2026-12-16"
+    },
+    {
+      "id": "coffee",
+      "year": "2026",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma"
+      ],
+      "title": "Singgah Coffee",
+      "github": "https://github.com/dpalhz/singgah-coffee",
+      "summary": "Situs kedai kopi dan CMS untuk menu, acara, serta reservasi.",
+      "fullDescription": "Saya membangun situs pelanggan dan dashboard admin untuk memperbarui menu, memublikasikan acara, serta mengelola pemesanan.",
+      "images": [
+        {
+          "src": "/projects/portfolio/coffee.jpg",
+          "description": "Singgah Coffee"
+        }
+      ],
+      "lastUpdated": "2026-06-06"
     },
     {
       "id": 2,
@@ -77,11 +102,82 @@
           "description": "Monitoring pendapatan & daftar kelas"
         }
       ],
-      "technologies": ["Spring Boot", "React", "Tailwind CSS", "PostgreSQL"],
+      "technologies": [
+        "Spring Boot",
+        "React",
+        "Tailwind CSS",
+        "PostgreSQL"
+      ],
       "fullDescription": "**Platform Web Unimate (Universitas Indonesia, Feb – Jul 2024)**\n\nProyek capstone kolaboratif bersama Linguo ID dalam mata kuliah Proyek Pengembangan Sistem Informasi (nilai akhir: A).\n\n- Mengembangkan platform edukasi berbasis web dengan fitur LMS, blog, kemitraan, pemantauan pendapatan, dan pendaftaran kursus.\n- Bertanggung jawab atas pengembangan frontend dan backend menggunakan React.js dan Spring Boot (Java).\n- Menyusun dokumentasi sistem lengkap mencakup analisis, arsitektur, dan panduan pengguna.",
       "devTime": "150 Hari",
       "github": null,
-      "liveDemo": "https://unimate-fe.vercel.app/"
+      "liveDemo": "https://unimate-fe.vercel.app/",
+      "year": "2024",
+      "summary": "Platform edukasi untuk kursus, artikel, kemitraan, dan pendaftaran kelas.",
+      "lastUpdated": "2025-07-12"
+    },
+    {
+      "id": 1,
+      "title": "Otomatisasi Pembuatan Email",
+      "images": [
+        {
+          "src": "/projects/cold-email/1.png",
+          "description": "Halaman Login"
+        },
+        {
+          "src": "/projects/cold-email/2.png",
+          "description": "Beranda email"
+        },
+        {
+          "src": "/projects/cold-email/3.png",
+          "description": "Menghasilkan konten email"
+        },
+        {
+          "src": "/projects/cold-email/4.png",
+          "description": "Manajemen data kontak"
+        }
+      ],
+      "technologies": [
+        "Django",
+        "jQuery",
+        "Celery",
+        "PostgreSQL"
+      ],
+      "fullDescription": "**Cold Email Automation dengan AI (Bangkit Academy, Mei – Jul 2024)**\n\nMengembangkan sistem otomatisasi email berbasis web untuk menghasilkan dan mempersonalisasi email dingin menggunakan prompt berbasis GPT.\n\n- Mengintegrasikan model GPT dari OpenAI untuk menghasilkan konten email berbasis konteks untuk keperluan outreach internal perusahaan.\n- Dibangun menggunakan framework fullstack Django dengan manajemen task asinkron via Celery dan Redis.\n- Memungkinkan penjadwalan, pengeditan, dan pratinjau draft email melalui antarmuka template HTML dinamis.\n- Menyediakan sistem manajemen kontak lengkap dengan fitur impor/ekspor file CSV.",
+      "devTime": "30 Hari",
+      "github": "https://github.com/dpalhz/cold-email",
+      "liveDemo": null,
+      "year": "2024",
+      "summary": "Platform untuk menyusun, menjadwalkan, dan mengelola kampanye cold email dengan bantuan AI.",
+      "lastUpdated": "2025-07-11"
+    },
+    {
+      "id": 0,
+      "title": "Benchmark Fairness Multi-Tenant Kubernetes",
+      "images": [
+        {
+          "src": "/projects/k8s-fairness/cover.svg",
+          "description": "Visual benchmarking fairness & interference"
+        }
+      ],
+      "technologies": [
+        "Kubernetes",
+        "GCP",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Locust",
+        "Prometheus",
+        "Grafana"
+      ],
+      "fullDescription": "**Evaluasi Fairness & Interferensi Multi-Tenant Kubernetes (Jan – Jul 2025)**\n\nMerancang dan men-deploy lab benchmarking di Google Cloud (Jakarta) untuk membandingkan isolasi Hierarchical Namespace (HNC) dengan Virtual Cluster (vCluster).\n\n- Membangun mock e-commerce microservices (auth, tenant, product, order, wishlist) menggunakan TypeScript/Express + PostgreSQL & Drizzle ORM lengkap dengan JWT security.\n- Mengeksekusi load test memakai Locust (closed/open/Poisson) dan mengumpulkan metrik via Prometheus + Grafana.\n- Menerapkan analisis statistik (Jain’s Fairness Index, Mann–Whitney U/Wilcoxon, Hedges’ g) untuk mengukur fairness latensi/throughput serta noisy-neighbor interference.\n- Hasil: vCluster memberi isolasi lebih kuat dan latensi stabil pada beban menengah-tinggi, sementara HNC lebih efisien untuk beban ringan dengan tenant sedikit.",
+      "devTime": "6 Bulan",
+      "github": "https://github.com/K8s-Multitenancy/app",
+      "liveDemo": null,
+      "year": "2025",
+      "summary": "Benchmark di Google Cloud untuk mengukur fairness performa dan isolasi pada Kubernetes multi-tenant.",
+      "lastUpdated": "2025-06-03"
     }
   ]
 }

@@ -2,7 +2,9 @@
   "home": "Home",
   "about": "About",
   "experience": "Experiences",
-  "projects": "Projects",
+  "product": "Products & Projects",
   "contact": "Contact",
-  "languageSwitch": "ID"
+  "languageSwitch": "ID",
+  "toggleMenu": "Toggle navigation menu",
+  "letsTalk": "Let’s Talk"
 }

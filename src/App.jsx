@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import iconArrow from "./assets/arrow.png";
@@ -27,7 +27,25 @@ const AmbientDecor = () => (
   </>
 );
 
+function HomeSections() {
+  useEffect(() => {
+    const anchor = window.location.hash.slice(1);
+    document.getElementById(anchor)?.scrollIntoView();
+  }, []);
+
+  return (
+    <>
+      <ProfileSection />
+      <AboutSection />
+      <ContactSection />
+    </>
+  );
+}
+
 function App() {
+  const page = document.body.dataset.page;
+  const Page = { experience: ExperienceSection, product: ProjectsSection }[page] ?? HomeSections;
+
   return (
     <div className="relative min-h-screen bg-github-light text-ink transition-colors duration-500 dark:bg-github-dark dark:text-github-lighter">
       <AmbientDecor />
@@ -37,11 +55,7 @@ function App() {
       <main className="relative z-10 pt-24 pb-24">
         <div className="max-w-6xl mx-auto px-5 md:px-8 space-y-28">
           <Suspense fallback={<div className="text-center">Loading...</div>}>
-            <ProfileSection />
-            <AboutSection />
-            <ExperienceSection />
-            <ProjectsSection />
-            <ContactSection />
+            <Page />
           </Suspense>
         </div>
       </main>

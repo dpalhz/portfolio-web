@@ -1,17 +1,20 @@
 {
+  "title": "Experience",
   "experiences": [
     {
       "role": "Fullstack Engineer",
       "company": "Waresix",
       "duration": "Nov 2025 – Present • On-site",
       "location": "Jakarta, Indonesia",
-      "summary": "Developing and shipping features for a large-scale logistics SaaS platform, contributing across both frontend and backend services.",
+      "summary": "I build and maintain Mobitech TMS, a logistics software product at Waresix. My work spans transportation operations, billing, platform capabilities, integrations, and AI automation.",
       "highlights": [
-        "Developed and shipped features for a large-scale logistics SaaS platform, contributing across both frontend and backend services.",
-        "Improved system performance by optimizing complex database queries and enforcing clean code standards through code reviews.",
-        "Collaborated closely with product and engineering teams in agile ceremonies (grooming, sprint planning, retrospectives).",
-        "Worked on scalable microservices architecture, resolving production bugs and troubleshooting distributed system issues."
-      ]
+        "Developed full-stack features and designed database structures, backend services, and technical documentation.",
+        "Optimized database queries and backend performance, reducing response times by over 80% in critical workflows.",
+        "Initiated and built an MCP server with over 30 tools for business data and summaries in AI chat. I also built n8n workflows for automation.",
+        "Built asynchronous and real-time integrations and handled production incidents through on-call support."
+      ],
+      "website": "https://mobitech.id/",
+      "websiteLabel": "Visit Mobitech"
     },
     {
       "role": "Software Engineering Trainee",

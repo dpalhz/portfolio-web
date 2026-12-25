@@ -1,24 +1,19 @@
 import WorkingExperience from "./WorkingExperience";
 import { useInView } from "react-intersection-observer";
+import { useTranslation } from "react-i18next";
 
 const ExperienceSection = () => {
   const { ref, inView } = useInView({ threshold: 0.2 });
+  const { t } = useTranslation("workingexp");
   return (
-    <section id="experience" className="space-y-10">
+    <section id="experience" className="space-y-10" aria-labelledby="experience-heading">
       <header
         ref={ref}
         className={`text-center space-y-3 ${inView ? "fadeInOne" : ""}`}
       >
-        <p className="uppercase tracking-[0.4em] text-xs text-gray-500">
-          Explore
-        </p>
-        <h2 className="text-3xl md:text-4xl font-semibold text-github-ink dark:text-white">
-          My Experiences
-        </h2>
-        <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
-          Journey across startups, university research, and community projects with
-          a focus on building reliable systems and mentoring multidisciplinary teams.
-        </p>
+        <h1 id="experience-heading" className="text-3xl md:text-4xl font-semibold text-github-ink dark:text-white">
+          {t("title")}
+        </h1>
       </header>
       <WorkingExperience />
     </section>

@@ -2,5 +2,7 @@
   "buildWith": "Build with",
   "year": "Year",
   "developmentTime": "Development Time",
-  "detail": "Details"
+  "detail": "Details",
+  "productWebsite": "Visit Mobitech",
+  "lastUpdated": "Last updated"
 }
