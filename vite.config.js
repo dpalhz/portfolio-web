@@ -60,7 +60,7 @@ function blogMarkdown() {
   };
 }
 
-const SITE_URL = "https://dipaalhaza.netlify.app";
+const SITE_URL = "https://dipaalhaza.com";
 
 // Every HTML entry of the site; the build inputs and the sitemap both come from here.
 const PAGES = ["index.html", "experience/index.html", "projects/index.html", "blog/index.html", "terminal/index.html"];
