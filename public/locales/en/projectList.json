@@ -6,7 +6,7 @@
       "summary": "A transportation management product for logistics teams to plan deliveries, manage orders, and handle billing.",
       "images": [
         {
-          "src": "/projects/portfolio/mobitech.jpg",
+          "src": "/projects/portfolio/mobitech.webp",
           "description": "Illustration of a logistics terminal"
         }
       ],
@@ -50,7 +50,7 @@
       "fullDescription": "- Built photo check-ins, correction requests, and an admin dashboard.\n- Connected the React app to NestJS services through gRPC.\n- Used signed URLs for browser uploads to private MinIO storage.",
       "images": [
         {
-          "src": "/projects/portfolio/attendance.jpg",
+          "src": "/projects/portfolio/attendance.webp",
           "description": "WFH Attendance Platform"
         }
       ],
@@ -71,7 +71,7 @@
       "fullDescription": "- Built a public site for menus, events, and reservations.\n- Built an admin CMS so staff can update content and manage bookings.",
       "images": [
         {
-          "src": "/projects/portfolio/coffee.jpg",
+          "src": "/projects/portfolio/coffee.webp",
           "description": "Singgah Coffee"
         }
       ],
@@ -82,23 +82,23 @@
       "title": "Unimate Website",
       "images": [
         {
-          "src": "/projects/unimate/1.png",
+          "src": "/projects/unimate/1.webp",
           "description": "Registration Page"
         },
         {
-          "src": "/projects/unimate/2.png",
+          "src": "/projects/unimate/2.webp",
           "description": "Home & Partnerships Page"
         },
         {
-          "src": "/projects/unimate/3.png",
+          "src": "/projects/unimate/3.webp",
           "description": "Login & Class Enrollment Page"
         },
         {
-          "src": "/projects/unimate/4.png",
+          "src": "/projects/unimate/4.webp",
           "description": "Blogs & Articles Page with Quizzes"
         },
         {
-          "src": "/projects/unimate/5.png",
+          "src": "/projects/unimate/5.webp",
           "description": "Revenue Monitoring & Available Courses List"
         }
       ],
@@ -121,19 +121,19 @@
       "title": "Cold Email Automation",
       "images": [
         {
-          "src": "/projects/cold-email/1.png",
+          "src": "/projects/cold-email/1.webp",
           "description": "Login Page"
         },
         {
-          "src": "/projects/cold-email/2.png",
+          "src": "/projects/cold-email/2.webp",
           "description": "Email Dashboard"
         },
         {
-          "src": "/projects/cold-email/3.png",
+          "src": "/projects/cold-email/3.webp",
           "description": "Email Content Generation"
         },
         {
-          "src": "/projects/cold-email/4.png",
+          "src": "/projects/cold-email/4.webp",
           "description": "Contact Data Management"
         }
       ],

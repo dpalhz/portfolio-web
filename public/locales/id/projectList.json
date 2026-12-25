@@ -6,7 +6,7 @@
       "summary": "Produk manajemen transportasi untuk membantu tim logistik merencanakan pengiriman, mengelola pesanan, dan menangani penagihan.",
       "images": [
         {
-          "src": "/projects/portfolio/mobitech.jpg",
+          "src": "/projects/portfolio/mobitech.webp",
           "description": "Ilustrasi terminal logistik"
         }
       ],
@@ -50,7 +50,7 @@
       "fullDescription": "- Membuat absensi dengan foto, pengajuan koreksi, dan dashboard admin.\n- Menghubungkan aplikasi React dengan layanan NestJS melalui gRPC.\n- Menggunakan signed URL untuk unggah foto langsung ke MinIO privat.",
       "images": [
         {
-          "src": "/projects/portfolio/attendance.jpg",
+          "src": "/projects/portfolio/attendance.webp",
           "description": "WFH Attendance Platform"
         }
       ],
@@ -71,7 +71,7 @@
       "fullDescription": "- Membangun situs publik untuk menu, acara, dan reservasi.\n- Membuat CMS agar staf dapat memperbarui konten dan mengelola pemesanan.",
       "images": [
         {
-          "src": "/projects/portfolio/coffee.jpg",
+          "src": "/projects/portfolio/coffee.webp",
           "description": "Singgah Coffee"
         }
       ],
@@ -82,23 +82,23 @@
       "title": "Website Unimate",
       "images": [
         {
-          "src": "/projects/unimate/1.png",
+          "src": "/projects/unimate/1.webp",
           "description": "Halaman Pendaftaran"
         },
         {
-          "src": "/projects/unimate/2.png",
+          "src": "/projects/unimate/2.webp",
           "description": "Halaman utama dan kemitraan"
         },
         {
-          "src": "/projects/unimate/3.png",
+          "src": "/projects/unimate/3.webp",
           "description": "Halaman masuk dan daftar kelas"
         },
         {
-          "src": "/projects/unimate/4.png",
+          "src": "/projects/unimate/4.webp",
           "description": "Halaman blog & artikel dengan kuis"
         },
         {
-          "src": "/projects/unimate/5.png",
+          "src": "/projects/unimate/5.webp",
           "description": "Monitoring pendapatan & daftar kelas"
         }
       ],
@@ -121,19 +121,19 @@
       "title": "Otomatisasi Pembuatan Email",
       "images": [
         {
-          "src": "/projects/cold-email/1.png",
+          "src": "/projects/cold-email/1.webp",
           "description": "Halaman Login"
         },
         {
-          "src": "/projects/cold-email/2.png",
+          "src": "/projects/cold-email/2.webp",
           "description": "Beranda email"
         },
         {
-          "src": "/projects/cold-email/3.png",
+          "src": "/projects/cold-email/3.webp",
           "description": "Menghasilkan konten email"
         },
         {
-          "src": "/projects/cold-email/4.png",
+          "src": "/projects/cold-email/4.webp",
           "description": "Manajemen data kontak"
         }
       ],
