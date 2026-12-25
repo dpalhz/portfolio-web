@@ -1,7 +1,4 @@
 {
-  "about": "About",
-  "experience": "Experience",
-  "product": "Products & Projects",
-  "contact": "Contact",
-  "copyright": "Copyright © 2026 Dipa Alhaza. All Rights Reserved."
+  "copyright": "© {{year}} Dipa Alhaza",
+  "backToTop": "Back to top"
 }

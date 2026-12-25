@@ -1,8 +1,10 @@
 {
-  "buildWith": "Build with",
-  "year": "Year",
-  "developmentTime": "Development Time",
   "detail": "Details",
   "productWebsite": "Visit Mobitech",
-  "lastUpdated": "Last updated"
+  "lastUpdated": "Last updated",
+  "liveDemo": "Live Demo",
+  "close": "Close details",
+  "gallery": "Gallery",
+  "previousImage": "Previous image",
+  "nextImage": "Next image"
 }

@@ -4,7 +4,9 @@
   "experience": "Pengalaman",
   "product": "Produk & Proyek",
   "contact": "Kontak",
-  "languageSwitch": "EN",
   "toggleMenu": "Buka atau tutup menu navigasi",
-  "letsTalk": "Mari Terhubung"
+  "navigation": "Navigasi utama",
+  "languageSwitchLabel": "Ganti ke bahasa Inggris",
+  "useLightTheme": "Aktifkan tema terang",
+  "useDarkTheme": "Aktifkan tema gelap"
 }

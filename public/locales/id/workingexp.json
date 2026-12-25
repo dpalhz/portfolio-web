@@ -6,12 +6,12 @@
       "company": "Waresix",
       "duration": "Nov 2025 – Sekarang • On-site",
       "location": "Jakarta, Indonesia",
-      "summary": "Saya membangun dan memelihara Mobitech TMS, produk software logistik di Waresix. Pekerjaan saya mencakup operasional transportasi, penagihan, layanan platform, integrasi, dan otomasi AI.",
+      "summary": "Saya membangun dan memelihara Mobitech TMS untuk operasional transportasi, penagihan, integrasi, dan otomasi AI.",
       "highlights": [
-        "Mengembangkan fitur full-stack serta merancang struktur database, layanan backend, dan dokumentasi teknis.",
-        "Mengoptimalkan query database dan layanan backend sehingga waktu respons pada alur kerja penting berkurang lebih dari 80%.",
-        "Menginisiasi dan membangun MCP Server dengan lebih dari 30 tool untuk akses data dan ringkasan bisnis lewat chat AI. Saya juga membangun workflow otomasi di n8n.",
-        "Membangun integrasi asinkron dan real-time serta menangani insiden produksi saat on-call."
+        "Membangun fitur full-stack serta merancang API, database, dan layanan.",
+        "Mengurangi waktu respons lebih dari 80% pada alur kerja penting.",
+        "Membangun MCP Server dengan lebih dari 30 tool dan otomasi workflow di n8n.",
+        "Membangun integrasi real-time dan menangani insiden produksi."
       ],
       "website": "https://mobitech.id/",
       "websiteLabel": "Kunjungi Mobitech"
@@ -21,7 +21,7 @@
       "company": "Sea Labs Indonesia",
       "duration": "Jul 2025 – Nov 2025 • Onsite",
       "location": "Jakarta, Indonesia",
-      "summary": "Bootcamp intensif yang berfokus pada backend Go, frontend React, fundamental SRE, testing, dan kolaborasi delivery.",
+      "summary": "Mengikuti bootcamp software engineering dengan fokus pada Go, React, pengujian, dan keandalan layanan.",
       "highlights": [
         "Berlatih desain REST API dengan clean architecture di Go beserta optimasi basis data.",
         "Membangun komponen React reusable dengan vanilla CSS, routing, dan manajemen state.",
@@ -34,7 +34,7 @@
       "company": "Dibimbing",
       "duration": "Sep 2024 – Des 2024 • Hybrid",
       "location": "Jakarta, Indonesia",
-      "summary": "Berperan dalam desain sistem dan pengembangan full-stack platform penerimaan mahasiswa yang menjadi blueprint intake 2025.",
+      "summary": "Membangun fitur frontend dan backend untuk platform penerimaan mahasiswa.",
       "highlights": [
         "Menerapkan pola clean code architecture pada layanan Golang sehingga modul autentikasi, admisi, dan review dokumen dapat digunakan lintas squad.",
         "Membangun alur Next.js yang responsif untuk calon mahasiswa dengan fokus pada aksesibilitas desktop dan mobile.",
@@ -46,7 +46,7 @@
       "company": "Linguo ID",
       "duration": "Feb 2024 – Jul 2024 • Remote",
       "location": "Indonesia (Remote)",
-      "summary": "Menangani modul frontend dan backend platform layanan edukasi Linguo yang mencakup LMS, kemitraan, dan blog.",
+      "summary": "Membangun fitur kursus, kemitraan, dan blog untuk platform edukasi.",
       "highlights": [
         "Mengembangkan antarmuka React.js + Tailwind untuk beasiswa, kelas, dan konsultasi yang terhubung dengan REST API Spring Boot.",
         "Membangun layanan Spring Boot + PostgreSQL dengan model relasional dan DTO yang dapat digunakan ulang.",
@@ -58,12 +58,13 @@
       "company": "Bangkit Academy (Google, Tokopedia, Gojek, Traveloka)",
       "duration": "Feb 2024 – Jul 2024 • Remote",
       "location": "Indonesia",
-      "summary": "Menyelesaikan trek Google Cloud yang mencakup VM, jaringan, Kubernetes, serta delivery backend di Cloud Run/App Engine.",
+      "summary": "Menyelesaikan jalur Google Cloud dan men-deploy layanan untuk proyek capstone.",
       "highlights": [
         "Menyusun IAM, VPC, Cloud SQL/Firestore, serta deployment otomatis ke Cloud Run/App Engine.",
         "Mengintegrasikan endpoint inferensi AI sederhana ke layanan backend sebagai bagian capstone.",
         "Bekerja dalam tim capstone untuk merancang arsitektur, deploy, dan mempresentasikan solusi end-to-end."
       ]
     }
-  ]
+  ],
+  "details": "Tanggung jawab"
 }

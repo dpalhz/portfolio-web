@@ -1,68 +1,44 @@
 /* eslint-disable react/prop-types */
-import { useInView } from "react-intersection-observer";
+import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
+import { useTranslation } from "react-i18next";
 
-const ExperienceItem = ({ experience, index }) => {
-  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: false });
-  const isEven = index % 2 === 0;
+export default function ExperienceItem({ experience }) {
+  const { t } = useTranslation("workingexp");
+  const highlights = experience.highlights ?? [];
 
-  const highlights = experience.highlights || [];
-  const hasHighlights = highlights.length > 0;
+  const highlightList = (
+    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-600 marker:text-github-accent dark:text-slate-300">
+      {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+    </ul>
+  );
 
   return (
-    <article
-      ref={ref}
-      className={`relative pl-10 md:pl-16 ${inView ? "fadeInOne" : ""}`}
-    >
-      <span className="absolute left-[0.65rem] top-7 hidden h-3 w-3 rounded-full bg-github-accent ring-4 ring-white dark:ring-github-surface md:block" />
-      <div
-        className={`rounded-3xl border border-github-border/60 bg-white/90 p-6 shadow-github-soft transition hover:-translate-y-1 hover:shadow-github-card dark:bg-github-card ${
-          isEven ? "md:ml-0" : "md:ml-6"
-        }`}
-      >
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-semibold text-github-ink dark:text-white">
-              {experience.role}
-            </h3>
-            <p className="text-gray-600 dark:text-gray-300">{experience.company}</p>
-            {experience.location && (
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                {experience.location}
-              </p>
-            )}
-          </div>
-          <span className="rounded-full bg-github-lighter/70 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-gray-600 dark:bg-github-surface dark:text-gray-200">
-            {experience.duration}
-          </span>
+    <article className="surface p-5 sm:p-6">
+      <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+        <div>
+          <h2 className="text-xl font-semibold tracking-tight">{experience.company}</h2>
+          <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{experience.role}</p>
         </div>
-        {experience.summary && (
-          <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">
-            {experience.summary}
-          </p>
-        )}
-        {hasHighlights && (
-          <ul className="mt-4 space-y-2 text-gray-600 dark:text-gray-300">
-            {highlights.map((highlight, highlightIndex) => (
-              <li key={`${experience.role}-${highlightIndex}`} className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-github-accent" />
-                <span className="leading-relaxed">{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        {experience.website && (
-          <a
-            href={experience.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex rounded-2xl border border-github-border/70 px-4 py-2 text-sm font-semibold text-github-ink transition hover:border-github-accent dark:text-white"
-          >
-            {experience.websiteLabel}
-          </a>
-        )}
-      </div>
+        <div className="text-sm text-slate-600 dark:text-slate-400 sm:text-right">
+          <p>{experience.duration}</p>
+          {experience.location && <p>{experience.location}</p>}
+        </div>
+      </header>
+
+      {experience.summary && <p className="mt-3 max-w-3xl text-slate-600 dark:text-slate-300">{experience.summary}</p>}
+      {highlights.length > 0 && (experience.website ? highlightList : (
+        <details className="mt-3">
+          <summary className="text-link cursor-pointer list-none">
+            {t("details")} <FiChevronDown aria-hidden="true" />
+          </summary>
+          {highlightList}
+        </details>
+      ))}
+      {experience.website && (
+        <a href={experience.website} target="_blank" rel="noreferrer" className="text-link mt-4">
+          {experience.websiteLabel} <FiArrowUpRight aria-hidden="true" />
+        </a>
+      )}
     </article>
   );
-};
-
-export default ExperienceItem;
+}

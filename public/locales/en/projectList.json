@@ -16,7 +16,7 @@
         "PostgreSQL",
         "gRPC"
       ],
-      "fullDescription": "I build and maintain Mobitech TMS as a full-stack engineer at Waresix. My work spans transportation and order management, finance and billing, organization and access management, and external integrations.\n\nI turn customer and business requirements into product changes, design APIs and data models, and work through release, performance, and production support.",
+      "fullDescription": "- Build product workflows for transport, orders, billing, and access management.\n- Design APIs and data models and integrate external services.\n- Improve performance, release changes, and support production.",
       "year": "2026",
       "productWebsite": "https://mobitech.id/"
     },
@@ -29,7 +29,7 @@
         "MCP",
         "n8n"
       ],
-      "fullDescription": "I initiated and built an MCP server with over 30 tools that let teams access business data and summaries through AI chat. I also built n8n workflows for automation.",
+      "fullDescription": "- Initiated and built an MCP server with more than 30 tools.\n- Made business data and summaries available in AI chat.\n- Built n8n workflows to automate business tasks.",
       "year": "2026"
     }
   ],
@@ -47,7 +47,7 @@
       "github": "https://github.com/dpalhz/wfh-attendance-platform",
       "title": "WFH Attendance Platform",
       "summary": "Remote attendance with photo check-ins, correction requests, and an admin dashboard.",
-      "fullDescription": "I built a React app and a NestJS gateway over gRPC services for authentication, employees, attendance, and storage. The browser uploads photos directly to a private MinIO bucket using signed URLs.",
+      "fullDescription": "- Built photo check-ins, correction requests, and an admin dashboard.\n- Connected the React app to NestJS services through gRPC.\n- Used signed URLs for browser uploads to private MinIO storage.",
       "images": [
         {
           "src": "/projects/portfolio/attendance.jpg",
@@ -68,7 +68,7 @@
       "title": "Singgah Coffee",
       "github": "https://github.com/dpalhz/singgah-coffee",
       "summary": "A coffee shop website and CMS for menus, events, and reservations.",
-      "fullDescription": "I built the customer-facing website and an admin dashboard where staff can update the menu, publish events, and manage bookings.",
+      "fullDescription": "- Built a public site for menus, events, and reservations.\n- Built an admin CMS so staff can update content and manage bookings.",
       "images": [
         {
           "src": "/projects/portfolio/coffee.jpg",
@@ -108,7 +108,7 @@
         "Tailwind CSS",
         "PostgreSQL"
       ],
-      "fullDescription": "**Unimate Web Platform (Universitas Indonesia, Feb – Jul 2024)**\n\nCollaborative capstone project with Linguo ID as part of the Information System Development Project course (final grade: A).\n\n\n- Created a feature-rich educational platform supporting LMS, blog, partnerships, income monitoring, and course registration.\n- Developed both frontend and backend using React.js and Spring Boot (Java).\n- Delivered full system documentation including analysis, architecture, and user manual.",
+      "fullDescription": "- Built an education platform with Linguo ID for a university capstone.\n- Developed course registration, articles, and partnership pages with React and Spring Boot.\n- Delivered architecture documentation and a user manual.",
       "devTime": "150 Days",
       "github": null,
       "liveDemo": "https://unimate-fe.vercel.app/",
@@ -143,7 +143,7 @@
         "Celery",
         "PostgreSQL"
       ],
-      "fullDescription": "**Cold Email Automation with AI (Bangkit Academy, May – Jul 2024)**\n\nDeveloped a web-based automation system to generate and personalize cold emails using GPT-based prompts.\n\n- Integrated OpenAI’s GPT model to generate context-based email content tailored for internal company outreach.\n- Built with the Django fullstack framework, featuring asynchronous task management using Celery and Redis.\n- Enabled scheduling, editing, and previewing of email drafts using a dynamic HTML template interface.\n- Implemented a contact management system with CSV import/export functionality for efficient data handling.",
+      "fullDescription": "- Generated personalized cold email drafts with GPT.\n- Scheduled email tasks with Celery and Redis.\n- Added preview and edit tools plus CSV contact import and export.",
       "devTime": "30 Days",
       "github": "https://github.com/dpalhz/cold-email",
       "liveDemo": null,
@@ -171,7 +171,7 @@
         "Prometheus",
         "Grafana"
       ],
-      "fullDescription": "**Evaluation of Performance Fairness & Interference in Multi-Tenant Kubernetes (Jan – Jul 2025)**\n\nDesigned and deployed a benchmarking lab on Google Cloud (Jakarta) that compares Hierarchical Namespace (HNC) against Virtual Cluster (vCluster) isolation.\n\n- Built a mock e-commerce microservices app (auth, tenant, product, order, wishlist) in TypeScript/Express with PostgreSQL + Drizzle ORM and JWT security.\n- Automated load tests with Locust (closed/open/Poisson arrivals) while collecting metrics through Prometheus + Grafana dashboards.\n- Applied statistical analysis (Jain’s Fairness Index, Mann–Whitney U/Wilcoxon, Hedges’ g) to quantify latency/throughput fairness and noisy-neighbor interference.\n- Outcome: vCluster provided stronger isolation and steadier latency under medium–high load, while HNC remained efficient for lighter workloads with fewer tenants.",
+      "fullDescription": "- Benchmarked HNC and vCluster isolation on Google Cloud.\n- Ran Locust load tests while collecting performance metrics with Prometheus and Grafana.\n- Found vCluster provided more stable latency under medium to high load, while HNC worked well with lighter loads.",
       "devTime": "180 Days",
       "github": "https://github.com/K8s-Multitenancy/app",
       "liveDemo": null,

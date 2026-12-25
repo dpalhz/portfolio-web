@@ -16,7 +16,7 @@
         "PostgreSQL",
         "gRPC"
       ],
-      "fullDescription": "Saya membangun dan memelihara Mobitech TMS sebagai Fullstack Engineer di Waresix. Kontribusi saya mencakup operasional transportasi dan pengelolaan pesanan, keuangan dan penagihan, pengelolaan organisasi dan akses, serta integrasi eksternal.\n\nSaya menerjemahkan kebutuhan pelanggan dan bisnis menjadi perubahan produk, merancang API dan model data, serta menangani rilis, performa, dan dukungan produksi.",
+      "fullDescription": "- Membangun alur transportasi, pesanan, penagihan, dan pengaturan akses.\n- Merancang API dan model data serta mengintegrasikan layanan eksternal.\n- Mengoptimalkan performa, merilis fitur, dan mendukung sistem produksi.",
       "year": "2026",
       "productWebsite": "https://mobitech.id/"
     },
@@ -29,7 +29,7 @@
         "MCP",
         "n8n"
       ],
-      "fullDescription": "Saya menginisiasi dan membangun MCP Server dengan lebih dari 30 tool agar tim dapat mengakses data dan ringkasan bisnis melalui chat AI. Saya juga membangun workflow otomasi di n8n.",
+      "fullDescription": "- Menginisiasi dan membangun MCP Server dengan lebih dari 30 tool.\n- Menyediakan data dan ringkasan bisnis melalui chat AI.\n- Membangun workflow n8n untuk otomasi tugas bisnis.",
       "year": "2026"
     }
   ],
@@ -47,7 +47,7 @@
       "github": "https://github.com/dpalhz/wfh-attendance-platform",
       "title": "WFH Attendance Platform",
       "summary": "Absensi kerja jarak jauh dengan foto, pengajuan koreksi, dan dashboard admin.",
-      "fullDescription": "Saya membangun aplikasi React dan gateway NestJS yang terhubung melalui gRPC ke layanan autentikasi, karyawan, absensi, dan penyimpanan. Browser mengunggah foto langsung ke MinIO privat melalui URL bertanda tangan.",
+      "fullDescription": "- Membuat absensi dengan foto, pengajuan koreksi, dan dashboard admin.\n- Menghubungkan aplikasi React dengan layanan NestJS melalui gRPC.\n- Menggunakan signed URL untuk unggah foto langsung ke MinIO privat.",
       "images": [
         {
           "src": "/projects/portfolio/attendance.jpg",
@@ -68,7 +68,7 @@
       "title": "Singgah Coffee",
       "github": "https://github.com/dpalhz/singgah-coffee",
       "summary": "Situs kedai kopi dan CMS untuk menu, acara, serta reservasi.",
-      "fullDescription": "Saya membangun situs pelanggan dan dashboard admin untuk memperbarui menu, memublikasikan acara, serta mengelola pemesanan.",
+      "fullDescription": "- Membangun situs publik untuk menu, acara, dan reservasi.\n- Membuat CMS agar staf dapat memperbarui konten dan mengelola pemesanan.",
       "images": [
         {
           "src": "/projects/portfolio/coffee.jpg",
@@ -108,7 +108,7 @@
         "Tailwind CSS",
         "PostgreSQL"
       ],
-      "fullDescription": "**Platform Web Unimate (Universitas Indonesia, Feb – Jul 2024)**\n\nProyek capstone kolaboratif bersama Linguo ID dalam mata kuliah Proyek Pengembangan Sistem Informasi (nilai akhir: A).\n\n- Mengembangkan platform edukasi berbasis web dengan fitur LMS, blog, kemitraan, pemantauan pendapatan, dan pendaftaran kursus.\n- Bertanggung jawab atas pengembangan frontend dan backend menggunakan React.js dan Spring Boot (Java).\n- Menyusun dokumentasi sistem lengkap mencakup analisis, arsitektur, dan panduan pengguna.",
+      "fullDescription": "- Membangun platform edukasi bersama Linguo ID untuk proyek capstone.\n- Mengembangkan pendaftaran kursus, artikel, dan halaman kemitraan dengan React dan Spring Boot.\n- Menyiapkan dokumentasi arsitektur dan panduan pengguna.",
       "devTime": "150 Hari",
       "github": null,
       "liveDemo": "https://unimate-fe.vercel.app/",
@@ -143,7 +143,7 @@
         "Celery",
         "PostgreSQL"
       ],
-      "fullDescription": "**Cold Email Automation dengan AI (Bangkit Academy, Mei – Jul 2024)**\n\nMengembangkan sistem otomatisasi email berbasis web untuk menghasilkan dan mempersonalisasi email dingin menggunakan prompt berbasis GPT.\n\n- Mengintegrasikan model GPT dari OpenAI untuk menghasilkan konten email berbasis konteks untuk keperluan outreach internal perusahaan.\n- Dibangun menggunakan framework fullstack Django dengan manajemen task asinkron via Celery dan Redis.\n- Memungkinkan penjadwalan, pengeditan, dan pratinjau draft email melalui antarmuka template HTML dinamis.\n- Menyediakan sistem manajemen kontak lengkap dengan fitur impor/ekspor file CSV.",
+      "fullDescription": "- Menghasilkan draf email personal dengan GPT.\n- Menjadwalkan pengiriman melalui Celery dan Redis.\n- Menambahkan pratinjau, pengeditan, serta impor dan ekspor kontak lewat CSV.",
       "devTime": "30 Hari",
       "github": "https://github.com/dpalhz/cold-email",
       "liveDemo": null,
@@ -171,7 +171,7 @@
         "Prometheus",
         "Grafana"
       ],
-      "fullDescription": "**Evaluasi Fairness & Interferensi Multi-Tenant Kubernetes (Jan – Jul 2025)**\n\nMerancang dan men-deploy lab benchmarking di Google Cloud (Jakarta) untuk membandingkan isolasi Hierarchical Namespace (HNC) dengan Virtual Cluster (vCluster).\n\n- Membangun mock e-commerce microservices (auth, tenant, product, order, wishlist) menggunakan TypeScript/Express + PostgreSQL & Drizzle ORM lengkap dengan JWT security.\n- Mengeksekusi load test memakai Locust (closed/open/Poisson) dan mengumpulkan metrik via Prometheus + Grafana.\n- Menerapkan analisis statistik (Jain’s Fairness Index, Mann–Whitney U/Wilcoxon, Hedges’ g) untuk mengukur fairness latensi/throughput serta noisy-neighbor interference.\n- Hasil: vCluster memberi isolasi lebih kuat dan latensi stabil pada beban menengah-tinggi, sementara HNC lebih efisien untuk beban ringan dengan tenant sedikit.",
+      "fullDescription": "- Membandingkan isolasi HNC dan vCluster pada Google Cloud.\n- Menjalankan uji beban dengan Locust dan mengumpulkan metrik lewat Prometheus dan Grafana.\n- Menemukan bahwa latensi vCluster lebih stabil pada beban menengah hingga tinggi, sementara HNC efisien pada beban ringan.",
       "devTime": "6 Bulan",
       "github": "https://github.com/K8s-Multitenancy/app",
       "liveDemo": null,

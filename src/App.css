@@ -99,3 +99,18 @@ html.dark .cursor-trail__dot {
     display: none;
   }
 }
+
+.project-dialog {
+  width: min(42rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 3rem);
+  margin: auto;
+  overscroll-behavior: contain;
+}
+
+.project-dialog::backdrop {
+  background: rgb(1 4 9 / 72%);
+}
+
+body:has(.project-dialog[open]) {
+  overflow: hidden;
+}

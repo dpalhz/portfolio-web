@@ -6,12 +6,12 @@
       "company": "Waresix",
       "duration": "Nov 2025 – Present • On-site",
       "location": "Jakarta, Indonesia",
-      "summary": "I build and maintain Mobitech TMS, a logistics software product at Waresix. My work spans transportation operations, billing, platform capabilities, integrations, and AI automation.",
+      "summary": "I build and maintain Mobitech TMS across transport, billing, integrations, and AI automation.",
       "highlights": [
-        "Developed full-stack features and designed database structures, backend services, and technical documentation.",
-        "Optimized database queries and backend performance, reducing response times by over 80% in critical workflows.",
-        "Initiated and built an MCP server with over 30 tools for business data and summaries in AI chat. I also built n8n workflows for automation.",
-        "Built asynchronous and real-time integrations and handled production incidents through on-call support."
+        "Build full-stack features and design APIs, databases, and services.",
+        "Reduced response times by over 80% in critical workflows.",
+        "Built an MCP server with 30+ tools and automated workflows in n8n.",
+        "Developed real-time integrations and handled production incidents."
       ],
       "website": "https://mobitech.id/",
       "websiteLabel": "Visit Mobitech"
@@ -21,7 +21,7 @@
       "company": "Sea Labs Indonesia",
       "duration": "Jul 2025 – Nov 2025 • Onsite",
       "location": "Jakarta, Indonesia",
-      "summary": "Immersive bootcamp focused on backend Go, frontend React, SRE fundamentals, testing, and collaborative delivery.",
+      "summary": "Completed a software engineering bootcamp focused on Go, React, testing, and site reliability.",
       "highlights": [
         "Practiced REST API design with clean architecture in Go plus database optimization labs.",
         "Shipped reusable React components with vanilla CSS, routing, and state management exercises.",
@@ -34,7 +34,7 @@
       "company": "Dibimbing",
       "duration": "Sep 2024 – Dec 2024 • Hybrid",
       "location": "Jakarta, Indonesia",
-      "summary": "Contributed to the system design and full-stack delivery of a web-based university admission platform that served as the blueprint for the 2025 intake.",
+      "summary": "Built frontend and backend features for a university admissions platform.",
       "highlights": [
         "Implemented clean code architecture patterns for Golang services so the entire squad could reuse the same modules for authentication, admissions, and document review.",
         "Built interactive Next.js flows for prospective students, ensuring responsive layouts and accessibility across desktop and mobile.",
@@ -46,7 +46,7 @@
       "company": "Linguo ID",
       "duration": "Feb 2024 – Jul 2024 • Remote",
       "location": "Indonesia (Remote)",
-      "summary": "Owned both frontend and backend modules for the Linguo education services platform covering LMS, partnerships, and blog features.",
+      "summary": "Built course, partnership, and blog features for an education platform.",
       "highlights": [
         "Developed React.js interfaces with Tailwind for scholarships, classes, and consultation flows, connected to Spring Boot REST APIs.",
         "Implemented Java/Spring Boot services with PostgreSQL, enforcing relational constraints and reusable DTOs.",
@@ -58,12 +58,13 @@
       "company": "Bangkit Academy (Google, Tokopedia, Gojek, Traveloka)",
       "duration": "Feb 2024 – Jul 2024 • Remote",
       "location": "Indonesia",
-      "summary": "Completed the Google Cloud-focused track covering VMs, networking, Kubernetes, and backend delivery on Cloud Run/App Engine.",
+      "summary": "Completed the Google Cloud track and deployed services for the capstone project.",
       "highlights": [
         "Provisioned IAM, VPC, Cloud SQL/Firestore, and automated deployments on Cloud Run/App Engine.",
         "Integrated simple AI inference endpoints into backend services for capstone submissions.",
         "Worked within a capstone group to design architecture diagrams, deploy, and present an end-to-end solution."
       ]
     }
-  ]
+  ],
+  "details": "Responsibilities"
 }

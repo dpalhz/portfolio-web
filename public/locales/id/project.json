@@ -1,6 +1,5 @@
 {
+  "pageTitle": "Produk & Proyek",
   "productEngineering": "Pengembangan Produk",
-  "productDescription": "Saya membangun dan mengembangkan Mobitech TMS di Waresix, dari memahami kebutuhan pelanggan dan merancang sistem hingga merilis fitur dan mendukung sistem produksi.",
-  "selectedProjects": "Proyek Pilihan",
-  "selectedDescription": "Aplikasi mandiri dan riset Kubernetes."
+  "selectedProjects": "Proyek Pilihan"
 }

@@ -1,10 +1,12 @@
 {
   "home": "Home",
   "about": "About",
-  "experience": "Experiences",
+  "experience": "Experience",
   "product": "Products & Projects",
   "contact": "Contact",
-  "languageSwitch": "ID",
   "toggleMenu": "Toggle navigation menu",
-  "letsTalk": "Let’s Talk"
+  "navigation": "Main navigation",
+  "languageSwitchLabel": "Switch to Indonesian",
+  "useLightTheme": "Switch to light theme",
+  "useDarkTheme": "Switch to dark theme"
 }

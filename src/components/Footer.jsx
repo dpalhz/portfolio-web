@@ -1,27 +1,15 @@
+import { FiArrowUp } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-import { navigationLinks } from "../navigation";
 
-function Footer() {
+export default function Footer() {
   const { t } = useTranslation("footer");
 
   return (
-    <footer className="relative z-10 mt-24 mb-6 px-5">
-      <div className="max-w-6xl mx-auto">
-        <div className="glass-card flex flex-col items-center gap-6 px-6 py-8 text-center">
-          <div className="flex flex-wrap justify-center gap-6 text-sm font-semibold uppercase tracking-widest text-gray-600 dark:text-gray-300">
-            {navigationLinks.map(({ id, href }) => (
-              <a key={id} href={href} className="nav-link">
-                {t(id)}
-              </a>
-            ))}
-          </div>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
-            {t("copyright")}
-          </p>
-        </div>
-      </div>
+    <footer className="site-shell relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 py-5 text-sm text-slate-600 dark:border-github-border dark:text-slate-400">
+      <span>{t("copyright", { year: new Date().getFullYear() })}</span>
+      <a href="#top" className="text-link">
+        {t("backToTop")} <FiArrowUp aria-hidden="true" />
+      </a>
     </footer>
   );
 }
-
-export default Footer;

@@ -1,17 +1,13 @@
 {
   "about": {
-    "sectionTitle": "About Me",
-    "getToKnow": "Get to know More",
+    "sectionTitle": "About",
     "education": {
       "title": "Education",
-      "year": "Class of 2025",
-      "degree": "S.Kom, Information Systems, Universitas Indonesia"
+      "degree": "B.Sc. in Information Systems, Universitas Indonesia",
+      "year": "2025"
     },
-    "experience": {
-      "title": "Experiences",
-      "years": "Internships & Fellowships",
-      "role": "Full-Stack • Cloud • Research"
-    },
-    "description": "A software engineer who genuinely enjoys solving problems and building things that matter. Currently working full-time while continuously learning — always looking for ways to grow, contribute more, and level up both technically and as a collaborator. I believe great software comes from curiosity, ownership, and never being comfortable with 'good enough.'"
+    "certification": {
+      "title": "Certification"
+    }
   }
 }

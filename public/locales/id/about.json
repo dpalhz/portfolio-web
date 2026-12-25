@@ -1,17 +1,13 @@
 {
   "about": {
-    "sectionTitle": "Tentang Saya",
-    "getToKnow": "Kenali Lebih Banyak",
+    "sectionTitle": "Tentang",
     "education": {
       "title": "Pendidikan",
-      "year": "Lulusan 2025",
-      "degree": "S.Kom, Sistem Informasi, Universitas Indonesia"
+      "degree": "S.Kom, Sistem Informasi, Universitas Indonesia",
+      "year": "2025"
     },
-    "experience": {
-      "title": "Pengalaman",
-      "years": "Magang & Fellowship",
-      "role": "Full-Stack • Cloud • Riset"
-    },
-    "description": "Software engineer yang genuinely senang memecahkan masalah dan membangun sesuatu yang berdampak. Saat ini bekerja full-time sembari terus belajar — selalu mencari cara untuk berkembang, berkontribusi lebih, dan naik level baik secara teknis maupun sebagai rekan kerja. Saya percaya software yang baik lahir dari rasa ingin tahu, ownership, dan tidak pernah puas dengan sekadar 'cukup'."
+    "certification": {
+      "title": "Sertifikasi"
+    }
   }
 }

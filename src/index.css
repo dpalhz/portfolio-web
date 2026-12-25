@@ -190,3 +190,70 @@ html.dark body {
     }
   }
 }
+
+@layer components {
+  .site-shell {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  .page-title {
+    @apply text-4xl font-semibold leading-tight tracking-tight sm:text-5xl;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+
+  .section-divider {
+    @apply scroll-mt-24 border-t border-slate-200 pt-8 dark:border-github-border sm:pt-10;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-slate-200 bg-white dark:border-github-border dark:bg-github-surface;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-400;
+  }
+
+  .primary-button,
+  .secondary-button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors;
+  }
+
+  .primary-button {
+    @apply border-transparent bg-github-ink text-white hover:bg-slate-700 dark:bg-github-lighter dark:text-github-ink dark:hover:bg-white;
+  }
+
+  .secondary-button {
+    @apply border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50 dark:border-github-border dark:bg-github-surface dark:hover:bg-github-card;
+  }
+
+  .quiet-button {
+    @apply inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-slate-200 px-2.5 text-sm font-semibold hover:bg-white dark:border-github-border dark:hover:bg-github-surface;
+  }
+
+  .site-nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-300 dark:hover:bg-github-surface dark:hover:text-white;
+  }
+
+  .site-nav-link[aria-current="page"] {
+    @apply bg-white text-slate-950 dark:bg-github-surface dark:text-white;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 underline-offset-4 hover:underline dark:text-blue-300;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-github-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+  }
+}
