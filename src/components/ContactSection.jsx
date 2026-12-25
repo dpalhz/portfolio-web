@@ -1,5 +1,6 @@
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
+import { contactLinks } from "../contactLinks";
 
 export default function ContactSection() {
   const { t } = useTranslation("contact");
@@ -12,10 +13,10 @@ export default function ContactSection() {
         <a href={`mailto:${email}`} className="secondary-button">
           <FiMail aria-hidden="true" /> {email}
         </a>
-        <a href="https://www.linkedin.com/in/dpaalh/" className="secondary-button">
+        <a href={contactLinks.linkedin} className="secondary-button">
           <FiLinkedin aria-hidden="true" /> LinkedIn
         </a>
-        <a href="https://github.com/dpalhz" className="secondary-button">
+        <a href={contactLinks.github} className="secondary-button">
           <FiGithub aria-hidden="true" /> GitHub
         </a>
       </div>

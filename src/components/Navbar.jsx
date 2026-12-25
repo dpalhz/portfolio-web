@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiTerminal, FiX } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
@@ -19,6 +19,15 @@ export default function Navbar() {
         </a>
 
         <div className="flex items-center gap-2 md:order-last">
+          <a
+            href="/terminal/"
+            className="quiet-button aria-[current=page]:bg-white dark:aria-[current=page]:bg-github-surface"
+            aria-label={t("terminal")}
+            title={t("terminal")}
+            aria-current={page === "terminal" ? "page" : undefined}
+          >
+            <FiTerminal aria-hidden="true" />
+          </a>
           <LanguageSwitcher />
           <ThemeToggle />
           <button

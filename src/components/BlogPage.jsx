@@ -2,6 +2,7 @@ import { isValidElement, useEffect } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
+import { parsePost, postsForLanguage } from "../blogPosts";
 
 const markdownSources = import.meta.glob("../../blog/{en,id}/*.md", {
   eager: true,
@@ -11,29 +12,12 @@ const markdownSources = import.meta.glob("../../blog/{en,id}/*.md", {
 
 const posts = Object.entries(markdownSources)
   .sort(([left], [right]) => left.localeCompare(right))
-  .map(([path, { markdown, diagrams }]) => {
-    const [, language, filename] = path.match(/\/(en|id)\/([^/]+)\.md$/);
-    const [heading, summary, ...sections] = markdown.trim().split(/\r?\n\r?\n/);
-    return {
-      language,
-      slug: filename.replace(/^\d+-/, ""),
-      title: heading.replace(/^# /, ""),
-      summary,
-      body: sections.join("\n\n"),
-      diagrams,
-    };
-  });
+  .map(([path, { markdown, diagrams }]) => ({ ...parsePost(path, markdown), diagrams }));
 
 export default function BlogPage() {
   const { t, i18n } = useTranslation("blog");
   const language = i18n.resolvedLanguage === "id" ? "id" : "en";
-  const availablePosts = new Map();
-
-  for (const post of posts) {
-    if (post.language === "en" || post.language === language) {
-      availablePosts.set(post.slug, post);
-    }
-  }
+  const availablePosts = postsForLanguage(posts, language);
 
   const slug = new URLSearchParams(window.location.search).get("post");
   const article = availablePosts.get(slug);

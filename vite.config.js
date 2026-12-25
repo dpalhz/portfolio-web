@@ -60,9 +60,54 @@ function blogMarkdown() {
   };
 }
 
+const SITE_URL = "https://dipaalhaza.netlify.app";
+
+// Adds link-preview tags (Open Graph, Twitter/X) and the favicon to every page,
+// reusing each page's own <title> and meta description so they stay in sync.
+function socialMeta() {
+  const attribute = (value) => value.replaceAll('"', "&quot;");
+
+  return {
+    name: "social-meta",
+    transformIndexHtml(html, { path }) {
+      const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+      const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+      if (!title || !description) {
+        throw new Error(`${path} needs a <title> and a meta description for link previews.`);
+      }
+
+      const url = `${SITE_URL}${path.replace(/index\.html$/, "")}`;
+      const image = `${SITE_URL}/og-image.png`;
+      const tags = [
+        ["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+        ["link", { rel: "canonical", href: url }],
+        ["meta", { property: "og:type", content: "website" }],
+        ["meta", { property: "og:site_name", content: "Dipa Alhaza" }],
+        ["meta", { property: "og:title", content: title }],
+        ["meta", { property: "og:description", content: description }],
+        ["meta", { property: "og:url", content: url }],
+        ["meta", { property: "og:image", content: image }],
+        ["meta", { property: "og:image:width", content: "1200" }],
+        ["meta", { property: "og:image:height", content: "630" }],
+        ["meta", { property: "og:image:alt", content: "Dipa Alhaza, Fullstack Engineer" }],
+        ["meta", { name: "twitter:card", content: "summary_large_image" }],
+        ["meta", { name: "twitter:title", content: title }],
+        ["meta", { name: "twitter:description", content: description }],
+        ["meta", { name: "twitter:image", content: image }],
+      ];
+
+      return tags.map(([tag, attrs]) => ({
+        tag,
+        attrs: Object.fromEntries(Object.entries(attrs).map(([key, value]) => [key, attribute(value)])),
+        injectTo: "head",
+      }));
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), blogMarkdown()],
+  plugins: [react(), blogMarkdown(), socialMeta()],
   appType: "mpa",
   build: {
     rollupOptions: {
@@ -71,6 +116,7 @@ export default defineConfig({
         fileURLToPath(new URL("./experience/index.html", import.meta.url)),
         fileURLToPath(new URL("./projects/index.html", import.meta.url)),
         fileURLToPath(new URL("./blog/index.html", import.meta.url)),
+        fileURLToPath(new URL("./terminal/index.html", import.meta.url)),
       ],
     },
   },

@@ -8,6 +8,7 @@ const ExperienceSection = lazy(() => import("./components/ExperienceSection"));
 const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
 const BlogPage = lazy(() => import("./components/BlogPage"));
 const ContactSection = lazy(() => import("./components/ContactSection"));
+const TerminalPage = lazy(() => import("./components/TerminalPage"));
 
 function HomeSections() {
   useEffect(() => {
@@ -26,7 +27,7 @@ function HomeSections() {
 
 export default function App() {
   const page = document.body.dataset.page;
-  const Page = { experience: ExperienceSection, product: ProjectsSection, blog: BlogPage }[page] ?? HomeSections;
+  const Page = { experience: ExperienceSection, product: ProjectsSection, blog: BlogPage, terminal: TerminalPage }[page] ?? HomeSections;
 
   return (
     <div id="top" className="relative flex min-h-screen flex-col bg-github-light text-ink dark:bg-github-dark dark:text-github-lighter">
