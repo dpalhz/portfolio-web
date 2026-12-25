@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { Buffer } from "node:buffer";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import mermaid from "mermaid";
 
@@ -62,6 +62,14 @@ function blogMarkdown() {
 
 const SITE_URL = "https://dipaalhaza.netlify.app";
 
+// Every HTML entry of the site; the build inputs and the sitemap both come from here.
+const PAGES = ["index.html", "experience/index.html", "projects/index.html", "blog/index.html", "terminal/index.html"];
+const pagePath = (page) => `/${page.replace(/index\.html$/, "")}`;
+
+// The blog serves every post from one HTML file, so BlogPage sets the canonical
+// URL in the browser; a static one would mark each post as a copy of /blog/.
+const CLIENT_CANONICAL = new Set(["/blog/index.html"]);
+
 // Adds link-preview tags (Open Graph, Twitter/X) and the favicon to every page,
 // reusing each page's own <title> and meta description so they stay in sync.
 function socialMeta() {
@@ -82,7 +90,7 @@ function socialMeta() {
       const image = `${SITE_URL}/og-image.png`;
       const tags = [
         ["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
-        ["link", { rel: "canonical", href: url }],
+        !CLIENT_CANONICAL.has(path) && ["link", { rel: "canonical", href: url }],
         ["meta", { property: "og:type", content: "website" }],
         ["meta", { property: "og:site_name", content: "Dipa Alhaza" }],
         ["meta", { property: "og:title", content: title }],
@@ -98,24 +106,50 @@ function socialMeta() {
         ["meta", { name: "twitter:image", content: image }],
       ];
 
-      return tags.map(([tag, attrs]) => ({ tag, attrs, injectTo: "head" }));
+      return tags.filter(Boolean).map(([tag, attrs]) => ({ tag, attrs, injectTo: "head" }));
+    },
+  };
+}
+
+// Writes sitemap.xml (every page plus one URL per blog post) and robots.txt.
+function sitemap() {
+  const blogRoot = fileURLToPath(new URL("./blog/en/", import.meta.url));
+  const escapeXml = (value) => value.replace(/[<>&'"]/g, (char) => `&#${char.charCodeAt(0)};`);
+
+  return {
+    name: "sitemap",
+    apply: "build",
+    async generateBundle() {
+      const posts = (await readdir(blogRoot))
+        .filter((file) => file.endsWith(".md"))
+        .sort()
+        .map((file) => `/blog/?post=${file.replace(/^\d+-/, "").replace(/\.md$/, "")}`);
+      const urls = [...PAGES.map(pagePath), ...posts].map((path) => `  <url><loc>${escapeXml(SITE_URL + path)}</loc></url>`);
+
+      this.emitFile({
+        type: "asset",
+        fileName: "sitemap.xml",
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+      });
+      this.emitFile({
+        type: "asset",
+        fileName: "robots.txt",
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+      });
     },
   };
 }
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), blogMarkdown(), socialMeta()],
+  plugins: [react(), blogMarkdown(), socialMeta(), sitemap()],
+  define: {
+    "import.meta.env.VITE_SITE_URL": JSON.stringify(SITE_URL),
+  },
   appType: "mpa",
   build: {
     rollupOptions: {
-      input: [
-        fileURLToPath(new URL("./index.html", import.meta.url)),
-        fileURLToPath(new URL("./experience/index.html", import.meta.url)),
-        fileURLToPath(new URL("./projects/index.html", import.meta.url)),
-        fileURLToPath(new URL("./blog/index.html", import.meta.url)),
-        fileURLToPath(new URL("./terminal/index.html", import.meta.url)),
-      ],
+      input: PAGES.map((page) => fileURLToPath(new URL(`./${page}`, import.meta.url))),
     },
   },
 });

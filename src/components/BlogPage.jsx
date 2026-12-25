@@ -24,6 +24,18 @@ export default function BlogPage() {
 
   useEffect(() => {
     document.title = `${article?.title ?? t("title")} | Dipa Alhaza`;
+
+    // Each post has its own URL in the sitemap, so it needs its own canonical
+    // link and description; the HTML file only knows about the blog index.
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    const path = article ? `/blog/?post=${encodeURIComponent(article.slug)}` : "/blog/";
+    canonical.href = `${import.meta.env.VITE_SITE_URL}${path}`;
+    if (article) document.querySelector('meta[name="description"]')?.setAttribute("content", article.summary);
   }, [article, t]);
 
   if (article) {
