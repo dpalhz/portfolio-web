@@ -11,41 +11,36 @@ export default function ProfileSection() {
   const focusAreas = Array.isArray(focus) ? focus : [];
 
   return (
-    <section id="home" className="grid gap-8 py-4 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-center" aria-labelledby="profile-heading">
-      <div className="space-y-5">
-        <p className="eyebrow">{t("role")}</p>
-        <h1 id="profile-heading" className="text-5xl font-semibold leading-none tracking-tight sm:text-7xl">Dipa Alhaza</h1>
-        <p className="max-w-xl text-lg text-slate-600 dark:text-slate-300 sm:text-xl">{t("description")}</p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <a href="/projects/" className="primary-button">
-            {t("viewWork")} <FiArrowUpRight aria-hidden="true" />
-          </a>
-          <a href={myCV} className="secondary-button" download>
-            {t("downloadCV")} <FiDownload aria-hidden="true" />
-          </a>
-        </div>
-      </div>
+    <section id="home" className="max-w-3xl space-y-6 py-6 sm:py-12" aria-labelledby="profile-heading">
+      <p className="eyebrow">{t("role")}</p>
+      <h1 id="profile-heading" className="text-5xl font-semibold leading-none tracking-tight sm:text-7xl">Dipa Alhaza</h1>
+      <p className="text-lg text-slate-600 dark:text-slate-300 sm:text-xl">{t("description")}</p>
 
-      <aside className="surface border-t-2 border-t-github-accent p-5 dark:border-t-github-accent sm:p-6" aria-labelledby="focus-heading">
-        <h2 id="focus-heading" className="font-semibold">{t("focusTitle")}</h2>
-        <ul className="mt-4 space-y-4">
-          {focusAreas.map((area, index) => (
-            <li key={area.title} className="flex gap-3">
-              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-github-success" aria-hidden="true" />
-              <div>
-                <p className="font-semibold leading-snug">{area.title}</p>
-                <p className="mt-1 text-sm leading-snug text-slate-600 dark:text-slate-300">{area.description}</p>
-                {FOCUS_POSTS[index] && (
-                  <a href={`/blog/?post=${FOCUS_POSTS[index]}`} className="text-link mt-1.5">
-                    {t("readCaseStudy")} <span className="sr-only">: {area.title}</span>
-                    <FiArrowRight aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </aside>
+      <ul className="flex flex-wrap gap-2" aria-label={t("focusTitle")}>
+        {focusAreas.map((area, index) => (
+          <li key={area.title}>
+            <a
+              href={`/blog/?post=${FOCUS_POSTS[index]}`}
+              title={`${t("readCaseStudy")}: ${area.title}`}
+              className="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-github-accent hover:text-slate-950 dark:border-github-border dark:bg-github-surface/70 dark:text-slate-200 dark:hover:border-github-accent dark:hover:text-white"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-github-success" aria-hidden="true" />
+              {area.title}
+              <span className="sr-only">: {t("readCaseStudy")}</span>
+              <FiArrowRight className="-ml-0.5 opacity-40 transition group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap gap-3 pt-2">
+        <a href="/projects/" className="primary-button">
+          {t("viewWork")} <FiArrowUpRight aria-hidden="true" />
+        </a>
+        <a href={myCV} className="secondary-button" download>
+          {t("downloadCV")} <FiDownload aria-hidden="true" />
+        </a>
+      </div>
     </section>
   );
 }

@@ -9,5 +9,41 @@
     "certification": {
       "title": "Sertifikasi"
     }
+  },
+  "publications": {
+    "sectionTitle": "Publikasi",
+    "authorsLabel": "Penulis",
+    "view": "Lihat publikasi",
+    "items": [
+      {
+        "type": "Makalah konferensi",
+        "title": "Switching Intention to E-Government Services: A Push-Pull-Mooring Approach",
+        "venue": "2026 Eleventh International Conference on Informatics and Computing (ICIC), Yogyakarta · IEEE",
+        "year": "2026",
+        "authors": [
+          "Shinta Oktaviana R",
+          "Achmad Nizar Hidayanto",
+          "Dewi Khairani",
+          "Dipa Alhaza",
+          "Ignatius Henriyanto P. R",
+          "Nafidz Abiyyu Hanief",
+          "Irham Wahyu Arieffadhila",
+          "Vinsensius Ferdinando"
+        ],
+        "url": "https://ieeexplore.ieee.org/document/11798936"
+      },
+      {
+        "type": "Skripsi",
+        "title": "Evaluasi Keadilan dan Interferensi Performa Arsitektur Kubernetes Multi-Tenant",
+        "venue": "Fakultas Ilmu Komputer, Universitas Indonesia",
+        "year": "2025",
+        "authors": [
+          "Bintang Pratama",
+          "Dipa Alhaza",
+          "Vinsensius Ferdinando"
+        ],
+        "url": "https://lontar.cs.ui.ac.id/Lontar/opac/themes/newui/detail.jsp?id=56209&lokasi=lokal"
+      }
+    ]
   }
 }

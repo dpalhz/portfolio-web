@@ -3,7 +3,7 @@
   "description": "Saya terbiasa membongkar masalah sistem sampai ke akarnya, dari endpoint yang lambat sampai integrasi AI ke data bisnis. Sekarang saya menerapkannya di Mobitech TMS, platform logistik di Waresix.",
   "viewWork": "Lihat produk & proyek",
   "downloadCV": "Unduh CV",
-  "focusTitle": "Yang saya fokuskan",
+  "focusTitle": "Fokus saya",
   "readCaseStudy": "Baca studi kasusnya",
   "focus": [
     {
@@ -11,8 +11,8 @@
       "description": "Mencari tahu di mana waktunya benar-benar habis, lalu membereskannya, seperti menghapus query berulang saat batch write."
     },
     {
-      "title": "Pemakaian resource yang efisien",
-      "description": "Memastikan setiap query, koneksi, dan server hanya mengerjakan yang memang perlu."
+      "title": "AI & data bisnis",
+      "description": "Menghubungkan AI ke data perusahaan tanpa membiarkannya menebak aturan bisnis."
     },
     {
       "title": "Sistem real-time",
