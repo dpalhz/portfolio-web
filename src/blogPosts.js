@@ -35,6 +35,7 @@ export function formatPostDate(date, language) {
 }
 
 // English posts are the fallback; a translated post replaces its English one.
+// Newest first, so a new post shows up at the top of the blog and terminal.
 export function postsForLanguage(posts, language) {
   const available = new Map();
   for (const post of posts) {
@@ -42,5 +43,5 @@ export function postsForLanguage(posts, language) {
       available.set(post.slug, post);
     }
   }
-  return available;
+  return new Map([...available].sort(([, a], [, b]) => (b.date ?? "").localeCompare(a.date ?? "")));
 }

@@ -1,5 +1,5 @@
 ---
-date: 2026-12-25
+date: 2026-12-18
 ---
 
 # Putting service documentation in one place

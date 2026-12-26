@@ -1,5 +1,5 @@
 ---
-date: 2026-12-25
+date: 2026-12-11
 ---
 
 # Giving an AI assistant business data it can rely on

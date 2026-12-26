@@ -89,7 +89,11 @@ function socialMeta() {
       const url = `${SITE_URL}${path.replace(/index\.html$/, "")}`;
       const image = `${SITE_URL}/og-image.png`;
       const tags = [
+        // Google Search shows the .ico (it wants a multiple of 48px); browsers
+        // that support SVG pick the sharper one.
+        ["link", { rel: "icon", href: "/favicon.ico", sizes: "48x48" }],
         ["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+        ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
         !CLIENT_CANONICAL.has(path) && ["link", { rel: "canonical", href: url }],
         ["meta", { property: "og:type", content: "website" }],
         ["meta", { property: "og:site_name", content: "Dipa Alhaza" }],

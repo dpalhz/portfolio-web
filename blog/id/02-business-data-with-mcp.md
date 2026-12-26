@@ -1,5 +1,5 @@
 ---
-date: 2026-12-25
+date: 2026-12-11
 ---
 
 # Memberi asisten AI akses data bisnis yang bisa diandalkan

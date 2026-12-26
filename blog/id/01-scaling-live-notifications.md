@@ -1,5 +1,5 @@
 ---
-date: 2026-12-25
+date: 2026-12-04
 ---
 
 # Menjaga notifikasi real-time tetap responsif saat koneksi makin banyak

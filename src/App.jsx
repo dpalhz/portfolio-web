@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 
 const ProfileSection = lazy(() => import("./components/ProfileSection"));
 const AboutSection = lazy(() => import("./components/AboutSection"));
+const PublicationsSection = lazy(() => import("./components/PublicationsSection"));
 const ExperienceSection = lazy(() => import("./components/ExperienceSection"));
 const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
 const BlogPage = lazy(() => import("./components/BlogPage"));
@@ -20,6 +21,7 @@ function HomeSections() {
     <>
       <ProfileSection />
       <AboutSection />
+      <PublicationsSection />
       <ContactSection />
     </>
   );

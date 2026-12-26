@@ -1,5 +1,5 @@
 ---
-date: 2026-12-25
+date: 2026-12-04
 ---
 
 # Keeping live notifications fast as connections grow
