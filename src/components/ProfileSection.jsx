@@ -1,6 +1,7 @@
 import { FiArrowRight, FiArrowUpRight, FiDownload } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import myCV from "../assets/cv/my-cv.pdf";
+import ContactIcons from "./ContactIcons";
 
 // Blog posts that back up each focus area, in the same order as profile.json "focus".
 const FOCUS_POSTS = ["fixing-repeated-queries-in-batch-writes", "business-data-with-mcp", "scaling-live-notifications"];
@@ -33,13 +34,14 @@ export default function ProfileSection() {
         ))}
       </ul>
 
-      <div className="flex flex-wrap gap-3 pt-2">
+      <div className="flex flex-wrap items-center gap-3 pt-2">
         <a href="/projects/" className="primary-button">
           {t("viewWork")} <FiArrowUpRight aria-hidden="true" />
         </a>
         <a href={myCV} className="secondary-button" download>
           {t("downloadCV")} <FiDownload aria-hidden="true" />
         </a>
+        <ContactIcons className="sm:ml-2" />
       </div>
     </section>
   );

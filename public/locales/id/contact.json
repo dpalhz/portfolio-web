@@ -1,6 +1,7 @@
 {
   "contact": {
     "contactMe": "Kontak",
-    "email": "dpa.alh@gmail.com"
+    "email": "dpa.alh@gmail.com",
+    "emailLabel": "Kirim email"
   }
 }

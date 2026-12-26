@@ -8,7 +8,6 @@ const PublicationsSection = lazy(() => import("./components/PublicationsSection"
 const ExperienceSection = lazy(() => import("./components/ExperienceSection"));
 const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
 const BlogPage = lazy(() => import("./components/BlogPage"));
-const ContactSection = lazy(() => import("./components/ContactSection"));
 const TerminalPage = lazy(() => import("./components/TerminalPage"));
 
 function HomeSections() {
@@ -22,7 +21,6 @@ function HomeSections() {
       <ProfileSection />
       <AboutSection />
       <PublicationsSection />
-      <ContactSection />
     </>
   );
 }
