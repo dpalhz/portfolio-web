@@ -1,3 +1,7 @@
+---
+date: 2026-12-25
+---
+
 # Keeping live notifications fast as connections grow
 
 When a report finishes, the notification should still be waiting for the user, even if they've already closed the tab. That was my starting point for designing the inbox and the live stream, while keeping the number of open connections under control.

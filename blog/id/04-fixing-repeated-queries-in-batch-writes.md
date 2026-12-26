@@ -1,3 +1,7 @@
+---
+date: 2026-12-25
+---
+
 # Mengurangi beban database saat menulis data secara batch
 
 Waktu pertama kali butuh endpoint batch dan deadline-nya mepet, memakai ulang alur tulis per item adalah pilihan yang masuk akal. Validasi dan aturan bisnisnya sudah ada di sana, jadi versi pertamanya bisa cepat jadi. Saat saya kembali untuk memperbaikinya, tantangannya adalah mengurangi beban database tanpa mengubah aturan yang sudah dipakai pengguna.

@@ -1,10 +1,14 @@
+---
+date: 2026-12-25
+---
+
 # Memberi asisten AI akses data bisnis yang bisa diandalkan
 
-Misalnya kamu bertanya ke asisten AI, "Pesanan mana yang perlu di-follow up?" Sebelum bisa menjawab, asisten harus tahu dulu apa yang dimaksud pesanan di produk kami, filter apa saja yang tersedia, dan data mana yang boleh kamu lihat. Saya membangun service MCP untuk memberikan konteks itu, sekaligus cara untuk mengambil datanya.
+Coba tanya karyawan baru yang pintar, "Berapa penjualan yang closing bulan ini?" Jawabannya tetap bisa salah kalau belum ada yang bilang bahwa penjualan baru dihitung setelah dibayar. Asisten AI yang terhubung ke data perusahaan punya masalah yang sama. Saya membangun service MCP untuk memberinya konteks itu, sekaligus cara yang aman untuk mengambil datanya.
 
 ## Kenapa AI tidak saya biarkan menulis query sendiri
 
-Cara paling gampang untuk menghubungkan AI ke database adalah memberinya akses, lalu membiarkannya menyusun SQL sendiri dari pertanyaan pengguna. Masalahnya, AI tidak tahu aturan bisnis yang tidak tertulis di tabel. Misalnya, kapan sebuah pesanan benar-benar dianggap selesai, atau data mana yang sebenarnya sudah dibatalkan tapi masih ada di database. Query-nya kelihatan benar, hasilnya keluar, tapi jawabannya salah. Lebih bahaya lagi kalau query-nya bisa mengubah data, karena kerusakannya susah dicegah dan susah dibereskan.
+Cara paling gampang untuk menghubungkan AI ke database adalah memberinya akses, lalu membiarkannya menyusun SQL sendiri dari pertanyaan pengguna. Masalahnya, AI tidak tahu aturan bisnis yang tidak tertulis di tabel. Misalnya, penjualan baru dihitung setelah dibayar, atau data yang sudah dibatalkan ternyata masih ada di database. Query-nya kelihatan benar, hasilnya keluar, tapi jawabannya salah. Lebih bahaya lagi kalau query-nya bisa mengubah data, karena kerusakannya susah dicegah dan susah dibereskan.
 
 Karena itu saya pakai tool yang input-nya sudah ditentukan. Aturan bisnisnya ada di kode, jadi bisa saya review dan tes. AI boleh memilih tool mana yang dipakai dan input-nya apa, tapi cara data dibaca tetap ditentukan oleh kode.
 
@@ -49,7 +53,7 @@ flowchart TD
 ```
 
 1. **Cari tahu datanya dulu.** Asisten mulai dari katalog yang menjelaskan jenis-jenis data bisnis, hubungannya satu sama lain, serta tool dan filter yang bisa dipakai. Katalog ini memakai definisi yang sama dengan tool-nya, jadi apa pun yang dijelaskan di katalog pasti bisa dijalankan.
-2. **Minta hasil yang spesifik.** Tool pencarian mengembalikan daftar pesanan yang cocok, per halaman. Kalau butuh lebih detail, tool detail mengambil informasi lengkap untuk satu pesanan. Input setiap tool jelas, dan hasilnya berupa field yang langsung bisa dipakai asisten untuk menjawab.
+2. **Minta hasil yang spesifik.** Tool pencarian mengembalikan data yang cocok per halaman, misalnya semua tagihan bulan lalu yang belum dibayar. Kalau butuh lebih detail, tool detail mengambil informasi lengkap untuk satu data. Input setiap tool jelas, dan hasilnya berupa field yang langsung bisa dipakai asisten untuk menjawab.
 3. **Ambil seperlunya.** Dengan pemilihan field dan paginasi, asisten hanya mengambil data yang dibutuhkan. Kalau ternyata kurang, tinggal panggil lagi.
 
 ## Bagian tersulitnya justru konteks bisnis

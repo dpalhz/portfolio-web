@@ -48,5 +48,6 @@
   "cvLink": "Unduh CV (PDF)",
   "email": "Email",
   "certificationName": "Associate Cloud Engineer · Google Cloud",
-  "sudo": "Usaha yang bagus. Untuk kerja bareng saya tidak perlu akses root, cukup kirim email."
+  "sudo": "Usaha yang bagus. Untuk kerja bareng saya tidak perlu akses root, cukup kirim email.",
+  "readTime": "{{count}} menit baca"
 }

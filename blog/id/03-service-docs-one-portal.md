@@ -1,3 +1,7 @@
+---
+date: 2026-12-25
+---
+
 # Mengumpulkan dokumentasi service di satu portal
 
 Setiap kali membuka alur kerja yang belum saya kenal, ada tiga hal yang ingin saya tahu: alur ini buat apa, kenapa dibuat seperti ini, dan aturan desain apa yang diikuti kodenya. Saya membangun portal dokumentasi supaya jawaban itu bisa ditemukan di satu tempat.

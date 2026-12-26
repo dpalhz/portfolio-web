@@ -1,3 +1,7 @@
+---
+date: 2026-12-25
+---
+
 # Menjaga notifikasi real-time tetap responsif saat koneksi makin banyak
 
 Begitu laporan selesai dibuat, notifikasinya harus tetap ada, walaupun pengguna sudah menutup tab-nya. Dari kebutuhan itu saya merancang inbox dan stream real-time, sekaligus menjaga supaya jumlah koneksi tidak lepas kendali.

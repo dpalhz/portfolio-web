@@ -1,3 +1,7 @@
+---
+date: 2026-12-25
+---
+
 # Putting service documentation in one place
 
 Whenever I open a workflow I haven't seen before, I want to know three things: what it's for, why it was built this way, and which design rules the code follows. I built a documentation portal so those answers live in one place.

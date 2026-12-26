@@ -2,7 +2,8 @@ import { isValidElement, useEffect } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
-import { parsePost, postsForLanguage } from "../blogPosts";
+import PropTypes from "prop-types";
+import { formatPostDate, parsePost, postsForLanguage } from "../blogPosts";
 
 const markdownSources = import.meta.glob("../../blog/{en,id}/*.md", {
   eager: true,
@@ -13,6 +14,23 @@ const markdownSources = import.meta.glob("../../blog/{en,id}/*.md", {
 const posts = Object.entries(markdownSources)
   .sort(([left], [right]) => left.localeCompare(right))
   .map(([path, { markdown, diagrams }]) => ({ ...parsePost(path, markdown), diagrams }));
+
+function PostMeta({ post, language, className = "" }) {
+  const { t } = useTranslation("blog");
+  return (
+    <p className={`text-sm text-slate-500 dark:text-slate-400 ${className}`}>
+      {post.date && <time dateTime={post.date}>{formatPostDate(post.date, language)}</time>}
+      {post.date && <span aria-hidden="true"> · </span>}
+      {t("readTime", { count: post.minutes })}
+    </p>
+  );
+}
+
+PostMeta.propTypes = {
+  post: PropTypes.shape({ date: PropTypes.string, minutes: PropTypes.number.isRequired }).isRequired,
+  language: PropTypes.string.isRequired,
+  className: PropTypes.string,
+};
 
 export default function BlogPage() {
   const { t, i18n } = useTranslation("blog");
@@ -46,6 +64,7 @@ export default function BlogPage() {
         </a>
         <header className="space-y-4">
           <h1 className="page-title">{article.title}</h1>
+          <PostMeta post={article} language={article.language} />
           <p className="text-lg text-slate-600 dark:text-slate-300">{article.summary}</p>
         </header>
         <div className="prose prose-slate max-w-none border-t border-slate-200 pt-6 dark:border-github-border dark:prose-invert">
@@ -98,6 +117,7 @@ export default function BlogPage() {
                 {post.title}
               </a>
             </h2>
+            <PostMeta post={post} language={post.language} className="mt-1" />
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{post.summary}</p>
             <a href={`/blog/?post=${encodeURIComponent(post.slug)}`} className="text-link mt-4">
               {t("read")} <span className="sr-only">{post.title}</span> <FiArrowRight aria-hidden="true" />

@@ -2,6 +2,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { isValidElement } from "react";
 import ReactMarkdown from "react-markdown";
+import { formatPostDate } from "../blogPosts";
 import { contactLinks } from "../contactLinks";
 import { Bullets, ErrorLine, Heading, Muted, Rows, TermLink } from "./TerminalOutput";
 
@@ -63,6 +64,8 @@ export function buildCommands({ t, posts, cvUrl, actions }) {
     key: /^\d+$/.test(project.id) ? slugify(project.title) : project.id,
   }));
   const slugs = [...posts.keys()];
+  const postMeta = (post) =>
+    [post.date && formatPostDate(post.date, post.language), t("readTime", { count: post.minutes })].filter(Boolean).join(" · ");
 
   const usage = (text) => <Muted>{t("usage", { usage: text })}</Muted>;
   const notFoundItem = (item, options) => <ErrorLine>{t("notFoundItem", { item, options: options.join(", ") })}</ErrorLine>;
@@ -209,7 +212,7 @@ export function buildCommands({ t, posts, cvUrl, actions }) {
     blog: {
       run: () => (
         <div className="space-y-2">
-          <Rows rows={[...posts.values()].map((post) => [post.slug, post.title])} />
+          <Rows rows={[...posts.values()].map((post) => [post.slug, <>{post.title} <Muted>({postMeta(post)})</Muted></>])} />
           <p><Muted>{t("blogHint")}</Muted></p>
         </div>
       ),
@@ -233,6 +236,7 @@ export function buildCommands({ t, posts, cvUrl, actions }) {
           <article className="space-y-3">
             <div>
               <p className="text-base font-semibold text-white">{post.title}</p>
+              <p><Muted>{postMeta(post)}</Muted></p>
               <p className="text-slate-300">{post.summary}</p>
             </div>
             <div className="prose prose-sm prose-invert max-w-none font-sans prose-headings:text-blue-300 prose-a:text-blue-300">

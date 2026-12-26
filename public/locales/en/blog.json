@@ -5,5 +5,6 @@
   "back": "Back to blog",
   "architecture": "Architecture flow",
   "scrollDiagram": "Architecture diagram. Scroll horizontally to view wide diagrams.",
-  "missing": "This article couldn’t be found. You can choose a case study below."
+  "missing": "This article couldn’t be found. You can choose a case study below.",
+  "readTime": "{{count}} min read"
 }

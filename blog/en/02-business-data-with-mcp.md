@@ -1,10 +1,14 @@
+---
+date: 2026-12-25
+---
+
 # Giving an AI assistant business data it can rely on
 
-Say you ask an AI assistant, "Which orders need follow-up?" Before it can answer, it has to know what an order means in our product, which filters exist, and which data you're allowed to see. I built an MCP service to give it that context, along with a way to fetch the data.
+Ask a smart new hire, "How many sales did we close this month?" and they can still get it wrong if nobody told them that a sale only counts once it's paid. An AI assistant connected to company data has the same problem. I built an MCP service that gives it that context, along with a safe way to fetch the data.
 
 ## Why I don't let the AI write its own queries
 
-The easiest way to connect an AI to a database is to give it access and let it write SQL from the user's question. The problem is that it doesn't know the business rules that aren't written in the tables. For example, when an order actually counts as finished, or which records were cancelled but are still in the database. The query looks right, it returns rows, and the answer is still wrong. It's even riskier if the query can change data, because that kind of damage is hard to prevent and hard to clean up.
+The easiest way to connect an AI to a database is to give it access and let it write SQL from the user's question. The problem is that it doesn't know the business rules that aren't written in the tables. For example, that a sale only counts once it's paid, or that cancelled records are still sitting in the database. The query looks right, it returns rows, and the answer is still wrong. It's even riskier if the query can change data, because that kind of damage is hard to prevent and hard to clean up.
 
 So I used tools with defined inputs instead. The business rules live in code, where I can review and test them. The AI picks which tool to call and with what inputs, but the code decides how the data is read.
 
@@ -49,7 +53,7 @@ flowchart TD
 ```
 
 1. **Figure out the data first.** The assistant starts with a catalog that explains the kinds of business data, how they relate, and which tools and filters it can use. The catalog uses the same definitions as the tools, so anything described there can actually be run.
-2. **Ask for something specific.** A search tool returns matching orders, one page at a time. If more detail is needed, a detail tool fetches the full picture for a single order. Every tool has clear inputs, and the results come back as fields the assistant can use directly in its answer.
+2. **Ask for something specific.** A search tool returns matching records, say every invoice still unpaid from last month, one page at a time. If more detail is needed, a detail tool fetches the full picture for a single record. Every tool has clear inputs, and the results come back as fields the assistant can use directly in its answer.
 3. **Take only what's needed.** With field selection and pagination, the assistant only pulls the data it needs. If that's not enough, it just calls again.
 
 ## The hard part was business context

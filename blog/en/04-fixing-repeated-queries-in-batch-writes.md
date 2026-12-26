@@ -1,3 +1,7 @@
+---
+date: 2026-12-25
+---
+
 # Reducing database work in batch writes
 
 When we first needed a batch endpoint and the deadline was tight, reusing the single-item write flow made sense. The validation and business rules were already there, so the first version shipped quickly. When I came back to improve it, the challenge was cutting the database load without changing the rules users already depended on.
